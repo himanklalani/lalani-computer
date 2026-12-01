@@ -198,8 +198,8 @@ export function StickyConversionBar() {
             <WhatsAppIcon className="w-5 h-5 fill-current" />
           </a>
           <a href="tel:+919323332850" aria-label="Call Lalani Computers"
-            className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center flex-shrink-0 active:scale-95 transition-all">
-            <Phone className="w-4 h-4 text-primary-light" />
+            className="w-10 h-10 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white flex items-center justify-center flex-shrink-0 shadow-md active:scale-95 transition-all">
+            <Phone className="w-4 h-4 fill-current text-white" />
           </a>
           <div ref={isQuotationAction ? dropdownRef : undefined} className="flex-1 min-w-0 relative">
             <button type="button" id="sticky-request-quotation-mobile" onClick={handleActionClick}
