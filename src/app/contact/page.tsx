@@ -5,10 +5,31 @@ import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { MapPin, Phone, Mail, Clock, CheckCircle2, AlertCircle } from "lucide-react";
-import { VoiceNoteRecorder, type RecordedVoiceFile } from "@/components/conversion/VoiceNoteRecorder";
-
-import { Metadata } from "next";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  CheckCircle2,
+  AlertCircle,
+  ChevronDown,
+  Check,
+} from "lucide-react";
+import {
+  VoiceNoteRecorder,
+  type RecordedVoiceFile,
+} from "@/components/conversion/VoiceNoteRecorder";
+import {
+  PoFileAttachment,
+  type AttachedDocumentFile,
+} from "@/components/conversion/PoFileAttachment";
+import {
+  ENQUIRY_TYPES,
+  FLOW_BY_TYPE,
+  STEP3_BY_CATEGORY,
+  TIMELINE_OPTIONS,
+  type EnquiryTypeKey,
+} from "@/lib/data/enquiryFlow";
 
 const jsonLd = [
   {
@@ -60,10 +81,42 @@ const jsonLd = [
 ];
 
 export default function ContactPage() {
+  const [enquiryType, setEnquiryType] = useState<EnquiryTypeKey>("Product Enquiry");
+  const [selectedCategory, setSelectedCategory] = useState<string>("");
+  const [quantity, setQuantity] = useState<string>("");
+  const [voiceFile, setVoiceFile] = useState<RecordedVoiceFile | null>(null);
+  const [attachedFile, setAttachedFile] = useState<AttachedDocumentFile | null>(null);
+  const [details, setDetails] = useState<string>("");
+
+  const [name, setName] = useState("");
+  const [company, setCompany] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [city, setCity] = useState("Mumbai");
+  const [timeline, setTimeline] = useState<string>(TIMELINE_OPTIONS[0]);
+
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
-  const [voiceFile, setVoiceFile] = useState<RecordedVoiceFile | null>(null);
+
+  const flow = FLOW_BY_TYPE[enquiryType];
+  const step3Config =
+    (selectedCategory && STEP3_BY_CATEGORY[selectedCategory]) || flow.defaultStep3;
+
+  const handleSelectEnquiryType = (option: EnquiryTypeKey) => {
+    if (option !== enquiryType) {
+      setSelectedCategory("");
+      setQuantity("");
+    }
+    setEnquiryType(option);
+  };
+
+  const handleSelectCategory = (cat: string) => {
+    if (cat !== selectedCategory) {
+      setQuantity("");
+    }
+    setSelectedCategory((prev) => (prev === cat ? "" : cat));
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -71,28 +124,59 @@ export default function ContactPage() {
     setError("");
     setSuccess(false);
 
-    const formData = new FormData(e.currentTarget);
-    const data: Record<string, unknown> = Object.fromEntries(formData.entries());
+    const messageParts: string[] = [];
+    if (selectedCategory) {
+      messageParts.push(`Category / Service: ${selectedCategory}`);
+    }
+    if (quantity.trim()) {
+      messageParts.push(`Quantity / Scale: ${quantity.trim()}`);
+    }
     if (voiceFile) {
-      data.voiceFile = voiceFile;
+      messageParts.push(`Voice Requirement Attached: ${voiceFile.name} (${voiceFile.size})`);
+    }
+    if (attachedFile) {
+      messageParts.push(`PO / Excel Attached: ${attachedFile.name} (${attachedFile.size}, ${attachedFile.type})`);
+    }
+    if (details.trim()) {
+      messageParts.push(`Requirement Details: ${details.trim()}`);
     }
 
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          name: name.trim(),
+          company: company.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          city: city.trim(),
+          timeline,
+          requirementType: enquiryType,
+          message: messageParts.join("\n"),
+          ...(attachedFile ? { file: attachedFile } : {}),
+          ...(voiceFile ? { voiceFile } : {}),
+        }),
       });
       const result = await res.json();
 
       if (result.success) {
         setSuccess(true);
+        setSelectedCategory("");
+        setQuantity("");
         setVoiceFile(null);
-        (e.target as HTMLFormElement).reset();
+        setAttachedFile(null);
+        setDetails("");
+        setName("");
+        setCompany("");
+        setEmail("");
+        setPhone("");
+        setCity("Mumbai");
+        setTimeline(TIMELINE_OPTIONS[0]);
       } else {
         setError(result.error || "Failed to send message.");
       }
-    } catch (err) {
+    } catch {
       setError("An unexpected error occurred. Please try again.");
     } finally {
       setLoading(false);
@@ -114,91 +198,248 @@ export default function ContactPage() {
       </Section>
 
       <Section variant="white" className="py-12 md:py-24">
-        <div className="flex flex-col lg:flex-row gap-16 max-w-6xl mx-auto">
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 max-w-6xl mx-auto items-start">
           {/* Form Column */}
-          <div className="flex-1 w-full order-2 lg:order-1">
+          <div className="flex-1 w-full lg:max-w-[640px] order-2 lg:order-1">
             <FadeIn delay={0.2}>
-              <div className="bg-warm-bg1 p-6 md:p-10 rounded-3xl border border-primary/10 shadow-lg" id="quote">
-                <Typography variant="h3" className="mb-8 text-primary">Request a Custom Quote</Typography>
-                
-                {success && (
-                  <div role="alert" className="mb-6 p-4 bg-success/10 text-success rounded-lg flex items-start gap-3 border border-success/20">
-                    <CheckCircle2 className="w-5 h-5 flex-shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-medium">Message sent successfully!</p>
-                      <p className="text-sm opacity-90">Our team will get back to you shortly.</p>
-                    </div>
-                  </div>
-                )}
+              <div className="bg-white rounded-3xl border border-primary/15 shadow-xl overflow-hidden" id="quote">
+                {/* Crisp Header */}
+                <div className="bg-primary text-white px-6 py-6 md:px-8">
+                  <h2 className="font-heading text-2xl font-bold text-white leading-tight">
+                    Request a Custom Quote
+                  </h2>
+                  <p className="text-sm text-white/80 mt-1">
+                    Choose what you need, optionally attach a voice note or PO/Excel sheet, and get a fast response.
+                  </p>
+                </div>
 
-                {error && (
-                  <div role="alert" className="mb-6 p-4 bg-error/10 text-error rounded-lg flex items-start gap-3 border border-error/20">
-                    <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
-                    <p className="font-medium">{error}</p>
-                  </div>
-                )}
-
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label htmlFor="name" className="text-sm font-medium text-text-dark/80">Full Name *</label>
-                      <input required id="name" name="name" type="text" maxLength={100} className="w-full h-12 px-4 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white" placeholder="John Doe" />
+                <div className="p-6 md:p-8">
+                  {success && (
+                    <div role="alert" className="mb-6 p-4 bg-success/10 text-success rounded-xl flex items-start gap-3 border border-success/20">
+                      <CheckCircle2 className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-semibold">Message sent successfully!</p>
+                        <p className="text-sm opacity-90">Our team will get back to you shortly.</p>
+                      </div>
                     </div>
-                    <div className="space-y-2">
-                      <label htmlFor="company" className="text-sm font-medium text-text-dark/80">Company (Optional)</label>
-                      <input id="company" name="company" type="text" maxLength={100} className="w-full h-12 px-4 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white" placeholder="Acme Corp" />
-                    </div>
-                  </div>
+                  )}
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label htmlFor="email" className="text-sm font-medium text-text-dark/80">Email Address *</label>
-                      <input required id="email" name="email" type="email" maxLength={150} className="w-full h-12 px-4 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white" placeholder="john@example.com" />
+                  {error && (
+                    <div role="alert" className="mb-6 p-4 bg-error/10 text-error rounded-xl flex items-start gap-3 border border-error/20">
+                      <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                      <p className="font-medium">{error}</p>
                     </div>
-                    <div className="space-y-2">
-                      <label htmlFor="phone" className="text-sm font-medium text-text-dark/80">Phone Number *</label>
-                      <input required id="phone" name="phone" type="tel" inputMode="tel" maxLength={20} className="w-full h-12 px-4 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white" placeholder="+91 98765 43210" />
+                  )}
+
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    {/* 1. Enquiry Type */}
+                    <div className="space-y-2.5">
+                      <label className="text-sm font-semibold text-text-dark block">
+                        1. What can we help you with?
+                      </label>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {ENQUIRY_TYPES.map((option) => {
+                          const selected = enquiryType === option;
+                          return (
+                            <button
+                              key={option}
+                              type="button"
+                              onClick={() => handleSelectEnquiryType(option)}
+                              className={`text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-between gap-2 transition-all cursor-pointer ${
+                                selected
+                                  ? "border-primary bg-primary text-white shadow-sm"
+                                  : "border-primary/15 bg-warm-bg1/50 text-text-dark hover:border-primary/40 hover:bg-primary/5"
+                              }`}
+                            >
+                              <span>{option}</span>
+                              {selected && <Check className="w-4 h-4 flex-shrink-0" />}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label htmlFor="city" className="text-sm font-medium text-text-dark/80">City *</label>
-                      <input required id="city" name="city" type="text" defaultValue="Mumbai" maxLength={100} className="w-full h-12 px-4 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white" />
+                    {/* 2. Context-aware Category */}
+                    <div className="space-y-2.5">
+                      <label className="text-sm font-semibold text-text-dark block">
+                        2. {flow.step2Title} <span className="font-normal text-text-dark/60">(Optional)</span>
+                      </label>
+                      <div className="flex flex-wrap gap-2">
+                        {flow.step2Options.map((cat) => {
+                          const selected = selectedCategory === cat;
+                          return (
+                            <button
+                              key={cat}
+                              type="button"
+                              onClick={() => handleSelectCategory(cat)}
+                              className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
+                                selected
+                                  ? "border-primary bg-primary/10 text-primary font-semibold"
+                                  : "border-primary/15 bg-white text-text-dark/85 hover:border-primary/40 hover:bg-warm-bg1/50"
+                              }`}
+                            >
+                              {cat}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                    <div className="space-y-2">
-                      <label htmlFor="requirementType" className="text-sm font-medium text-text-dark/80">Requirement Type</label>
-                      <select id="requirementType" name="requirementType" className="w-full h-12 px-4 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white appearance-none cursor-pointer">
-                        <option>New Purchase</option>
-                        <option>Bulk Corporate Order</option>
-                        <option>AMC / IT Support</option>
-                        <option>Turnkey Setup</option>
-                        <option>Rental</option>
-                        <option>Other</option>
-                      </select>
+
+                    {/* 3. Quantity / Scale */}
+                    <div className="space-y-2.5">
+                      <label htmlFor="contact-quantity" className="text-sm font-semibold text-text-dark block">
+                        3. {step3Config.title} <span className="font-normal text-text-dark/60">(Optional)</span>
+                      </label>
+                      <div className="flex flex-wrap gap-2">
+                        {step3Config.presets.map((preset) => {
+                          const selected = quantity === preset;
+                          return (
+                            <button
+                              key={preset}
+                              type="button"
+                              onClick={() => setQuantity(selected ? "" : preset)}
+                              className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
+                                selected
+                                  ? "border-primary bg-primary text-white"
+                                  : "border-primary/20 bg-warm-bg1/40 text-text-dark hover:border-primary/45"
+                              }`}
+                            >
+                              {preset}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <input
+                        id="contact-quantity"
+                        type="text"
+                        maxLength={50}
+                        value={quantity}
+                        onChange={(e) => setQuantity(e.target.value)}
+                        placeholder={step3Config.placeholder}
+                        className="w-full h-11 px-4 rounded-xl border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white text-sm"
+                      />
                     </div>
-                  </div>
 
-                  <div className="space-y-2">
-                    <label htmlFor="timeline" className="text-sm font-medium text-text-dark/80">How soon do you need this?</label>
-                    <select id="timeline" name="timeline" className="w-full h-12 px-4 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white appearance-none cursor-pointer">
-                      <option>Immediately (Under 24 hours)</option>
-                      <option>Within 2–3 days</option>
-                      <option>Within a week</option>
-                      <option>Just exploring</option>
-                    </select>
-                  </div>
+                    {/* 4. Specifications, Voice Note & PO/Excel Attachment */}
+                    <div className="space-y-3 pt-1 border-t border-primary/10">
+                      <label htmlFor="message" className="text-sm font-semibold text-text-dark block pt-2">
+                        4. Specifications, Voice Note or PO / Excel <span className="font-normal text-text-dark/60">(Optional)</span>
+                      </label>
+                      <div className="grid grid-cols-1 gap-2.5">
+                        <VoiceNoteRecorder value={voiceFile} onChange={setVoiceFile} />
+                        <PoFileAttachment value={attachedFile} onChange={setAttachedFile} />
+                      </div>
+                      <textarea
+                        id="message"
+                        rows={3}
+                        maxLength={2000}
+                        value={details}
+                        onChange={(e) => setDetails(e.target.value)}
+                        className="w-full p-3.5 rounded-xl border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white resize-none text-sm"
+                        placeholder={flow.step4Placeholder}
+                      />
+                    </div>
 
-                  <div className="space-y-3">
-                    <label htmlFor="message" className="text-sm font-medium text-text-dark/80 block">Details or Voice Requirement (Optional)</label>
-                    <VoiceNoteRecorder value={voiceFile} onChange={setVoiceFile} />
-                    <textarea id="message" name="message" rows={4} maxLength={2000} className="w-full p-4 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white resize-none" placeholder="Or type about models, specifications, or specific brands you prefer..."></textarea>
-                  </div>
+                    {/* 5. Contact Details */}
+                    <div className="space-y-4 pt-2 border-t border-primary/10">
+                      <p className="text-sm font-semibold text-text-dark pt-2">
+                        5. Your Contact Details
+                      </p>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-1.5">
+                          <label htmlFor="name" className="text-xs font-medium text-text-dark/80 block">Full Name *</label>
+                          <input
+                            required
+                            id="name"
+                            type="text"
+                            maxLength={100}
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            className="w-full h-11 px-4 rounded-xl border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white text-sm"
+                            placeholder="John Doe"
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <label htmlFor="company" className="text-xs font-medium text-text-dark/80 block">Company (Optional)</label>
+                          <input
+                            id="company"
+                            type="text"
+                            maxLength={100}
+                            value={company}
+                            onChange={(e) => setCompany(e.target.value)}
+                            className="w-full h-11 px-4 rounded-xl border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white text-sm"
+                            placeholder="Acme Corp"
+                          />
+                        </div>
+                      </div>
 
-                  <Button type="submit" variant="primary" size="lg" className="w-full transition-transform hover:scale-[1.02]" isLoading={loading}>
-                    Send Request
-                  </Button>
-                </form>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-1.5">
+                          <label htmlFor="email" className="text-xs font-medium text-text-dark/80 block">Email Address *</label>
+                          <input
+                            required
+                            id="email"
+                            type="email"
+                            maxLength={150}
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className="w-full h-11 px-4 rounded-xl border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white text-sm"
+                            placeholder="john@example.com"
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <label htmlFor="phone" className="text-xs font-medium text-text-dark/80 block">Phone Number *</label>
+                          <input
+                            required
+                            id="phone"
+                            type="tel"
+                            inputMode="tel"
+                            maxLength={20}
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            className="w-full h-11 px-4 rounded-xl border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white text-sm"
+                            placeholder="+91 98765 43210"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-1.5">
+                          <label htmlFor="city" className="text-xs font-medium text-text-dark/80 block">City *</label>
+                          <input
+                            required
+                            id="city"
+                            type="text"
+                            maxLength={100}
+                            value={city}
+                            onChange={(e) => setCity(e.target.value)}
+                            className="w-full h-11 px-4 rounded-xl border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white text-sm"
+                          />
+                        </div>
+                        <div className="space-y-1.5">
+                          <label htmlFor="timeline" className="text-xs font-medium text-text-dark/80 block">How soon do you need this?</label>
+                          <div className="relative">
+                            <select
+                              id="timeline"
+                              value={timeline}
+                              onChange={(e) => setTimeline(e.target.value)}
+                              className="w-full h-11 pl-4 pr-10 rounded-xl border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white appearance-none cursor-pointer text-sm"
+                            >
+                              {TIMELINE_OPTIONS.map((t) => (
+                                <option key={t} value={t}>{t}</option>
+                              ))}
+                            </select>
+                            <ChevronDown className="w-4 h-4 text-text-dark/50 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <Button type="submit" variant="primary" size="lg" className="w-full transition-transform hover:scale-[1.01]" isLoading={loading}>
+                      Send Request
+                    </Button>
+                  </form>
+                </div>
               </div>
             </FadeIn>
           </div>

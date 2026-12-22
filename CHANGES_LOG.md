@@ -706,6 +706,27 @@ CHANGE 28: FLOATING QUICK ENQUIRY POPUP, VOICE RECORDER & PO/EXCEL UPLOAD
   - npx tsc --noEmit passed with 0 errors.
   - Verified HTTP 200 responses on /contact and /solutions/custom-pc-builds.
 
+CHANGE 29: /contact PAGE UPGRADE & SHARED ENQUIRY FLOW COMPONENTS
+------------------------------------------------------------------
+- What changed:
+  1. src/lib/data/enquiryFlow.ts (NEW) & src/components/conversion/PoFileAttachment.tsx (NEW):
+     - Extracted shared ENQUIRY_TYPES, FLOW_BY_TYPE, STEP3_BY_CATEGORY, and
+       TIMELINE_OPTIONS plus the reusable PoFileAttachment uploader so
+       FloatingContactPopupForm and /contact stay synchronized with zero
+       duplicated logic.
+  2. src/app/contact/page.tsx:
+     - Upgraded to a white card surface with #1925AA header band and structured
+       5-part flow: interactive Enquiry Type buttons (no rental), dynamic
+       Category/Service chips, product/service-specific Quantity presets
+       (including retail/single-unit options), VoiceNoteRecorder +
+       PoFileAttachment (.pdf, .xlsx, .xls, .csv) + optional notes, and contact
+       details with a visible ChevronDown icon on Timeline select.
+  3. src/components/conversion/FloatingContactPopupForm.tsx:
+     - Refactored to consume shared enquiryFlow.ts and PoFileAttachment.tsx.
+- Verification:
+  - npx tsc --noEmit passed with 0 errors.
+  - Verified HTTP 200 responses on /contact and /solutions/custom-pc-builds.
+
 ================================================================================
 OVERALL STATUS -- DEC 22, 2026
 ================================================================================
