@@ -101,7 +101,6 @@ export default function SurveillanceSecurityPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Facility Security</Typography>
             <Typography variant="h1" className="mb-6">Surveillance & Access Control</Typography>
             <Typography variant="lead">
               Protect your premises, assets, and personnel with enterprise-grade surveillance networks and access control systems designed for complex facilities.
@@ -169,7 +168,6 @@ export default function SurveillanceSecurityPage() {
       <Section variant="light" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <FadeIn>
-            <Typography variant="eyebrow" className="mb-4">FAQs</Typography>
             <Typography variant="h2" className="mb-4">Frequently Asked Questions</Typography>
             <Typography variant="lead">Common questions about corporate CCTV and access control.</Typography>
           </FadeIn>

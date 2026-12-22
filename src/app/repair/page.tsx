@@ -198,10 +198,6 @@ export default function RepairHubPage() {
         <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]" />
         <div className="max-w-5xl mx-auto text-center relative z-10 px-4">
           <FadeIn>
-            <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-primary-light border border-white/15 text-xs font-bold uppercase tracking-wider mb-6">
-              <Wrench className="w-3.5 h-3.5" />
-              <span>Doorstep Pickup & On-Site Fleet Support • Mumbai MMR</span>
-            </div>
             <Typography variant="h1" className="text-white text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 leading-tight">
               Laptop, Desktop & Enterprise IT Hardware Repair in Mumbai
             </Typography>
@@ -257,9 +253,6 @@ export default function RepairHubPage() {
       {/* Direct Answer Block for AEO */}
       <section className="bg-warm-bg1/60 py-8 border-b border-primary/10">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
-            Service Model & Coverage
-          </p>
           <p className="text-sm md:text-base text-text-dark/90 leading-relaxed font-medium">
             <strong>Lalani Computers</strong> provides full-service hardware repairs, component replacements, and performance upgrades for laptops, desktops, and enterprise servers. Operating with over 30 years of pedigree in Mumbai, all repairs are conducted through <strong>scheduled doorstep pickups</strong> or <strong>on-site enterprise engineer visits</strong> across Mumbai MMR, backed by genuine OEM parts and a 30-day warranty.
           </p>
@@ -270,7 +263,6 @@ export default function RepairHubPage() {
       <Section variant="light" className="py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <Typography variant="eyebrow" className="text-primary mb-2">Everyday & Enterprise Hardware</Typography>
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl md:text-4xl font-extrabold mb-4">
               Real-World Hardware Breakdown Solutions
             </Typography>
@@ -353,7 +345,6 @@ export default function RepairHubPage() {
       <Section variant="dark" className="py-16 bg-primary-dark text-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <Typography variant="eyebrow" className="text-primary-light mb-2">Service Verticals</Typography>
             <Typography variant="h2" className="text-white text-2xl sm:text-3xl md:text-4xl font-extrabold mb-3">
               Explore Specialized Repair Pages
             </Typography>
@@ -410,7 +401,6 @@ export default function RepairHubPage() {
       <Section variant="light" className="py-16">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <Typography variant="eyebrow" className="text-primary mb-2">How Service is Delivered</Typography>
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl font-extrabold mb-3">
               Zero Travel Required: We Come to You
             </Typography>
@@ -461,9 +451,6 @@ export default function RepairHubPage() {
       <Section variant="dark" className="py-16 md:py-20 bg-primary-dark text-white border-t border-white/10">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="text-primary-light font-bold text-xs uppercase tracking-wider mb-3">
-              Asset Lifecycle & Residual Capital Recovery
-            </div>
             <Typography variant="h2" className="text-white text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-4 tracking-tight">
               Hardware Beyond Economical Repair or Reaching IT Refresh?
             </Typography>
@@ -625,7 +612,6 @@ export default function RepairHubPage() {
       <section id="service-booking" className="py-16 md:py-20 bg-warm-bg1/40 border-t border-primary/10">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <Typography variant="eyebrow" className="text-primary mb-2">Schedule Service</Typography>
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl font-extrabold mb-3">
               Book Doorstep Pickup or On-Site Visit
             </Typography>
@@ -642,7 +628,6 @@ export default function RepairHubPage() {
       <Section variant="light" className="py-16 bg-white border-t border-primary/10">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <div className="text-center mb-12">
-            <Typography variant="eyebrow" className="text-primary mb-2">Clear Answers</Typography>
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl font-extrabold mb-3">
               Frequently Asked Questions: Hardware Repairs in Mumbai
             </Typography>

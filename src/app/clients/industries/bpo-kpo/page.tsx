@@ -37,7 +37,7 @@ const seatKits = [
     name: "Agent Seat Kit (Data / KPO)",
     icon: <Monitor className="w-6 h-6" />,
     contents: ["Desktop PC (i5, 16GB RAM, SSD)", "Dual 24\" Monitors + Stand", "Ergonomic Keyboard + Mouse", "Webcam (1080p, Privacy Shutter)", "Desktop UPS (1KVA)", "Cable Management Kit"],
-    useCase: "For knowledge workers handling analytics, legal research, or financial processing — dual screens for productivity, webcam for client calls.",
+    useCase: "For knowledge workers handling analytics, legal research, or financial processing, with dual screens for productivity and a webcam for client calls.",
   },
   {
     name: "Floor Networking Kit (100 Seats)",
@@ -100,10 +100,9 @@ export default function BPOPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Industry Expertise</Typography>
             <Typography variant="h1" className="mb-6">Mass IT Hardware Deployment & Turnkey Setups for BPO / KPO</Typography>
             <Typography variant="lead">
-              Mass-deploy 500 to 5,000+ agent seats with pre-configured hardware kits. Each seat arrives in a single box — plug in and go live in minutes.
+              Mass-deploy 500 to 5,000+ agent seats with pre-configured hardware kits. Each seat arrives in a single box so you can plug in and go live in minutes.
             </Typography>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/contact"><Button size="lg">Get a Bulk Seat Quote</Button></Link>
@@ -117,7 +116,7 @@ export default function BPOPage() {
         <FadeIn>
           <Typography variant="h2" className="text-center mb-4">Per-Seat Deployment Kits</Typography>
           <Typography variant="lead" className="text-center mb-12 max-w-2xl mx-auto">
-            Scale-ready hardware packages — order 10 or 10,000 identical kits for perfectly uniform deployments.
+            Scale-ready hardware packages: order 10 or 10,000 identical kits for perfectly uniform deployments.
           </Typography>
         </FadeIn>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -153,7 +152,7 @@ export default function BPOPage() {
           <div className="max-w-3xl mx-auto text-center">
             <Typography variant="h2" className="mb-4">Scaling Your Contact Center?</Typography>
             <Typography variant="lead" className="mb-8">
-              Tell us your seat count and go-live date — we&apos;ll deliver identical, pre-configured kits ready for your IT team to deploy at scale.
+              Tell us your seat count and go-live date, and we&apos;ll deliver identical, pre-configured kits ready for your IT team to deploy at scale.
             </Typography>
             <Link href="/contact"><Button size="lg">Request a Bulk Seat Quote</Button></Link>
           </div>

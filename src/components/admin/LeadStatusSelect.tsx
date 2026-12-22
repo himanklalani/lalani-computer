@@ -9,37 +9,37 @@ const STATUS_CONFIG: Record<
   { label: string; color: string; bg: string; border: string }
 > = {
   new: {
-    label: "🆕 New",
+    label: "New",
     color: "text-blue-700",
     bg: "bg-blue-50",
     border: "border-blue-200",
   },
   contacted: {
-    label: "📞 Contacted",
+    label: "Contacted",
     color: "text-amber-700",
     bg: "bg-amber-50",
     border: "border-amber-200",
   },
   not_contacted: {
-    label: "⏳ Not Contacted",
+    label: "Not Contacted",
     color: "text-red-700",
     bg: "bg-red-50",
     border: "border-red-200",
   },
   followed_up: {
-    label: "🔄 Followed Up",
+    label: "Followed Up",
     color: "text-purple-700",
     bg: "bg-purple-50",
     border: "border-purple-200",
   },
   deal_done: {
-    label: "✅ Deal Done",
+    label: "Deal Done",
     color: "text-green-700",
     bg: "bg-green-50",
     border: "border-green-200",
   },
   not_interested: {
-    label: "❌ Not Interested",
+    label: "Not Interested",
     color: "text-gray-500",
     bg: "bg-gray-50",
     border: "border-gray-200",
@@ -105,9 +105,6 @@ export function LeadStatusSelect({ leadId, initialStatus, adminSecret }: Props) 
           </option>
         ))}
       </select>
-      {saving && (
-        <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-primary rounded-full animate-ping" />
-      )}
     </div>
   );
 }

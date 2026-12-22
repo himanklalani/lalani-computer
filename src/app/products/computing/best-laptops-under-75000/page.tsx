@@ -70,11 +70,6 @@ export default function BestLaptopsUnder75kPage() {
         <div className="max-w-3xl mx-auto px-4 md:px-6">
           <FadeIn>
             <div className="mb-8">
-              <div className="flex items-center gap-4 mb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1.5 rounded-md">
-                  Premium Guide
-                </span>
-              </div>
               <Typography variant="h1" className="mb-6 leading-tight text-3xl md:text-4xl lg:text-5xl">
                 Best Laptops Under ₹75,000: Premium Performance
               </Typography>
@@ -113,7 +108,7 @@ export default function BestLaptopsUnder75kPage() {
               <p>The <strong>HP 15 i5</strong> strikes a perfect balance between performance and aesthetics. It features a micro-edge display for an immersive viewing experience and HP's Fast Charge technology. The keyboard is highly tactile, making it a favorite among writers and coders.</p>
 
               <h2>Ready for an Executive Upgrade?</h2>
-              <p>Don't just buy a laptop—invest in your productivity. Contact Lalani Computers via WhatsApp to get the lowest B2B pricing on these premium models.</p>
+              <p>Don't just buy a laptop, invest in your productivity. Contact Lalani Computers via WhatsApp to get the lowest B2B pricing on these premium models.</p>
               
             </div>
             

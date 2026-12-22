@@ -37,13 +37,13 @@ const deploymentKits = [
     name: "Branch Networking Kit",
     icon: <Wifi className="w-6 h-6" />,
     contents: [<span key="1"><Link href="/products/networking-security" className="hover:text-primary transition-colors underline decoration-primary/30">24-Port Managed PoE Switch</Link></span>, "Enterprise Access Point", "Hardware Firewall (UTM)", "Cat6A Patch Cables (Pre-cut)", "Wall-Mount Server Rack (6U)", "Structured Cabling Kit"],
-    useCase: "Everything needed to wire up a branch from zero — WAN uplink to last-mile desk drops.",
+    useCase: "Everything needed to wire up a branch from zero, from WAN uplink to last-mile desk drops.",
   },
   {
     name: "Server Room Starter Kit",
     icon: <Server className="w-6 h-6" />,
     contents: [<span key="1"><Link href="/products/servers" className="hover:text-primary transition-colors underline decoration-primary/30">Rack Server (Xeon, 64GB ECC)</Link></span>, "2TB SAS RAID Storage", <span key="2"><Link href="/products/peripherals-power" className="hover:text-primary transition-colors underline decoration-primary/30">Online UPS (3KVA)</Link></span>, "42U Floor-Standing Rack", "Environmental Monitor (Temp/Humidity)", "KVM Console"],
-    useCase: "Core banking applications, Active Directory, and local backups — everything in one shipment.",
+    useCase: "Core banking applications, Active Directory, and local backups, all delivered in one shipment.",
   },
   {
     name: "Security & Compliance Kit",
@@ -98,10 +98,9 @@ export default function BFSIPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Industry Expertise</Typography>
             <Typography variant="h1" className="mb-6">Secure IT Infrastructure & Networking Solutions for BFSI</Typography>
             <Typography variant="lead">
-              From branch rollouts to data center refreshes — we deliver compliance-grade IT hardware kits that your team can deploy in hours, not weeks.
+              From branch rollouts to data center refreshes, we deliver compliance-grade IT hardware kits that your team can deploy in hours, not weeks.
             </Typography>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/contact"><Button size="lg">Get a Branch IT Quote</Button></Link>

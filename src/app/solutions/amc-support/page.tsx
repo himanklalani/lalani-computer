@@ -101,7 +101,6 @@ export default function AMCSupportPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Zero Downtime</Typography>
             <Typography variant="h1" className="mb-6">Computer AMC & Network LAN AMC in Mumbai</Typography>
             <Typography variant="lead">
               Keep your corporate team running smoothly with our dedicated AMC services. We handle the IT headaches so you can focus on your business.
@@ -169,7 +168,6 @@ export default function AMCSupportPage() {
       <Section variant="white" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <FadeIn>
-            <Typography variant="eyebrow" className="mb-4">FAQs</Typography>
             <Typography variant="h2" className="mb-4">Frequently Asked Questions</Typography>
             <Typography variant="lead">Common questions about our IT AMC support.</Typography>
           </FadeIn>

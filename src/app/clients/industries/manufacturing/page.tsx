@@ -31,7 +31,7 @@ const factoryKits = [
     name: "Factory Floor Wi-Fi Kit",
     icon: <Wifi className="w-6 h-6" />,
     contents: ["Industrial Outdoor Access Points (4x, IP67)", "24-Port Industrial PoE Switch", "Outdoor Cat6 Cable (500m Spool)", "Weatherproof Junction Boxes (10x)", "Mounting Brackets + Steel Poles", "Site Survey & Heatmap Report"],
-    useCase: "Blanket Wi-Fi coverage across shop floors, warehouses, and loading docks — even in high-interference environments with heavy machinery.",
+    useCase: "Blanket Wi-Fi coverage across shop floors, warehouses, and loading docks, even in high-interference environments with heavy machinery.",
   },
   {
     name: "Production Line Workstation Kit",
@@ -100,10 +100,9 @@ export default function ManufacturingPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Industry Expertise</Typography>
             <Typography variant="h1" className="mb-6">Industrial IT Setups & Factory-Floor Networking for Manufacturing</Typography>
             <Typography variant="lead">
-              Industrial-grade IT kits built for factory floors — vibration-proof, dust-sealed, and engineered for 24/7 uptime alongside heavy machinery.
+              Industrial-grade IT kits built for factory floors: vibration-proof, dust-sealed, and engineered for 24/7 uptime alongside heavy machinery.
             </Typography>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/contact"><Button size="lg">Get a Plant IT Quote</Button></Link>
@@ -153,7 +152,7 @@ export default function ManufacturingPage() {
           <div className="max-w-3xl mx-auto text-center">
             <Typography variant="h2" className="mb-4">Upgrading Your Plant&apos;s IT?</Typography>
             <Typography variant="lead" className="mb-8">
-              Share your plant layout and production line count — we&apos;ll deliver zone-wise kits with industrial-grade hardware recommendations.
+              Share your plant layout and production line count, and we&apos;ll deliver zone-wise kits with industrial-grade hardware recommendations.
             </Typography>
             <Link href="/contact"><Button size="lg">Request a Plant IT Quote</Button></Link>
           </div>

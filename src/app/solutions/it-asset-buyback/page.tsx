@@ -89,7 +89,6 @@ export default function ITAssetBuybackPage() {
       <Section variant="dark" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow" className="text-primary-light">Enterprise ITAD & Wholesale</Typography>
             <Typography variant="h1" className="text-white mb-6">Secure IT Asset Buyback & Refurbished Server Wholesale in Mumbai</Typography>
             <Typography variant="lead" className="text-beige/70 mb-8">
               We provide enterprise IT Asset Disposition (ITAD) for corporates upgrading their hardware. We buy your old servers, securely wipe your data adhering to NIST 800-88 guidelines, and act as Mumbai's premier wholesaler for refurbished server components.

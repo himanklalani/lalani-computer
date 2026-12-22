@@ -90,7 +90,6 @@ export default function NetworkingSecurityPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Secure Connectivity</Typography>
             <Typography variant="h1" className="mb-6">Enterprise Networking & Corporate Security Solutions</Typography>
             <Typography variant="lead">
               A fast business needs a reliable network. We supply, configure, and install everything from core data center switches and perimeter firewalls to office-wide Wi-Fi and HD surveillance systems.
@@ -231,7 +230,6 @@ export default function NetworkingSecurityPage() {
       <Section variant="light" className="border-t border-primary/10 py-16">
         <div className="max-w-5xl mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <Typography variant="eyebrow" className="text-primary mb-2">Network Infrastructure Lifecycle</Typography>
             <Typography variant="h2" className="text-2xl sm:text-3xl font-extrabold text-text-dark">
               Switch & Firewall Repair or Surplus Buyback
             </Typography>

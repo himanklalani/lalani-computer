@@ -41,10 +41,9 @@ export default function GuidePage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-3xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">IT Guide</Typography>
             <Typography variant="h1" className="mb-6">The Complete Corporate Workstation & Accessories Guide 2026</Typography>
             <Typography variant="lead">
-              OEM docking stations, dual monitors, ergonomic peripherals — everything you need to build the perfect high-productivity desk setup.
+              OEM docking stations, dual monitors, ergonomic peripherals: everything you need to build the perfect high-productivity desk setup.
             </Typography>
           </FadeIn>
         </div>

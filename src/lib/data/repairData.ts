@@ -149,7 +149,7 @@ export const REPAIR_CATEGORIES: Record<string, RepairCategory> = {
     turnaroundTime: "24 – 48 Hours Standard",
     warrantyPeriod: "30-Day Service Warranty",
     iconName: "Cpu",
-    overview: "When a laptop or desktop motherboard fails, authorized brand centers frequently quote exorbitant prices for complete board replacement. In reality, most failures stem from isolated component issues—such as a shorted 19V input MOSFET, a blown PWM charging controller, or liquid-damaged trace. We isolate and renew the exact faulty semiconductor, restoring your original board with doorstep logistics across Mumbai.",
+    overview: "When a laptop or desktop motherboard fails, authorized brand centers frequently quote exorbitant prices for complete board replacement. In reality, most failures stem from isolated component issues, such as a shorted 19V input MOSFET, a blown PWM charging controller, or liquid-damaged trace. We isolate and renew the exact faulty semiconductor, restoring your original board with doorstep logistics across Mumbai.",
     commonIssues: [
       {
         issue: "No Power / Complete Dead State",

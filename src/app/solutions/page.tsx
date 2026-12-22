@@ -150,7 +150,6 @@ export default function SolutionsPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Turnkey Services</Typography>
             <Typography variant="h1" className="mb-6">Turnkey IT Solutions, Done End‑to‑End.</Typography>
             <Typography variant="lead">
               From bare walls to a fully functioning corporate network, we handle the entire hardware lifecycle so your team can focus on software and growth.

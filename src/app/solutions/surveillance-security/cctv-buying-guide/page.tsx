@@ -46,7 +46,7 @@ export default function GuidePage() {
             },
             {
               title: "Edge AI",
-              desc: "Modern IP cameras can automatically detect line-crossing, recognize license plates, and trigger alarms if someone enters a restricted zone after hours—without requiring a human to watch the screen."
+              desc: "Modern IP cameras can automatically detect line-crossing, recognize license plates, and trigger alarms if someone enters a restricted zone after hours, without requiring a human to watch the screen."
             }
           ]
         },

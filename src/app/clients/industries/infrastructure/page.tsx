@@ -43,7 +43,7 @@ const siteKits = [
     name: "Construction Site CCTV Kit",
     icon: <Camera className="w-6 h-6" />,
     contents: ["Outdoor Bullet Cameras (6x, IP67 Rated)", "8-Channel NVR with 4TB HDD", "Solar-Powered PoE Switch (Optional)", "4G SIM Router for Remote Viewing", "Mounting Poles + Clamps", "Weatherproof Junction Boxes"],
-    useCase: "Monitor material theft, worker safety, and progress — remotely viewable from the head office even when the site has no wired internet.",
+    useCase: "Monitor material theft, worker safety, and progress, remotely viewable from the head office even when the site has no wired internet.",
   },
   {
     name: "Sales Gallery / Experience Center Kit",
@@ -61,7 +61,7 @@ const siteKits = [
     name: "Multi-Site Networking Kit",
     icon: <Wifi className="w-6 h-6" />,
     contents: ["Managed Switch (24-Port PoE)", "Outdoor Access Points (3x)", "Site-to-HQ VPN Router", "Cat6 Outdoor-Rated Cable (300m)", "Rack-Mount Patch Panel", "Cable Ties + Conduit + Trunking"],
-    useCase: "Full networking backbone for large construction campuses — offices, labour camps, and material yards all on one secure network.",
+    useCase: "Full networking backbone for large construction campuses, keeping offices, labour camps, and material yards all on one secure network.",
   },
 ];
 
@@ -100,7 +100,6 @@ export default function InfrastructurePage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Industry Expertise</Typography>
             <Typography variant="h1" className="mb-6">Turnkey IT Setups & Site Office Networking for Real Estate</Typography>
             <Typography variant="lead">
               Rugged, dust-proof IT kits built for construction sites, sales galleries, and multi-site campuses. Engineered to survive harsh conditions and deploy fast.
@@ -117,7 +116,7 @@ export default function InfrastructurePage() {
         <FadeIn>
           <Typography variant="h2" className="text-center mb-4">Site-Ready Deployment Kits</Typography>
           <Typography variant="lead" className="text-center mb-12 max-w-2xl mx-auto">
-            Pre-packaged hardware designed for the realities of construction — dust, heat, unstable power, and zero existing infrastructure.
+            Pre-packaged hardware designed for the realities of construction: dust, heat, unstable power, and zero existing infrastructure.
           </Typography>
         </FadeIn>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -153,7 +152,7 @@ export default function InfrastructurePage() {
           <div className="max-w-3xl mx-auto text-center">
             <Typography variant="h2" className="mb-4">Setting Up a New Project Site?</Typography>
             <Typography variant="lead" className="mb-8">
-              Share your site layout and requirements — we&apos;ll deliver everything in labelled boxes, ready for your site engineer to deploy.
+              Share your site layout and requirements, and we&apos;ll deliver everything in labelled boxes, ready for your site engineer to deploy.
             </Typography>
             <Link href="/contact"><Button size="lg">Request a Site IT Quote</Button></Link>
           </div>

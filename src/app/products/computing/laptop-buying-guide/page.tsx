@@ -70,11 +70,6 @@ export default function LaptopBuyingGuidePage() {
         <div className="max-w-3xl mx-auto px-4 md:px-6">
           <FadeIn>
             <div className="mb-8">
-              <div className="flex items-center gap-4 mb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1.5 rounded-md">
-                  Ultimate Guide
-                </span>
-              </div>
               <Typography variant="h1" className="mb-6 leading-tight text-3xl md:text-4xl lg:text-5xl">
                 Top 10 Laptops to Buy in 2026
               </Typography>

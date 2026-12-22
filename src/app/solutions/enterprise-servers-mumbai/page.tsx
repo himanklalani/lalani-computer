@@ -101,7 +101,6 @@ export default function EnterpriseServersMumbaiPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">IT Infrastructure</Typography>
             <Typography variant="h1" className="mb-6">Enterprise Servers in Mumbai</Typography>
             <Typography variant="lead">
               As a premier IT hardware provider in Mumbai with over 30 years of experience, we specialize in supplying, installing, and maintaining enterprise-grade servers for SMEs, startups, and large corporations.
@@ -184,7 +183,6 @@ export default function EnterpriseServersMumbaiPage() {
       <Section variant="white" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <FadeIn>
-            <Typography variant="eyebrow" className="mb-4">FAQs</Typography>
             <Typography variant="h2" className="mb-4">Frequently Asked Questions</Typography>
             <Typography variant="lead">Common questions about procuring enterprise servers.</Typography>
           </FadeIn>

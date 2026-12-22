@@ -103,7 +103,6 @@ export default function RepairsPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">DOORSTEP & ON-SITE IT HARDWARE SUPPORT</Typography>
             <Typography variant="h1" className="mb-6">IT Hardware Repair & Upgrades</Typography>
             <Typography variant="lead">
               From dead motherboards to massive SSD speed upgrades. Trust Mumbai&apos;s IT hardware experts to revive laptops, desktops, and servers for both individuals and corporate fleets.
@@ -204,7 +203,6 @@ export default function RepairsPage() {
       <Section variant="white" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <FadeIn>
-            <Typography variant="eyebrow" className="mb-4">FAQs</Typography>
             <Typography variant="h2" className="mb-4">Frequently Asked Questions</Typography>
             <Typography variant="lead">Common questions from individuals and corporate buyers in Mumbai.</Typography>
           </FadeIn>

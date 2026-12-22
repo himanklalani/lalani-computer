@@ -90,10 +90,9 @@ export default function OfficeElectronicsPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Smart Office Tech</Typography>
             <Typography variant="h1" className="mb-6">Printers, AV & Telecommunications</Typography>
             <Typography variant="lead">
-              Modernize your workspace. We provide the essential electronics that keep your office running—from heavy-duty network copiers to immersive boardroom conferencing systems.
+              Modernize your workspace. We provide the essential electronics that keep your office running, from heavy-duty network copiers to immersive boardroom conferencing systems.
             </Typography>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/contact"><Button size="lg">Get an Equipment Quote</Button></Link>

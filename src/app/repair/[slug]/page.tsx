@@ -185,10 +185,6 @@ export default async function RepairCategoryPage({ params }: PageProps) {
       <Section variant="dark" className="pt-16 pb-20 relative bg-primary-dark">
         <div className="max-w-5xl mx-auto text-center px-4">
           <FadeIn>
-            <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-primary-light border border-white/15 text-xs font-bold uppercase tracking-wider mb-6">
-              <Wrench className="w-3.5 h-3.5" />
-              <span>{category.eyebrow}</span>
-            </div>
             <Typography variant="h1" className="text-white text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 leading-tight">
               {category.headline}
             </Typography>
@@ -244,9 +240,6 @@ export default async function RepairCategoryPage({ params }: PageProps) {
       {/* Direct Answer Block for AEO */}
       <section className="bg-warm-bg1/60 py-8 border-b border-primary/10">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
-            Service Scope & Operations
-          </p>
           <p className="text-sm md:text-base text-text-dark/90 leading-relaxed font-medium">
             {category.overview}
           </p>
@@ -257,7 +250,6 @@ export default async function RepairCategoryPage({ params }: PageProps) {
       <Section variant="light" className="py-16">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <Typography variant="eyebrow" className="text-primary mb-2">Common Faults & Remediation</Typography>
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl font-extrabold mb-3">
               Diagnostic & Resolution Breakdown
             </Typography>
@@ -297,7 +289,6 @@ export default async function RepairCategoryPage({ params }: PageProps) {
       <Section variant="dark" className="py-16 bg-primary-dark text-white">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <Typography variant="eyebrow" className="text-primary-light mb-2">Technical Standards</Typography>
             <Typography variant="h2" className="text-white text-2xl sm:text-3xl font-extrabold mb-3">
               Specialized Service Capabilities
             </Typography>
@@ -340,7 +331,6 @@ export default async function RepairCategoryPage({ params }: PageProps) {
       <Section variant="light" className="py-16">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <Typography variant="eyebrow" className="text-primary mb-2">Service Lifecycle</Typography>
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl font-extrabold mb-3">
               How Doorstep & On-Site Repair Works
             </Typography>
@@ -403,7 +393,6 @@ export default async function RepairCategoryPage({ params }: PageProps) {
       <section id="service-booking" className="py-16 bg-warm-bg1/40 border-t border-primary/10">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <Typography variant="eyebrow" className="text-primary mb-2">Schedule Service</Typography>
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl font-extrabold mb-3">
               Book Doorstep Pickup for {category.title}
             </Typography>
@@ -417,7 +406,6 @@ export default async function RepairCategoryPage({ params }: PageProps) {
       <Section variant="light" className="py-16 border-t border-primary/10">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <div className="text-center mb-10">
-            <Typography variant="eyebrow" className="text-primary mb-2">Common Inquiries</Typography>
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl font-extrabold mb-3">
               {category.title} FAQs
             </Typography>
@@ -431,7 +419,6 @@ export default async function RepairCategoryPage({ params }: PageProps) {
       <Section variant="dark" className="py-16 bg-primary-dark text-white border-t border-white/10">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <Typography variant="eyebrow" className="text-primary-light mb-2">Related Support</Typography>
             <Typography variant="h2" className="text-white text-2xl sm:text-3xl font-extrabold mb-3">
               Explore Other Hardware Repair Services
             </Typography>

@@ -100,7 +100,6 @@ export function ProductCategoryGridSection() {
       <div className="relative z-10">
         <SectionHeader
           title="What We Supply"
-          eyebrow="Our Inventory"
           subtitle="Explore our comprehensive hardware & software catalog."
         />
         <SwipeHint className="pr-4" />

@@ -31,13 +31,13 @@ const roomKits = [
     name: "Patient Room Kit",
     icon: <HeartPulse className="w-6 h-6" />,
     contents: ["Bedside Info Display (10\" Tablet Mount)", "Cat6 Ethernet Drop (Pre-terminated)", "PoE Nurse Call Integration Cable", "Wall-Mount Data Point (RJ45 + Power)", "Cable Management Trunking (2m)", "Antimicrobial Keyboard + Mouse"],
-    useCase: "Each patient room receives a sealed box. Your maintenance team mounts the display, connects the ethernet drop, and the room is digitally live — no IT specialist needed.",
+    useCase: "Each patient room receives a sealed box. Your maintenance team mounts the display, connects the ethernet drop, and the room is digitally live with no IT specialist needed.",
   },
   {
     name: "Nursing Station Kit",
     icon: <Monitor className="w-6 h-6" />,
     contents: ["All-in-One Desktop (i5, 16GB, Medical-Grade)", "24\" Clinical Display (DICOM-Ready)", "Barcode/Wristband Scanner", "Thermal Label Printer", "8-Port PoE Switch", "Surge-Protected UPS (1KVA)"],
-    useCase: "Complete workstation for nursing stations — HIS/EMR ready, with barcode scanning for patient tracking and medication verification.",
+    useCase: "Complete workstation for nursing stations, HIS/EMR ready, with barcode scanning for patient tracking and medication verification.",
   },
   {
     name: "OT & ICU Networking Kit",
@@ -49,13 +49,13 @@ const roomKits = [
     name: "Hospital Surveillance Kit",
     icon: <Camera className="w-6 h-6" />,
     contents: ["IP Dome Cameras (8x, Vandal-Proof)", "16-Channel NVR with 8TB Storage", "PoE Injector Hub", "Outdoor Bullet Cameras (4x, IR Night Vision)", "90-Day Recording Retention", "Remote Viewing App License"],
-    useCase: "Cover entrances, wards, pharmacies, and parking — NABH-compliant surveillance with tamper-proof evidence storage.",
+    useCase: "Cover entrances, wards, pharmacies, and parking with NABH-compliant surveillance and tamper-proof evidence storage.",
   },
   {
     name: "Server & Data Backup Kit",
     icon: <HardDrive className="w-6 h-6" />,
     contents: ["Rack Server (Dual Xeon, 128GB ECC)", "NAS Storage (4-Bay, 16TB RAID)", "LTO Tape Drive for Archival", "Online UPS (5KVA)", "42U Server Rack with PDU", "Environmental Monitor (Temp/Humidity/Leak)"],
-    useCase: "PACS imaging, HIS database, and patient records — redundant storage with tape archival to meet NABH and HIPAA retention mandates.",
+    useCase: "PACS imaging, HIS database, and patient records on redundant storage with tape archival to meet NABH and HIPAA retention mandates.",
   },
   {
     name: "Biometric Access & Pharmacy Kit",
@@ -109,10 +109,9 @@ export default function HealthcarePage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Industry Expertise</Typography>
             <Typography variant="h1" className="mb-6">Specialized IT Hardware & Surveillance for Healthcare & Pharma</Typography>
             <Typography variant="lead">
-              Curated, room-ready hardware boxes for every zone in your hospital. Your maintenance team unpacks, mounts, and connects — no IT specialist required for deployment.
+              Curated, room-ready hardware boxes for every zone in your hospital. Your maintenance team unpacks, mounts, and connects with no IT specialist required for deployment.
             </Typography>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/contact"><Button size="lg">Get a Hospital IT Quote</Button></Link>
@@ -126,7 +125,7 @@ export default function HealthcarePage() {
         <FadeIn>
           <Typography variant="h2" className="text-center mb-4">Room-Ready Deployment Kits</Typography>
           <Typography variant="lead" className="text-center mb-12 max-w-2xl mx-auto">
-            Each sealed box contains everything for a specific hospital zone. Unbox, mount, plug in — done.
+            Each sealed box contains everything for a specific hospital zone. Unbox, mount, plug in, and you are done.
           </Typography>
         </FadeIn>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -183,7 +182,7 @@ export default function HealthcarePage() {
           <div className="max-w-3xl mx-auto text-center">
             <Typography variant="h2" className="mb-4">Equipping a New Hospital Wing?</Typography>
             <Typography variant="lead" className="mb-8">
-              Share your floor plan and room count — we&apos;ll send zone-wise kit recommendations with pricing within 48 hours.
+              Share your floor plan and room count, and we&apos;ll send zone-wise kit recommendations with pricing within 48 hours.
             </Typography>
             <Link href="/contact"><Button size="lg">Request a Hospital IT Quote</Button></Link>
           </div>

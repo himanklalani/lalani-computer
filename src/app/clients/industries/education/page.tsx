@@ -37,7 +37,7 @@ const campusKits = [
     name: "Computer Lab Kit (30 Seats)",
     icon: <Monitor className="w-6 h-6" />,
     contents: ["Desktop PCs (30x, i3, 8GB, SSD)", "20\" LED Monitors (30x)", "Keyboards + Mice (30x)", "48-Port Managed Switch", "Teacher Control Software License", "Structured Cabling (30 Drops)"],
-    useCase: "A complete 30-seat lab delivered in one shipment. Pre-imaged PCs with teacher monitoring software — block distractions and broadcast screens during lessons.",
+    useCase: "A complete 30-seat lab delivered in one shipment. Pre-imaged PCs with teacher monitoring software to block distractions and broadcast screens during lessons.",
   },
   {
     name: "Campus Wi-Fi Kit",
@@ -61,7 +61,7 @@ const campusKits = [
     name: "Campus Surveillance Kit",
     icon: <Camera className="w-6 h-6" />,
     contents: ["ANPR Cameras (Gate Entry/Exit)", "Dome Cameras (Corridors, 20x)", "PTZ Camera (Playground/Ground)", "64-Channel NVR with 32TB", "Guard Station Monitor (42\")", "Mobile App for Admin Viewing"],
-    useCase: "Full campus security — license plate recognition at gates, corridor monitoring, and playground PTZ cameras controllable from the principal's office.",
+    useCase: "Full campus security with license plate recognition at gates, corridor monitoring, and playground PTZ cameras controllable from the principal's office.",
   },
 ];
 
@@ -100,10 +100,9 @@ export default function EducationPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Industry Expertise</Typography>
             <Typography variant="h1" className="mb-6">Campus Networking & IT Hardware Solutions for Education</Typography>
             <Typography variant="lead">
-              Complete IT kits for smart classrooms, computer labs, and campus-wide networking. Delivered ready to deploy — your maintenance team handles the rest.
+              Complete IT kits for smart classrooms, computer labs, and campus-wide networking. Delivered ready to deploy so your maintenance team handles the rest.
             </Typography>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/contact"><Button size="lg">Get a Campus IT Quote</Button></Link>
@@ -117,7 +116,7 @@ export default function EducationPage() {
         <FadeIn>
           <Typography variant="h2" className="text-center mb-4">Campus-Ready Deployment Kits</Typography>
           <Typography variant="lead" className="text-center mb-12 max-w-2xl mx-auto">
-            Pre-packaged hardware for every zone on campus — classrooms, labs, libraries, exam halls, and security.
+            Pre-packaged hardware for every zone on campus, including classrooms, labs, libraries, exam halls, and security.
           </Typography>
         </FadeIn>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -153,7 +152,7 @@ export default function EducationPage() {
           <div className="max-w-3xl mx-auto text-center">
             <Typography variant="h2" className="mb-4">Building a New Campus?</Typography>
             <Typography variant="lead" className="mb-8">
-              Share your campus map and classroom count — we&apos;ll deliver room-by-room kits with everything your facilities team needs to set up.
+              Share your campus map and classroom count, and we&apos;ll deliver room-by-room kits with everything your facilities team needs to set up.
             </Typography>
             <Link href="/contact"><Button size="lg">Request a Campus IT Quote</Button></Link>
           </div>

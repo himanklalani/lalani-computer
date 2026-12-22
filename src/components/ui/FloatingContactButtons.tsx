@@ -73,7 +73,6 @@ export function FloatingContactButtons() {
       label: "WhatsApp",
       color: "bg-[#25D366]",
       glow: "shadow-[0_0_20px_rgba(37,211,102,0.6)]",
-      animate: true
     },
     {
       icon: <Phone size={24} />,
@@ -171,19 +170,10 @@ export function FloatingContactButtons() {
                   {item.label}
                 </span>
 
-                {/* Icon with potential glow pulse */}
-                <motion.div
-                  animate={item.animate ? {
-                    scale: [1, 1.1, 1],
-                  } : {}}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                >
+                {/* Icon */}
+                <div>
                   {item.icon}
-                </motion.div>
+                </div>
               </motion.a>
             ))}
           </div>

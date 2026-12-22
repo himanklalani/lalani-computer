@@ -41,7 +41,7 @@ export function buildEmailHTML(data: LeadNotificationPayload) {
         <!-- Header -->
         <tr>
           <td style="background:linear-gradient(135deg, #1925AA 0%, #0d1566 100%);padding:28px 36px;color:#ffffff;">
-            <p style="margin:0;font-family:sans-serif;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#ffd700;">⚡ NEW WEBSITE LEAD ALERT</p>
+            <p style="margin:0;font-family:sans-serif;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#ffd700;">NEW WEBSITE LEAD ALERT</p>
             <h1 style="margin:6px 0 0;font-family:sans-serif;font-size:24px;font-weight:800;color:#ffffff;">
               ${data.name}
             </h1>
@@ -55,14 +55,14 @@ export function buildEmailHTML(data: LeadNotificationPayload) {
         <tr>
           <td style="background:#fbfbfd;padding:16px 20px;border-bottom:1px solid #eef0f8;text-align:center;">
             <a href="${dashboardUrl}" style="display:inline-block;background:#1925AA;color:#ffffff;font-family:sans-serif;font-size:12px;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:8px;margin:3px;">
-              📊 Open in Leads Dashboard
+              Open in Leads Dashboard
             </a>
             ${phoneClean ? `
             <a href="${whatsAppUrl}" style="display:inline-block;background:#25D366;color:#ffffff;font-family:sans-serif;font-size:12px;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:8px;margin:3px;">
-              💬 WhatsApp Client
+              WhatsApp Client
             </a>
             <a href="tel:${data.phone}" style="display:inline-block;background:#ffffff;color:#1925AA;border:1px solid #1925AA;font-family:sans-serif;font-size:12px;font-weight:700;text-decoration:none;padding:9px 16px;border-radius:8px;margin:3px;">
-              📞 Call ${data.phone}
+              Call ${data.phone}
             </a>` : ""}
           </td>
         </tr>
@@ -143,7 +143,7 @@ export async function sendLeadNotification(leadData: LeadNotificationPayload): P
         from: smtpFrom,
         to: recipients,
         replyTo: leadData.email || undefined,
-        subject: `⚡ New Lead Alert: ${leadData.requirementType || "General Enquiry"} — ${leadData.name}`,
+        subject: `New Lead Alert: ${leadData.requirementType || "General Enquiry"} - ${leadData.name}`,
         html: buildEmailHTML(leadData),
       };
 
@@ -164,10 +164,10 @@ export async function sendLeadNotification(leadData: LeadNotificationPayload): P
       }
 
       const info = await transporter.sendMail(mailOptions);
-      console.log("✅ [Brevo SMTP] Lead notification sent successfully:", info.messageId);
+      console.log("[Brevo SMTP] Lead notification sent successfully:", info.messageId);
       emailDelivered = true;
     } catch (smtpErr) {
-      console.error("❌ [Brevo SMTP] Delivery error:", smtpErr);
+      console.error("[Brevo SMTP] Delivery error:", smtpErr);
     }
   }
 
@@ -181,7 +181,7 @@ export async function sendLeadNotification(leadData: LeadNotificationPayload): P
         from: `Lalani Computers Website <${fromAddress}>`,
         to: [toEmail],
         replyTo: leadData.email || undefined,
-        subject: `⚡ New Lead: ${leadData.requirementType || "General"} — ${leadData.name}`,
+        subject: `New Lead: ${leadData.requirementType || "General"} - ${leadData.name}`,
         html: buildEmailHTML(leadData),
       };
 

@@ -57,7 +57,6 @@ export const GuideLayout: React.FC<GuideLayoutProps> = ({
       <Section variant="light" className="pt-16 pb-12 md:pt-24 md:pb-20 bg-gradient-to-br from-warm-bg1 to-white">
         <div className="max-w-4xl mx-auto text-center px-4">
           <FadeIn>
-            <Typography variant="eyebrow" className="mb-4">IT Implementation Guide</Typography>
             <Typography variant="h1" className="mb-6 leading-tight">{title}</Typography>
             <Typography variant="lead" className="max-w-3xl mx-auto text-text-dark/80">
               {description}

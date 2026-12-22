@@ -10,7 +10,7 @@ export const testimonials = [
   { tempId: 9, testimonial: "Small place but ok", by: "Darshan Maurya", rating: 4 },
   { tempId: 14, testimonial: "Best in city", by: "Salu Rocks", rating: 5 },
   { tempId: 13, testimonial: "Best products", by: "Shaurya Khandpur", rating: 5 },
-  { tempId: 11, testimonial: "Best service! 😀", by: "Dev", rating: 5 },
+  { tempId: 11, testimonial: "Best service!", by: "Dev", rating: 5 },
   { tempId: 7, testimonial: "Found rarely available items", by: "Khush Jain", rating: 5 },
   { tempId: 10, testimonial: "Great service!", by: "Khushbu Patekar", rating: 5 },
   { tempId: 6, testimonial: "Great help in buying laptop, printer, or any computer needs.", by: "Shraddha Agarwal", rating: 5 },

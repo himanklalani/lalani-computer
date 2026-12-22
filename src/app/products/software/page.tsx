@@ -121,7 +121,6 @@ export default function SoftwarePage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Licensing & Security</Typography>
             <Typography variant="h1" className="mb-6">Corporate Software & Endpoint Security</Typography>
             <Typography variant="lead">
               Ensure your business runs legally, securely, and efficiently. We provide comprehensive enterprise software licensing, from everyday productivity suites to advanced server virtualization and cybersecurity defenses.
@@ -260,7 +259,6 @@ export default function SoftwarePage() {
       <Section variant="light" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <FadeIn>
-            <Typography variant="eyebrow" className="mb-4">FAQs</Typography>
             <Typography variant="h2" className="mb-4">Frequently Asked Questions</Typography>
             <Typography variant="lead">Common questions about enterprise software and volume licensing.</Typography>
           </FadeIn>

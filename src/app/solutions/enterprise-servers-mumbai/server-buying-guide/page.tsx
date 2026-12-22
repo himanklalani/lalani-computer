@@ -30,7 +30,7 @@ export default function GuidePage() {
       description="Are you buying too much compute power, or not enough? Here is how to navigate the complex world of enterprise servers without wasting your IT budget."
       introTitle="The Cloud vs. On-Premise Reality"
       introParagraphs={[
-        "For the last decade, everyone was told to 'move everything to the cloud.' But in 2026, companies are realizing the truth: monthly cloud subscription fees for heavy, constant workloads are exorbitant. For predictable, heavy data lifting—like ERP systems, large databases, or video archiving—an on-premise enterprise server pays for itself in less than 18 months.",
+        "For the last decade, everyone was told to 'move everything to the cloud.' But in 2026, companies are realizing the truth: monthly cloud subscription fees for heavy, constant workloads are exorbitant. For predictable, heavy data lifting, like ERP systems, large databases, or video archiving, an on-premise enterprise server pays for itself in less than 18 months.",
         "But choosing the wrong server architecture can leave you with massive bottlenecks."
       ]}
       sections={[

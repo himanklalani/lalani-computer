@@ -150,10 +150,6 @@ export function RepairServiceBooking({ className = "" }: { className?: string })
     <div className={`bg-white rounded-3xl shadow-xl border border-primary/10 overflow-hidden ${className}`}>
       {/* Header */}
       <div className="bg-primary-dark text-white p-6 md:p-8">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary-light mb-1">
-          <Wrench className="w-4 h-4" />
-          <span>Doorstep Pickup & On-Site Corporate Service</span>
-        </div>
         <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-white">
           Schedule Hardware Diagnostic & Repair
         </h3>

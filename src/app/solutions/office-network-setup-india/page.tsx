@@ -101,7 +101,6 @@ export default function OfficeNetworkSetupPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Network Connectivity</Typography>
             <Typography variant="h1" className="mb-6">Office Network Setup Company India</Typography>
             <Typography variant="lead">
               We design, install, and manage corporate LAN/WAN networking and seamless, high-density Wi-Fi infrastructure for modern workplaces across India.
@@ -169,7 +168,6 @@ export default function OfficeNetworkSetupPage() {
       <Section variant="white" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <FadeIn>
-            <Typography variant="eyebrow" className="mb-4">FAQs</Typography>
             <Typography variant="h2" className="mb-4">Frequently Asked Questions</Typography>
             <Typography variant="lead">Common questions about our office networking solutions.</Typography>
           </FadeIn>

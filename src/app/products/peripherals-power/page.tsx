@@ -145,7 +145,6 @@ export default function PeripheralsPowerPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Essentials & Backup</Typography>
             <Typography variant="h1" className="mb-6">IT Accessories, Peripherals & Power Backup</Typography>
             <Typography variant="lead">
               The crucial components that keep your operations running. From ergonomic desk accessories and premium monitors for home offices, to robust enterprise UPS systems that protect corporate servers from power fluctuations.
@@ -284,7 +283,6 @@ export default function PeripheralsPowerPage() {
       <Section variant="light" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <FadeIn>
-            <Typography variant="eyebrow" className="mb-4">FAQs</Typography>
             <Typography variant="h2" className="mb-4">Frequently Asked Questions</Typography>
             <Typography variant="lead">Common questions from individuals and enterprises about UPS power backup and IT peripherals.</Typography>
           </FadeIn>

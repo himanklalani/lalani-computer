@@ -101,7 +101,6 @@ export default function OfficeSetupPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Turnkey Deployment</Typography>
             <Typography variant="h1" className="mb-6">Complete Office IT Setup</Typography>
             <Typography variant="lead">
               Moving to a new office or expanding your startup? We handle the entire IT infrastructure from bare walls to fully functioning workstations.
@@ -184,7 +183,6 @@ export default function OfficeSetupPage() {
       <Section variant="white" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <FadeIn>
-            <Typography variant="eyebrow" className="mb-4">FAQs</Typography>
             <Typography variant="h2" className="mb-4">Frequently Asked Questions</Typography>
             <Typography variant="lead">Common questions about deploying a new corporate office setup.</Typography>
           </FadeIn>

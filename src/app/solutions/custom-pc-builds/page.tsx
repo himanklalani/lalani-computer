@@ -101,7 +101,6 @@ export default function CustomPCBuildsPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">IT Services</Typography>
             <Typography variant="h1" className="mb-6">Best PC Builder in Mumbai</Typography>
             <Typography variant="lead">
               Don't settle for pre-built compromises. We design, assemble, and stress-test custom workstations for gamers, 3D animators, and heavy-duty corporate environments.
@@ -169,7 +168,6 @@ export default function CustomPCBuildsPage() {
       <Section variant="white" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <FadeIn>
-            <Typography variant="eyebrow" className="mb-4">FAQs</Typography>
             <Typography variant="h2" className="mb-4">Frequently Asked Questions</Typography>
             <Typography variant="lead">Common questions about custom PC building.</Typography>
           </FadeIn>

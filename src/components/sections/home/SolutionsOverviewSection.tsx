@@ -200,9 +200,6 @@ export function SolutionsOverviewSection() {
 
         {/* Section header */}
         <div className="mb-16 md:mb-20 max-w-2xl">
-          <p className="text-primary font-medium uppercase tracking-widest text-sm mb-3">
-            Our Services
-          </p>
           <h2 className="font-heading font-black text-4xl md:text-5xl lg:text-6xl text-text-dark leading-tight tracking-tight">
             Turnkey Solutions &amp; Services
           </h2>

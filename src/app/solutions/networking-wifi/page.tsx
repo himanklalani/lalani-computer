@@ -101,7 +101,6 @@ export default function NetworkingWifiPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Connectivity</Typography>
             <Typography variant="h1" className="mb-6">Enterprise Networking & Wi-Fi</Typography>
             <Typography variant="lead">
               Eliminate dead zones and bottlenecks. We design and install high-performance, secure networks for multi-floor offices, manufacturing plants, and campuses.
@@ -169,7 +168,6 @@ export default function NetworkingWifiPage() {
       <Section variant="light" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <FadeIn>
-            <Typography variant="eyebrow" className="mb-4">FAQs</Typography>
             <Typography variant="h2" className="mb-4">Frequently Asked Questions</Typography>
             <Typography variant="lead">Common questions about corporate networking in Mumbai.</Typography>
           </FadeIn>

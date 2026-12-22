@@ -49,7 +49,7 @@ const features = [
   },
   {
     description:
-      "From your first procurement idea to scaling your AMC, we provide ongoing, dedicated support—not just a one-time sale.",
+      "From your first procurement idea to scaling your AMC, we provide ongoing, dedicated support, not just a one-time sale.",
     icon: Headphones,
     title: "With you all the way",
   },

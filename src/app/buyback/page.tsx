@@ -189,10 +189,6 @@ export default function BuybackPortalPage() {
         <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]" />
         <div className="max-w-5xl mx-auto text-center relative z-10 px-4">
           <FadeIn>
-            <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-primary-light border border-white/15 text-xs font-bold uppercase tracking-wider mb-6">
-              <Building className="w-3.5 h-3.5" />
-              <span>Corporate IT Hardware Buyback • Mumbai MMR & Pan-India</span>
-            </div>
             <Typography variant="h1" className="text-white text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 leading-tight">
               Corporate IT Fleet & Server Infrastructure Liquidation
             </Typography>
@@ -248,9 +244,6 @@ export default function BuybackPortalPage() {
       {/* Direct Answer Block for AEO */}
       <section className="bg-warm-bg1/60 py-8 border-b border-primary/10">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
-            Corporate ITAD Scope & Compliance
-          </p>
           <p className="text-sm md:text-base text-text-dark/90 leading-relaxed font-medium">
             <strong>Lalani Computers</strong> provides corporate IT Asset Disposition (ITAD) and hardware decommissioning across Mumbai and Pan-India. We liquidate corporate laptop and desktop fleets, enterprise rack servers, SAN storage arrays, managed switches, and heavy facility power infrastructure (online UPS units and server racks). All storage media is sanitized using NIST 800-88 protocols with serialized destruction reports, verified on-site pickup, and immediate RTGS settlement.
           </p>
@@ -261,7 +254,6 @@ export default function BuybackPortalPage() {
       <section id="manifest-dropzone" className="py-16 md:py-20 bg-warm-bg1/40 border-b border-primary/10">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <Typography variant="eyebrow" className="text-primary mb-2">Fast Corporate Valuation</Typography>
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl font-extrabold mb-3">
               Upload Fleet Inventory
             </Typography>
@@ -278,7 +270,6 @@ export default function BuybackPortalPage() {
       <Section variant="light" className="py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <Typography variant="eyebrow" className="text-primary mb-2">Corporate Asset Categories</Typography>
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl md:text-4xl font-extrabold mb-4">
               Eligible Enterprise Hardware for Bulk Liquidation
             </Typography>
@@ -355,7 +346,6 @@ export default function BuybackPortalPage() {
       <Section variant="dark" className="py-16 bg-primary-dark text-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <Typography variant="eyebrow" className="text-primary-light mb-2">Detailed Category Hubs</Typography>
             <Typography variant="h2" className="text-white text-2xl sm:text-3xl md:text-4xl font-extrabold mb-3">
               Explore Sub-Category Liquidation Standards
             </Typography>
@@ -412,7 +402,6 @@ export default function BuybackPortalPage() {
       <section id="asset-inquiry" className="py-16 md:py-20 bg-warm-bg1/40 border-t border-primary/10">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <Typography variant="eyebrow" className="text-primary mb-2">Formal Valuation Request</Typography>
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl font-extrabold mb-3">
               Request Corporate Hardware Valuation Offer
             </Typography>
@@ -430,10 +419,6 @@ export default function BuybackPortalPage() {
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <div className="p-8 md:p-12 rounded-3xl bg-white/5 border border-white/10 flex flex-col lg:flex-row items-center justify-between gap-8">
             <div className="space-y-4 max-w-xl">
-              <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-primary-light text-xs font-bold uppercase tracking-wider">
-                <Cpu className="w-3.5 h-3.5" />
-                <span>The Lalani B2B Procurement Advantage</span>
-              </div>
               <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-white">
                 Direct Secondary Distribution: Cutting Out Third-Party Brokers
               </h3>
@@ -492,9 +477,6 @@ export default function BuybackPortalPage() {
       <Section variant="light" className="py-16 md:py-20 bg-warm-bg1/40 border-t border-primary/10">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="text-primary font-bold text-xs uppercase tracking-wider mb-3">
-              Fleet Lifecycle Extension
-            </div>
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-4 tracking-tight">
               Not Ready to Retire Your Fleet? Extend Lifespan with Component Repairs
             </Typography>
@@ -677,7 +659,6 @@ export default function BuybackPortalPage() {
       <Section variant="light" className="py-16 bg-white border-t border-primary/10">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <div className="text-center mb-12">
-            <Typography variant="eyebrow" className="text-primary mb-2">Compliance & Security</Typography>
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl font-extrabold mb-3">
               Frequently Asked Questions: Corporate ITAD
             </Typography>

@@ -49,7 +49,6 @@ export default function AboutPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Our Story</Typography>
             <Typography variant="h1" className="mb-6">30+ Years of IT Hardware Experience</Typography>
             <Typography variant="lead">
               Lalani Computers started with a simple premise: provide corporate India with dependable IT hardware faster than anyone else. Three decades later, we are a cornerstone of Mumbai's enterprise infrastructure, specializing in end-to-end <Link href="/solutions/office-setup" className="text-primary hover:underline font-medium">turnkey office IT setups</Link>.

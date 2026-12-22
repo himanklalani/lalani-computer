@@ -101,7 +101,6 @@ export default function DataCenterPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Core Infrastructure</Typography>
             <Typography variant="h1" className="mb-6">Data Center & Server Room Refresh</Typography>
             <Typography variant="lead">
               Modernize your on-premise infrastructure. We handle capacity planning, hardware migration, and server room optimization for legacy system upgrades.
@@ -184,7 +183,6 @@ export default function DataCenterPage() {
       <Section variant="white" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <FadeIn>
-            <Typography variant="eyebrow" className="mb-4">FAQs</Typography>
             <Typography variant="h2" className="mb-4">Frequently Asked Questions</Typography>
             <Typography variant="lead">Common questions about building and upgrading SME data centers.</Typography>
           </FadeIn>

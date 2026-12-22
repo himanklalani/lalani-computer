@@ -9,7 +9,6 @@ export function DeliveryAndServiceSection() {
       <div className="flex flex-col lg:flex-row items-center gap-16">
         <div className="flex-1">
           <FadeIn>
-            <Typography variant="eyebrow" className="mb-4">Logistics & Support</Typography>
             <Typography variant="h2" className="mb-6">
               Faster than e‑commerce in Mumbai.
             </Typography>
@@ -30,7 +29,7 @@ export function DeliveryAndServiceSection() {
             </FadeIn>
             <FadeIn delay={0.3} direction="left">
               <div className="flex items-center gap-4 p-4 bg-warm-bg1 rounded-xl border border-primary/5 transition-colors hover:border-primary/20">
-                <div className="w-12 h-12 bg-primary text-beige rounded-full flex items-center justify-center font-bold text-xl flex-shrink-0">🇮🇳</div>
+                <div className="w-12 h-12 bg-primary text-beige rounded-full flex items-center justify-center font-bold text-xl flex-shrink-0">IN</div>
                 <div>
                   <Typography variant="h3" className="text-lg">Pan-India Shipping</Typography>
                   <Typography variant="small">Secure delivery through trusted logistics partners.</Typography>

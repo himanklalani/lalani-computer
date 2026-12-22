@@ -139,7 +139,6 @@ export default function ComputingPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Endpoints & Devices</Typography>
             <Typography variant="h1" className="mb-6">Corporate & Professional Computing Solutions</Typography>
             <Typography variant="lead">
               Empower your workforce with reliable, business-grade computing. Whether you are an individual professional buying a single workstation or an IT manager planning a massive BPO desktop rollout, Lalani Computers is Mumbai's premier procurement partner.
@@ -156,7 +155,6 @@ export default function ComputingPage() {
       <Section variant="white" className="border-t border-primary/10">
         <div className="max-w-5xl mx-auto bg-warm-bg1 p-8 rounded-3xl border border-primary/10 shadow-lg flex flex-col md:flex-row items-center justify-between gap-8">
           <FadeIn direction="left" className="flex-1">
-            <Typography variant="eyebrow" className="text-primary mb-2">Consumer Specials</Typography>
             <Typography variant="h2" className="mb-4">Best Business Laptops Under ₹50,000</Typography>
             <Typography variant="body" className="text-text-dark/80 mb-6">
               Looking for individual purchases? Browse our curated list of budget-friendly, high-performance laptops perfect for students and home offices.
@@ -231,7 +229,7 @@ export default function ComputingPage() {
           <FadeIn>
             <Typography variant="h2" className="text-white text-center mb-4">Why Buy IT Hardware from Lalani?</Typography>
             <Typography variant="lead" className="text-center text-beige/70 mb-12">
-              E-commerce platforms cannot match our dedicated support, corporate billing, and rapid local fulfillment—whether you need 1 machine or 100.
+              E-commerce platforms cannot match our dedicated support, corporate billing, and rapid local fulfillment, whether you need 1 machine or 100.
             </Typography>
           </FadeIn>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -242,7 +240,7 @@ export default function ComputingPage() {
                 </div>
                 <div>
                   <Typography variant="h3" className="text-white text-lg mb-1">Same-Day Mumbai Dispatch</Typography>
-                  <Typography variant="small" className="text-beige/75">Massive local stock — single unit delivered today or 50 machines this week. No 3-5 day e-commerce waits.</Typography>
+                  <Typography variant="small" className="text-beige/75">Massive local stock: single unit delivered today or 50 machines this week. No 3-5 day e-commerce waits.</Typography>
                 </div>
               </div>
             </FadeIn>
@@ -253,7 +251,7 @@ export default function ComputingPage() {
                 </div>
                 <div>
                   <Typography variant="h3" className="text-white text-lg mb-1">Corporate Fleet Management</Typography>
-                  <Typography variant="small" className="text-beige/75">Custom OS imaging, asset tagging, and inventory management — your entire rollout handled end-to-end.</Typography>
+                  <Typography variant="small" className="text-beige/75">Custom OS imaging, asset tagging, and inventory management, with your entire rollout handled end-to-end.</Typography>
                 </div>
               </div>
             </FadeIn>
@@ -275,7 +273,7 @@ export default function ComputingPage() {
                 </div>
                 <div>
                   <Typography variant="h3" className="text-white text-lg mb-1">100% Genuine OEM Parts</Typography>
-                  <Typography variant="small" className="text-beige/75">Authorized HP, Dell, Lenovo & Apple partner. Full manufacturer warranty — zero grey-market risk.</Typography>
+                  <Typography variant="small" className="text-beige/75">Authorized HP, Dell, Lenovo & Apple partner. Full manufacturer warranty with zero grey-market risk.</Typography>
                 </div>
               </div>
             </FadeIn>
@@ -309,7 +307,6 @@ export default function ComputingPage() {
       <Section variant="light" className="border-t border-primary/10 py-16">
         <div className="max-w-5xl mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <Typography variant="eyebrow" className="text-primary mb-2">Complete Hardware Lifecycle Care</Typography>
             <Typography variant="h2" className="text-2xl sm:text-3xl font-extrabold text-text-dark">
               Maintain or Liquidate Your Laptops & Desktops
             </Typography>
@@ -369,7 +366,6 @@ export default function ComputingPage() {
       <Section variant="white" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <FadeIn>
-            <Typography variant="eyebrow" className="mb-4">FAQs</Typography>
             <Typography variant="h2" className="mb-4">Frequently Asked Questions</Typography>
             <Typography variant="lead">Common questions from individuals and corporate buyers in Mumbai.</Typography>
           </FadeIn>

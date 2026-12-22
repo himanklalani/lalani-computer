@@ -59,7 +59,6 @@ export default function ClientsPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Our Partners</Typography>
             <Typography variant="h1" className="mb-6">Trusted by Enterprises Across Industries</Typography>
             <Typography variant="lead" className="mb-10">
               From BFSI to Healthcare, we power the IT infrastructure of India's leading organizations with uncompromising reliability.
@@ -124,7 +123,6 @@ export default function ClientsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <FadeIn delay={0.1}>
               <div className="bg-card-dark-alt border border-white/10 p-8 rounded-2xl cursor-pointer hover:bg-white/5 transition-colors">
-                <Typography variant="eyebrow" className="text-primary-light">BFSI</Typography>
                 <Typography variant="h3" className="text-white mb-4">Branch Office Refresh for a National Bank</Typography>
                 <Typography variant="small" className="text-beige/70 block mb-2">• Deployed 150+ robust desktops & networking gear.</Typography>
                 <Typography variant="small" className="text-beige/70 block mb-2">• Strict compliance with data security norms.</Typography>
@@ -133,7 +131,6 @@ export default function ClientsPage() {
             </FadeIn>
             <FadeIn delay={0.2}>
               <div className="bg-card-dark-alt border border-white/10 p-8 rounded-2xl cursor-pointer hover:bg-white/5 transition-colors">
-                <Typography variant="eyebrow" className="text-primary-light">Healthcare</Typography>
                 <Typography variant="h3" className="text-white mb-4">Surveillance Overhaul for Major Hospital</Typography>
                 <Typography variant="small" className="text-beige/70 block mb-2">• 200+ IP Cameras with 90-day NVR retention.</Typography>
                 <Typography variant="small" className="text-beige/70 block mb-2">• Integrated biometric access across sensitive wards.</Typography>
@@ -142,7 +139,6 @@ export default function ClientsPage() {
             </FadeIn>
             <FadeIn delay={0.3}>
               <div className="bg-card-dark-alt border border-white/10 p-8 rounded-2xl cursor-pointer hover:bg-white/5 transition-colors">
-                <Typography variant="eyebrow" className="text-primary-light">Real Estate</Typography>
                 <Typography variant="h3" className="text-white mb-4">Site Office Turnkey Setup</Typography>
                 <Typography variant="small" className="text-beige/70 block mb-2">• End-to-end P2P wireless networking across 5 acres.</Typography>
                 <Typography variant="small" className="text-beige/70 block mb-2">• Ruggedized hardware for harsh dust environments.</Typography>

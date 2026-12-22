@@ -63,7 +63,6 @@ export default function ProductsPage() {
       <Section variant="light" className="pt-16 pb-0">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Product Catalogue</Typography>
             <Typography variant="h1" className="mb-6">From Laptops to LTO Tapes, Everything Your IT Needs Under One Roof.</Typography>
             <Typography variant="lead">
               We maintain a massive inventory of premium IT hardware from top global brands. Whether you're an individual power-user or a corporate enterprise, browse our specialized categories including <Link href="/products/computing" className="text-primary underline decoration-primary/30 hover:decoration-primary transition-colors">Laptops & Desktops</Link>, <Link href="/products/servers" className="text-primary underline decoration-primary/30 hover:decoration-primary transition-colors">Enterprise Servers</Link>, <Link href="/products/networking-security" className="text-primary underline decoration-primary/30 hover:decoration-primary transition-colors">Networking Gear</Link>, and <Link href="/products/peripherals-power" className="text-primary underline decoration-primary/30 hover:decoration-primary transition-colors">Accessories & Power</Link> delivered fast across India.

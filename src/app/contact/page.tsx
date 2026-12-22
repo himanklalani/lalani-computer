@@ -99,7 +99,6 @@ export default function ContactPage() {
       <Section variant="light" className="pt-24 lg:pt-32 pb-12 bg-primary/5">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Contact Us</Typography>
             <Typography variant="h1" className="mb-6">Tell Us What You Need</Typography>
             <Typography variant="lead">
               Our experts are ready to assist you with everything from a single laptop replacement to a comprehensive enterprise IT infrastructure.

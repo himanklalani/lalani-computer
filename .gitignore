@@ -47,3 +47,17 @@ next-env.d.ts
 /gsc and ga4 data/
 seoplaybook.md
 seracontent.md
+
+# agent configs, staging folders & one-off scripts/artifacts
+/.agents/
+/lalaniseostaging/
+/staging/
+CLAUDE.md
+AGENTS.md
+ai_instructions.md
+rules.md
+skills-lock.json
+add-canonicals.js
+create-guides.js
+FINALSEO.txt
+sitemap_output.xml

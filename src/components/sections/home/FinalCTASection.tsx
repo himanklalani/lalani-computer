@@ -17,7 +17,7 @@ export function FinalCTASection() {
       <div className="relative z-10 text-center max-w-3xl mx-auto px-4">
         <FadeIn direction="up">
           <Typography variant="h2" className="text-white mb-6 leading-tight">
-            Tell Us What You Need — We’ll Configure It for You.
+            Tell Us What You Need, We’ll Configure It for You.
           </Typography>
         </FadeIn>
         

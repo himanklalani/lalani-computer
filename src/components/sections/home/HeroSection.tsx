@@ -65,17 +65,6 @@ export function HeroSection() {
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 md:px-6 w-full flex flex-col items-center text-center mt-6 sm:mt-12">
-        
-        {/* Eyebrow - Hidden on phones completely, preserved as before on desktop */}
-        <motion.div
-          initial={{ opacity: 0, y: 20, filter: "blur(12px)", scale: 0.95 }}
-          animate={isLoaded ? { opacity: 1, y: 0, filter: "blur(0px)", scale: 1 } : {}}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="hidden sm:inline-flex items-center gap-2 bg-[#1925AA]/80 border border-[#1925AA]/50 text-[#E8E6E0] text-xs font-heading font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-6 sm:mb-8 backdrop-blur-md shadow-[0_0_20px_rgba(25,37,170,0.4)]"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#E8E6E0] animate-pulse" />
-          Mumbai&apos;s Premier IT Hardware Supplier
-        </motion.div>
 
         {/* Headline */}
         <h1 className="font-heading font-black text-4xl sm:text-5xl md:text-6xl lg:text-[5.5rem] text-[#E8E6E0] leading-[1.1] sm:leading-[1.05] tracking-tight mb-4 sm:mb-6 drop-shadow-[0_0_40px_rgba(25,37,170,0.6)]">

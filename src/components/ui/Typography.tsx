@@ -1,7 +1,7 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-type TypographyVariant = "h1" | "h2" | "h3" | "lead" | "body" | "small" | "eyebrow";
+type TypographyVariant = "h1" | "h2" | "h3" | "lead" | "body" | "small";
 
 interface TypographyProps extends React.HTMLAttributes<HTMLElement> {
   variant?: TypographyVariant;
@@ -18,7 +18,6 @@ export function Typography({ variant = "body", as, className = "", children, ...
     lead: "text-lg md:text-xl text-text-dark/80",
     body: "text-base text-text-dark leading-relaxed",
     small: "text-sm text-text-dark/70",
-    eyebrow: "font-heading text-sm font-bold tracking-widest uppercase text-primary mb-2 block",
   };
 
   return (
@@ -36,7 +35,6 @@ function defaultElement(variant: TypographyVariant): React.ElementType {
     case "lead": return "p";
     case "body": return "p";
     case "small": return "small";
-    case "eyebrow": return "span";
     default: return "p";
   }
 }

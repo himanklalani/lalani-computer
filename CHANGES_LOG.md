@@ -1,4 +1,4 @@
-﻿# LALANI COMPUTERS � CHANGES LOG
+# LALANI COMPUTERS � CHANGES LOG
 # Unpushed changes as of Aug 31, 2026 (NOT yet live on lalanicomputers.com)
 
 ================================================================================
@@ -616,7 +616,55 @@ LIVE P0 BUGS DISCOVERED DURING DEC 21 AUDIT (FIX BEFORE PHASE 2):
       /products/office-electronics, and 11 buying guides.
 
 ================================================================================
-OVERALL STATUS -- DEC 21, 2026
+SESSION 11 -- DEC 22, 2026: UI CLEANUP & REPOSITORY HYGIENE
+================================================================================
+
+CHANGE 26: SITEWIDE UI CLEANUP (EYEBROWS, PILLS, EMOJIS, DOTS, EM-DASHES)
+---------------------------------------------------------------------------
+- What changed:
+  1. Removed all eyebrows & eyebrow pills:
+     - Removed "eyebrow" variant from src/components/ui/Typography.tsx and
+       eyebrow prop from src/components/ui/SectionHeader.tsx.
+     - Removed all <Typography variant="eyebrow"> usages across app pages,
+       GuideLayout, and home sections.
+     - Removed hero/section/card eyebrow pills and plain-text eyebrows from
+       HeroSection, GuidesOverviewSection, SolutionsOverviewSection,
+       DeliveryAndServiceSection, ProductCategoryGridSection,
+       TestimonialsSection, /buyback, /buyback/[slug], /repair, /repair/[slug],
+       BulkManifestDropzone, CorporateAssetInquiry, RepairServiceBooking, and
+       the 5 computing guide pages under /products/computing/*.
+  2. Removed unnecessary green dots & pulsing indicators:
+     - Removed the pulsing dot inside HeroSection's eyebrow pill.
+     - Removed infinite icon scale pulsing in FloatingContactButtons.tsx.
+     - Removed animate-ping saving indicator dot in LeadStatusSelect.tsx and
+       STATUS_DOT circles (including bg-green-500) in admin leads dashboard.
+  3. Removed all emojis:
+     - Replaced flag emoji with "IN" in DeliveryAndServiceSection.tsx.
+     - Removed emoji from stagger-testimonials.tsx.
+     - Removed status emojis from LeadStatusSelect.tsx and notification/log
+       emojis from src/lib/emailNotification.ts.
+  4. Minimized M-dashes across user-facing copy:
+     - Replaced user-facing em-dashes across home sections, industry pages,
+       computing/electronics/workstation pages, solution buying guides,
+       BulkManifestDropzone, emailNotification.ts, and repairData.ts with
+       natural punctuation (commas, colons, semicolons, or hyphens).
+- Verification:
+  - npx tsc --noEmit passed with 0 errors.
+  - Verified HTTP 200 responses on /, /repair, /buyback, /products,
+    /solutions, /about, /clients, and /contact.
+
+CHANGE 27: .gitignore & REPO CLEANUP
+------------------------------------
+- What changed:
+  - Added /.agents/, /lalaniseostaging/, /staging/, CLAUDE.md, AGENTS.md,
+    ai_instructions.md, rules.md, skills-lock.json, add-canonicals.js,
+    create-guides.js, FINALSEO.txt, and sitemap_output.xml to .gitignore
+    and untracked them from git while keeping local copies intact.
+  - Kept PROJECT_HANDOFF_CONTEXT.md, SEO_AEO_GEO_CONTEXT.md, CHANGES_LOG.md,
+    and SEO_PROBLEMS_CHANGELOG.md tracked.
+
+================================================================================
+OVERALL STATUS -- DEC 22, 2026
 ================================================================================
 
 LIVE ON: https://www.lalanicomputers.com

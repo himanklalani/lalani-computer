@@ -245,20 +245,12 @@ export function BulkManifestDropzone({ className = "" }: { className?: string })
     <div className={`bg-white rounded-2xl shadow-xl border border-primary/10 p-6 md:p-8 ${className}`}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-gray-100">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary mb-1">
-            <FileSpreadsheet className="w-4 h-4" />
-            <span>Fast Bulk Valuation</span>
-          </div>
           <h3 className="text-xl sm:text-2xl font-heading font-bold text-text-dark">
             Upload Your Equipment List
           </h3>
           <p className="text-xs sm:text-sm text-text-dark/70 mt-0.5">
             Supported formats: <strong className="text-text-dark">.xlsx, .xls, .csv, .pdf</strong> (Up to 8MB)
           </p>
-        </div>
-        <div className="hidden sm:inline-flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 px-3.5 py-1.5 rounded-full font-medium border border-emerald-200 self-start sm:self-auto">
-          <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-          <span>100% Confidential • Direct Audit</span>
         </div>
       </div>
 
@@ -375,7 +367,7 @@ export function BulkManifestDropzone({ className = "" }: { className?: string })
                           <tr key={rIdx} className="hover:bg-primary/5 transition-colors">
                             {parsedData.headers.map((h, cIdx) => (
                               <td key={cIdx} className="p-2.5 whitespace-nowrap truncate max-w-[160px]">
-                                {row[h] || "—"}
+                                {row[h] || "-"}
                               </td>
                             ))}
                           </tr>

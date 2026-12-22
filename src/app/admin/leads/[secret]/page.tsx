@@ -27,15 +27,6 @@ const STATUS_COUNTS_LABELS: Record<LeadStatus, string> = {
   not_interested: "Not Interested",
 };
 
-const STATUS_DOT: Record<LeadStatus, string> = {
-  new: "bg-blue-500",
-  contacted: "bg-amber-500",
-  not_contacted: "bg-red-500",
-  followed_up: "bg-purple-500",
-  deal_done: "bg-green-500",
-  not_interested: "bg-gray-400",
-};
-
 interface LeadItem {
   _id: { toString(): string } | string;
   name: string;
@@ -78,7 +69,6 @@ export default async function LeadsDashboardPage({ params }: PageProps) {
     status: s,
     label: STATUS_COUNTS_LABELS[s],
     count: leads.filter((l) => (l.status ?? "new") === s).length,
-    dot: STATUS_DOT[s],
   }));
 
   return (
@@ -102,10 +92,9 @@ export default async function LeadsDashboardPage({ params }: PageProps) {
 
         {/* Status Summary Bar */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
-          {statusCounts.map(({ status, label, count, dot }) => (
+          {statusCounts.map(({ status, label, count }) => (
             <div key={status} className="bg-white rounded-xl p-4 border border-primary/10 shadow-sm flex flex-col gap-1.5">
               <div className="flex items-center gap-1.5">
-                <span className={`w-2 h-2 rounded-full ${dot}`} />
                 <span className="text-xs font-semibold text-text-dark/60 uppercase tracking-wide">{label}</span>
               </div>
               <span className="text-2xl font-bold text-primary">{count}</span>

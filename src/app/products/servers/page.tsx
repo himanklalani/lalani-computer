@@ -122,7 +122,6 @@ export default function ServersPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="eyebrow">Enterprise IT Hardware</Typography>
             <Typography variant="h1" className="mb-6">Enterprise Server Dealer & Storage Solutions in Mumbai</Typography>
             <Typography variant="lead">
               Power your mission-critical applications with robust server architecture. From 1U rack servers for tight data centers to massive NAS storage arrays, we supply, configure, and maintain the backbone of your IT infrastructure.
@@ -266,7 +265,6 @@ export default function ServersPage() {
       <Section variant="light" className="border-t border-primary/10 py-16">
         <div className="max-w-5xl mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <Typography variant="eyebrow" className="text-primary mb-2">Enterprise Infrastructure Lifecycle</Typography>
             <Typography variant="h2" className="text-2xl sm:text-3xl font-extrabold text-text-dark">
               Server Maintenance or Data Center Liquidation
             </Typography>
@@ -327,7 +325,6 @@ export default function ServersPage() {
       <Section variant="white" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto mb-12 text-center">
           <FadeIn>
-            <Typography variant="eyebrow" className="mb-4">FAQs</Typography>
             <Typography variant="h2" className="mb-4">Frequently Asked Questions</Typography>
             <Typography variant="lead">Everything you need to know about procuring enterprise servers in Mumbai.</Typography>
           </FadeIn>

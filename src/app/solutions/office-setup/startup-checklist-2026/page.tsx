@@ -30,7 +30,7 @@ export default function GuidePage() {
       introTitle="The 90-Day Trap for New Offices"
       introParagraphs={[
         "Most startups try to save money by purchasing consumer-grade Wi-Fi routers and basic laptops from retail stores. Within 90 days, the cracks start to show: Wi-Fi drops during crucial investor calls, network printers refuse to connect, and unmanaged laptops become security liabilities.",
-        "Setting up your corporate IT infrastructure correctly from Day 1 isn't just about speed—it's about removing friction so your team can actually work."
+        "Setting up your corporate IT infrastructure correctly from Day 1 isn't just about speed; it's about removing friction so your team can actually work."
       ]}
       sections={[
         {
