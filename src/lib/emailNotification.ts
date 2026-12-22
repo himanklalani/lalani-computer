@@ -14,6 +14,10 @@ export interface LeadNotificationPayload {
   fileSize?: string;
   fileUrl?: string;
   fileData?: string;
+  voiceName?: string;
+  voiceSize?: string;
+  voiceUrl?: string;
+  voiceData?: string;
 }
 
 export function buildEmailHTML(data: LeadNotificationPayload) {
@@ -79,6 +83,7 @@ export function buildEmailHTML(data: LeadNotificationPayload) {
               ${field("Requirement", data.requirementType || "General Hardware Enquiry")}
               ${field("Timeline", data.timeline || "Immediate / Not Specified")}
               ${data.fileName ? field("Attached File", `${data.fileName} (${data.fileSize || ""})${data.fileUrl ? ` &bull; <a href="${data.fileUrl}" style="color:#1925AA;font-weight:bold;">Download File</a>` : " (File attached to email)"}`) : ""}
+              ${data.voiceName ? field("Voice Note", `${data.voiceName} (${data.voiceSize || ""})${data.voiceUrl ? ` &bull; <a href="${data.voiceUrl}" style="color:#1925AA;font-weight:bold;">Listen / Download</a>` : " (Audio attached to email)"}`) : ""}
             </table>
           </td>
         </tr>
@@ -147,20 +152,35 @@ export async function sendLeadNotification(leadData: LeadNotificationPayload): P
         html: buildEmailHTML(leadData),
       };
 
+      const smtpAttachments: NonNullable<nodemailer.SendMailOptions["attachments"]> = [];
       if (leadData.fileData && leadData.fileName) {
         try {
           const rawBase64 = leadData.fileData.includes("base64,")
             ? leadData.fileData.split("base64,")[1]
             : leadData.fileData;
-          mailOptions.attachments = [
-            {
-              filename: leadData.fileName,
-              content: Buffer.from(rawBase64, "base64"),
-            },
-          ];
+          smtpAttachments.push({
+            filename: leadData.fileName,
+            content: Buffer.from(rawBase64, "base64"),
+          });
         } catch (attErr) {
           console.error("[Brevo SMTP] attachment encoding error:", attErr);
         }
+      }
+      if (leadData.voiceData && leadData.voiceName) {
+        try {
+          const rawVoiceBase64 = leadData.voiceData.includes("base64,")
+            ? leadData.voiceData.split("base64,")[1]
+            : leadData.voiceData;
+          smtpAttachments.push({
+            filename: leadData.voiceName,
+            content: Buffer.from(rawVoiceBase64, "base64"),
+          });
+        } catch (attErr) {
+          console.error("[Brevo SMTP] voice attachment encoding error:", attErr);
+        }
+      }
+      if (smtpAttachments.length > 0) {
+        mailOptions.attachments = smtpAttachments;
       }
 
       const info = await transporter.sendMail(mailOptions);
@@ -185,16 +205,27 @@ export async function sendLeadNotification(leadData: LeadNotificationPayload): P
         html: buildEmailHTML(leadData),
       };
 
+      const resendAttachments: { filename: string; content: string }[] = [];
       if (leadData.fileData && leadData.fileName) {
         const rawBase64 = leadData.fileData.includes("base64,")
           ? leadData.fileData.split("base64,")[1]
           : leadData.fileData;
-        emailPayload.attachments = [
-          {
-            filename: leadData.fileName,
-            content: rawBase64,
-          },
-        ];
+        resendAttachments.push({
+          filename: leadData.fileName,
+          content: rawBase64,
+        });
+      }
+      if (leadData.voiceData && leadData.voiceName) {
+        const rawVoiceBase64 = leadData.voiceData.includes("base64,")
+          ? leadData.voiceData.split("base64,")[1]
+          : leadData.voiceData;
+        resendAttachments.push({
+          filename: leadData.voiceName,
+          content: rawVoiceBase64,
+        });
+      }
+      if (resendAttachments.length > 0) {
+        emailPayload.attachments = resendAttachments;
       }
 
       const { error: sendError } = await resend.emails.send(emailPayload);

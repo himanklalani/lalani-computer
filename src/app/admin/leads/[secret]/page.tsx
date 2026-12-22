@@ -42,6 +42,10 @@ interface LeadItem {
   fileType?: string;
   fileData?: string;
   fileUrl?: string;
+  voiceName?: string;
+  voiceSize?: string;
+  voiceType?: string;
+  voiceUrl?: string;
   status?: LeadStatus;
   createdAt: string | Date;
 }
@@ -58,7 +62,7 @@ export default async function LeadsDashboardPage({ params }: PageProps) {
   try {
     if (process.env.MONGODB_URI) {
       await dbConnect();
-      leads = (await Lead.find({}).sort({ createdAt: -1 }).select('-fileData').lean()) as unknown as LeadItem[];
+      leads = (await Lead.find({}).sort({ createdAt: -1 }).select('-fileData -voiceData').lean()) as unknown as LeadItem[];
     }
   } catch (error) {
     console.error("Failed to fetch leads:", error);
@@ -198,13 +202,17 @@ export default async function LeadsDashboardPage({ params }: PageProps) {
                           <span className="text-xs text-text-dark/30 italic">No message.</span>
                         )}
 
-                        {/* Manifest File Attachment (Download) */}
+                        {/* Manifest / PO / Voice Attachment (Download & Audio Playback) */}
                         <LeadManifestViewer
                           leadId={lead._id.toString()}
                           fileName={lead.fileName}
                           fileSize={lead.fileSize}
                           fileType={lead.fileType}
                           fileUrl={lead.fileUrl}
+                          voiceName={lead.voiceName}
+                          voiceSize={lead.voiceSize}
+                          voiceType={lead.voiceType}
+                          voiceUrl={lead.voiceUrl}
                           messageFallback={lead.message}
                           adminSecret={adminSecret}
                         />

@@ -99,7 +99,7 @@ export async function POST(req: Request) {
 
     // 2. Parse & Validate
     const body = await req.json();
-    const { name, company, email, phone, city, requirementType, message, timeline, file } = body;
+    const { name, company, email, phone, city, requirementType, message, timeline, file, voiceFile } = body;
 
     if (!name || typeof name !== "string" || name.trim().length < 2)
       return NextResponse.json({ success: false, error: "Please enter a valid name." }, { status: 400 });
@@ -124,6 +124,11 @@ export async function POST(req: Request) {
       fileType?: string;
       fileData?: string;
       fileUrl?: string;
+      voiceName?: string;
+      voiceSize?: string;
+      voiceType?: string;
+      voiceData?: string;
+      voiceUrl?: string;
     }
 
     const leadData: LeadPayload = { 
@@ -157,10 +162,27 @@ export async function POST(req: Request) {
       }
     }
 
+    if (voiceFile && typeof voiceFile === "object" && voiceFile.name) {
+      leadData.voiceName = voiceFile.name;
+      leadData.voiceSize = voiceFile.size || "";
+      leadData.voiceType = voiceFile.type || "audio/webm";
+
+      if (voiceFile.data) {
+        leadData.voiceData = voiceFile.data;
+        const uploadedVoiceUrl = await uploadToCloudinary(voiceFile.data, leadData.voiceName || "voice_note.webm");
+        if (uploadedVoiceUrl) {
+          leadData.voiceUrl = uploadedVoiceUrl;
+        }
+      }
+    }
+
     // 3. Save lead locally (never lose a lead even if email fails)
     const localBackup: Record<string, unknown> = { ...leadData };
     if (localBackup.fileData) {
       localBackup.fileData = "[Base64 Data Stored]";
+    }
+    if (localBackup.voiceData) {
+      localBackup.voiceData = "[Base64 Voice Data Stored]";
     }
     saveLead(localBackup);
 

@@ -6,6 +6,7 @@ import { Typography } from "@/components/ui/Typography";
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { MapPin, Phone, Mail, Clock, CheckCircle2, AlertCircle } from "lucide-react";
+import { VoiceNoteRecorder, type RecordedVoiceFile } from "@/components/conversion/VoiceNoteRecorder";
 
 import { Metadata } from "next";
 
@@ -62,6 +63,7 @@ export default function ContactPage() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
+  const [voiceFile, setVoiceFile] = useState<RecordedVoiceFile | null>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -70,7 +72,10 @@ export default function ContactPage() {
     setSuccess(false);
 
     const formData = new FormData(e.currentTarget);
-    const data = Object.fromEntries(formData.entries());
+    const data: Record<string, unknown> = Object.fromEntries(formData.entries());
+    if (voiceFile) {
+      data.voiceFile = voiceFile;
+    }
 
     try {
       const res = await fetch("/api/contact", {
@@ -82,6 +87,7 @@ export default function ContactPage() {
 
       if (result.success) {
         setSuccess(true);
+        setVoiceFile(null);
         (e.target as HTMLFormElement).reset();
       } else {
         setError(result.error || "Failed to send message.");
@@ -183,9 +189,10 @@ export default function ContactPage() {
                     </select>
                   </div>
 
-                  <div className="space-y-2">
-                    <label htmlFor="message" className="text-sm font-medium text-text-dark/80">Details (Optional)</label>
-                    <textarea id="message" name="message" rows={4} maxLength={2000} className="w-full p-4 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white resize-none" placeholder="Tell us about models, specifications, or specific brands you prefer..."></textarea>
+                  <div className="space-y-3">
+                    <label htmlFor="message" className="text-sm font-medium text-text-dark/80 block">Details or Voice Requirement (Optional)</label>
+                    <VoiceNoteRecorder value={voiceFile} onChange={setVoiceFile} />
+                    <textarea id="message" name="message" rows={4} maxLength={2000} className="w-full p-4 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all bg-white resize-none" placeholder="Or type about models, specifications, or specific brands you prefer..."></textarea>
                   </div>
 
                   <Button type="submit" variant="primary" size="lg" className="w-full transition-transform hover:scale-[1.02]" isLoading={loading}>

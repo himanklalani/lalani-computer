@@ -16,6 +16,11 @@ const LeadSchema = new mongoose.Schema({
   fileType: { type: String },
   fileData: { type: String },
   fileUrl: { type: String },
+  voiceName: { type: String },
+  voiceSize: { type: String },
+  voiceType: { type: String },
+  voiceData: { type: String },
+  voiceUrl: { type: String },
   status: {
     type: String,
     enum: ['new', 'contacted', 'not_contacted', 'followed_up', 'deal_done', 'not_interested'],
@@ -25,13 +30,18 @@ const LeadSchema = new mongoose.Schema({
 });
 
 // Ensure schema has new paths if cached in Next.js dev runtime
-if (mongoose.models.Lead && !mongoose.models.Lead.schema.paths['fileData']) {
+if (mongoose.models.Lead && !mongoose.models.Lead.schema.paths['voiceData']) {
   mongoose.models.Lead.schema.add({
     fileName: { type: String },
     fileSize: { type: String },
     fileType: { type: String },
     fileData: { type: String },
     fileUrl: { type: String },
+    voiceName: { type: String },
+    voiceSize: { type: String },
+    voiceType: { type: String },
+    voiceData: { type: String },
+    voiceUrl: { type: String },
   });
 }
 

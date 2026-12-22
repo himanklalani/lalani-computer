@@ -664,6 +664,49 @@ CHANGE 27: .gitignore & REPO CLEANUP
     and SEO_PROBLEMS_CHANGELOG.md tracked.
 
 ================================================================================
+================================================================================
+SESSION 12 -- DEC 22, 2026: FLOATING 5-STEP ENQUIRY FORM, VOICE NOTE & PO UPLOAD
+================================================================================
+
+CHANGE 28: FLOATING QUICK ENQUIRY POPUP, VOICE RECORDER & PO/EXCEL UPLOAD
+-------------------------------------------------------------------------
+- What changed:
+  1. src/components/ui/FloatingContactButtons.tsx:
+     - Added a "Contact Form" action to the bottom-right floating bubble menu
+       that opens a compact floating 5-step enquiry card (without filling the
+       page).
+  2. src/components/conversion/FloatingContactPopupForm.tsx (NEW):
+     - Built a 5-step floating wizard with no visible scrollbar (no-scrollbar)
+       and instant auto-advance on Step 1, Step 2, and Step 3 preset selection
+       (keeping a Back button on Steps 2-5):
+       * Step 1: Enquiry Type (Product Enquiry, Bulk / Business Order, Repair &
+         Troubleshooting, CCTV & Networking Installation, Printer Services,
+         Other; rental excluded).
+       * Step 2: Context-aware product/service options tailored to Step 1
+         (including Software & Licensing and Other).
+       * Step 3: Product/service-specific quantity/scale presets (including
+         retail/single-unit options) plus optional custom quantity input.
+       * Step 4: Voice note recorder + PO/Excel file attachment (.pdf, .xlsx,
+         .xls, .csv up to 8 MB) + optional short note.
+       * Step 5: Contact details (Name, Company, Email, Phone, City, Timeline)
+         submitting to POST /api/contact.
+  3. src/components/conversion/VoiceNoteRecorder.tsx (NEW) & src/app/contact/page.tsx:
+     - Added MediaRecorder-based browser voice recording (up to 2 minutes,
+       playback preview, re-record/remove) in both FloatingContactPopupForm and
+       the main /contact page form.
+  4. Backend, Email & Admin Dashboard Support:
+     - Extended src/models/Lead.ts, src/app/api/contact/route.ts, and
+       src/lib/emailNotification.ts to store and email both PO/Excel files
+       (file*) and voice notes (voice*) simultaneously.
+     - Updated src/app/api/leads/[id]/download/route.ts (audio MIME types,
+       ?inline=1, ?kind=voice), src/components/admin/LeadManifestViewer.tsx,
+       and src/app/admin/leads/[secret]/page.tsx for inline audio playback and
+       file downloads.
+- Verification:
+  - npx tsc --noEmit passed with 0 errors.
+  - Verified HTTP 200 responses on /contact and /solutions/custom-pc-builds.
+
+================================================================================
 OVERALL STATUS -- DEC 22, 2026
 ================================================================================
 

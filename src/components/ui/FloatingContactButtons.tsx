@@ -2,9 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Phone, Mail, X, MessageCircle, MessageSquare } from "lucide-react";
+import { Phone, Mail, X, MessageSquare, ClipboardList } from "lucide-react";
 import { loaderState } from "@/lib/loaderState";
 import { usePathname } from "next/navigation";
+import { FloatingContactPopupForm } from "@/components/conversion/FloatingContactPopupForm";
 
 const CONTACT_INFO = {
   phone: "+919323332850",
@@ -15,6 +16,7 @@ const CONTACT_INFO = {
 
 export function FloatingContactButtons() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isFormOpen, setIsFormOpen] = useState(false);
   const [loading, setLoading] = useState(loaderState.isLoading);
   const pathname = usePathname();
   const isHomePage = pathname === "/";
@@ -53,7 +55,13 @@ export function FloatingContactButtons() {
 
   const isVisible = !loading;
 
-  const toggleOpen = () => setIsOpen(!isOpen);
+  const toggleOpen = () => {
+    if (isFormOpen) {
+      setIsFormOpen(false);
+      return;
+    }
+    setIsOpen((prev) => !prev);
+  };
 
   // WhatsApp Icon SVG (Traditional)
   const WhatsAppIcon = () => (
@@ -88,97 +96,143 @@ export function FloatingContactButtons() {
       color: "bg-text-dark",
       glow: "shadow-[0_0_15px_rgba(0,0,0,0.2)]",
     },
+    {
+      icon: <ClipboardList size={24} />,
+      label: "Contact Form",
+      color: "bg-primary-light",
+      glow: "shadow-[0_0_15px_rgba(71,84,214,0.45)]",
+      onClick: () => {
+        setIsOpen(false);
+        setIsFormOpen(true);
+      },
+    },
   ];
 
   return (
-    <motion.div 
-      initial={isHomePage ? { opacity: 0, filter: "blur(12px)", scale: 0.9 } : false}
-      animate={isVisible ? { opacity: 1, filter: "blur(0px)", scale: 1 } : { opacity: 0, filter: "blur(12px)", scale: 0.9 }}
-      transition={{ 
-        delay: isHomePage ? 0.8 : 0, 
-        duration: 0.6, 
-        ease: [0.22, 1, 0.36, 1] 
-      }}
-      className={`fixed right-6 md:right-8 z-[60] flex-col-reverse items-end gap-4 transition-all duration-300 ${
-        isStickyBarActive
-          ? "hidden md:flex md:bottom-20"
-          : "flex bottom-6"
-      } ${
-        !isVisible ? "pointer-events-none opacity-0" : ""
-      }`}
-    >
-      {/* Main Trigger Button */}
-      <motion.button
-        onClick={toggleOpen}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        className={`w-14 h-14 rounded-full flex items-center justify-center text-white shadow-2xl transition-colors duration-300 ${
-          isOpen ? "bg-red-500" : "bg-primary"
+    <>
+      <FloatingContactPopupForm
+        isOpen={isFormOpen}
+        onClose={() => setIsFormOpen(false)}
+        bottomClassName={isStickyBarActive ? "bottom-24 md:bottom-36" : "bottom-24"}
+      />
+      <motion.div 
+        initial={isHomePage ? { opacity: 0, filter: "blur(12px)", scale: 0.9 } : false}
+        animate={isVisible ? { opacity: 1, filter: "blur(0px)", scale: 1 } : { opacity: 0, filter: "blur(12px)", scale: 0.9 }}
+        transition={{ 
+          delay: isHomePage ? 0.8 : 0, 
+          duration: 0.6, 
+          ease: [0.22, 1, 0.36, 1] 
+        }}
+        className={`fixed right-6 md:right-8 z-[60] flex-col-reverse items-end gap-4 transition-all duration-300 ${
+          isStickyBarActive
+            ? "hidden md:flex md:bottom-20"
+            : "flex bottom-6"
+        } ${
+          !isVisible ? "pointer-events-none opacity-0" : ""
         }`}
-        aria-label="Contact support"
       >
-        <AnimatePresence mode="wait">
-          {isOpen ? (
-            <motion.div
-              key="close"
-              initial={{ rotate: -90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: 90, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <X size={28} />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="message"
-              initial={{ rotate: 90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: -90, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <MessageSquare size={28} />
-            </motion.div>
+        {/* Main Trigger Button */}
+        <motion.button
+          onClick={toggleOpen}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+          className={`w-14 h-14 rounded-full flex items-center justify-center text-white shadow-2xl transition-colors duration-300 ${
+            isOpen || isFormOpen ? "bg-red-500" : "bg-primary"
+          }`}
+          aria-label="Contact support"
+        >
+          <AnimatePresence mode="wait">
+            {isOpen || isFormOpen ? (
+              <motion.div
+                key="close"
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <X size={28} />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="message"
+                initial={{ rotate: 90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: -90, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <MessageSquare size={28} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.button>
+
+        {/* Expanded Menu */}
+        <AnimatePresence>
+          {isOpen && (
+            <div className="flex flex-col-reverse items-end gap-3 mb-2">
+              {menuItems.map((item, index) => {
+                const sharedClass = `group relative flex items-center gap-3 p-3 rounded-full text-white ${item.color} ${item.glow} hover:brightness-110 cursor-pointer`;
+                const inner = (
+                  <>
+                    {/* Tooltip */}
+                    <span className="absolute right-full mr-4 px-3 py-1.5 rounded-lg bg-white text-primary text-xs font-heading font-bold uppercase tracking-wider shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap border border-primary/10">
+                      {item.label}
+                    </span>
+                    <div>{item.icon}</div>
+                  </>
+                );
+
+                if (item.onClick) {
+                  return (
+                    <motion.button
+                      key={item.label}
+                      type="button"
+                      onClick={item.onClick}
+                      aria-label={item.label}
+                      initial={{ opacity: 0, y: 20, scale: 0.5 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 10, scale: 0.5 }}
+                      transition={{
+                        delay: index * 0.05,
+                        type: "spring",
+                        stiffness: 260,
+                        damping: 20,
+                      }}
+                      whileHover={{ scale: 1.1, x: -5 }}
+                      className={sharedClass}
+                    >
+                      {inner}
+                    </motion.button>
+                  );
+                }
+
+                return (
+                  <motion.a
+                    key={item.label}
+                    href={item.href}
+                    target={item.label === "WhatsApp" ? "_blank" : undefined}
+                    rel={item.label === "WhatsApp" ? "noopener noreferrer" : undefined}
+                    aria-label={item.label}
+                    initial={{ opacity: 0, y: 20, scale: 0.5 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 10, scale: 0.5 }}
+                    transition={{
+                      delay: index * 0.05,
+                      type: "spring",
+                      stiffness: 260,
+                      damping: 20,
+                    }}
+                    whileHover={{ scale: 1.1, x: -5 }}
+                    className={sharedClass}
+                  >
+                    {inner}
+                  </motion.a>
+                );
+              })}
+            </div>
           )}
         </AnimatePresence>
-      </motion.button>
-
-      {/* Expanded Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <div className="flex flex-col-reverse items-end gap-3 mb-2">
-            {menuItems.map((item, index) => (
-              <motion.a
-                key={item.label}
-                href={item.href}
-                target={item.label === "WhatsApp" ? "_blank" : undefined}
-                rel={item.label === "WhatsApp" ? "noopener noreferrer" : undefined}
-                aria-label={item.label}
-                initial={{ opacity: 0, y: 20, scale: 0.5 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 10, scale: 0.5 }}
-                transition={{ 
-                  delay: index * 0.05,
-                  type: "spring",
-                  stiffness: 260,
-                  damping: 20 
-                }}
-                whileHover={{ scale: 1.1, x: -5 }}
-                className={`group relative flex items-center gap-3 p-3 rounded-full text-white ${item.color} ${item.glow} hover:brightness-110`}
-              >
-                {/* Tooltip */}
-                <span className="absolute right-full mr-4 px-3 py-1.5 rounded-lg bg-white text-primary text-xs font-heading font-bold uppercase tracking-wider shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap border border-primary/10">
-                  {item.label}
-                </span>
-
-                {/* Icon */}
-                <div>
-                  {item.icon}
-                </div>
-              </motion.a>
-            ))}
-          </div>
-        )}
-      </AnimatePresence>
-    </motion.div>
+      </motion.div>
+    </>
   );
 }
