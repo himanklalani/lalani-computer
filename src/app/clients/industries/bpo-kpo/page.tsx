@@ -18,11 +18,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'BPO/KPO Bulk IT Hardware & Thin Clients | Lalani Computers',
     description: 'Mass deployment of thin clients, UPS backups, and enterprise networking gear for BPO and KPO call centers. Turnkey IT setups with 24/7 AMC support.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

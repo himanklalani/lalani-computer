@@ -45,7 +45,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/repair/laptop-battery',
-        destination: '/repair/laptop-desktop-repairs',
+        destination: '/repair',
         permanent: true,
       },
       {

@@ -60,7 +60,7 @@ const Marquee = ({ children, reverse = false, duration = "40s", repeat = 4 }: { 
   return (
     <div className="flex w-full overflow-hidden gap-[var(--gap)] [--gap:1rem]" style={{ '--duration': duration } as React.CSSProperties}>
       {Array(repeat).fill(0).map((_, i) => (
-        <div key={i} className={cn("flex shrink-0 items-center justify-around gap-[var(--gap)]", reverse ? "animate-marquee-reverse" : "animate-marquee-standard")}>
+        <div key={i} aria-hidden={i > 0} className={cn("flex shrink-0 items-center justify-around gap-[var(--gap)]", reverse ? "animate-marquee-reverse" : "animate-marquee-standard")}>
           {children}
         </div>
       ))}

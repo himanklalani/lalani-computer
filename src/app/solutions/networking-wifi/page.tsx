@@ -19,11 +19,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Enterprise Networking & Wi-Fi Mumbai | Lalani Computers',
     description: 'Corporate routing, switching, seamless Wi-Fi coverage, and secure hardware firewall installations for large facilities.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

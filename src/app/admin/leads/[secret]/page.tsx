@@ -12,6 +12,14 @@ import type { LeadStatus } from "@/models/Lead";
 // Prevent static generation so this page always fetches fresh data
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  title: "Leads Dashboard",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
 interface PageProps {
   params: Promise<{
     secret: string;
@@ -51,9 +59,9 @@ interface LeadItem {
 }
 
 export default async function LeadsDashboardPage({ params }: PageProps) {
-  const adminSecret = process.env.ADMIN_SECRET_KEY || "default_secret";
+  const adminSecret = process.env.ADMIN_SECRET_KEY;
   const resolvedParams = await params;
-  if (resolvedParams.secret !== adminSecret) {
+  if (!adminSecret || resolvedParams.secret !== adminSecret) {
     notFound();
   }
 

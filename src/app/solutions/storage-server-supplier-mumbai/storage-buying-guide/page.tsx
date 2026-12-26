@@ -13,11 +13,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Storage & NAS Setup Guide 2026 | Lalani Computers',
     description: 'A complete overview of NAS, SAN, and DAS storage arrays for enterprise data backup and disaster recovery.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

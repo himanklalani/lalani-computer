@@ -19,11 +19,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Storage Server Supplier Mumbai | Lalani Computers',
     description: 'Top storage server supplier in Mumbai offering SAN, NAS, direct-attached storage, and secure server colocation services for corporate data needs.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 
@@ -35,7 +37,61 @@ const deliverables = [
   "Tier-3 and Tier-4 Data Center Colocation"
 ];
 
+const storageComparison = [
+  {
+    architecture: "NAS (Network Attached Storage)",
+    protocol: "SMB / NFS / iSCSI over Ethernet",
+    latency: "Low (1GbE-25GbE)",
+    scalability: "High (Add bays or expansion units)",
+    bestFor: "Shared office files, backups, Microsoft 365 archives, CCTV NVR",
+  },
+  {
+    architecture: "SAN (Storage Area Network)",
+    protocol: "Fibre Channel / iSCSI (Block)",
+    latency: "Very Low (Dedicated fabric)",
+    scalability: "Very High (Multi-host clusters)",
+    bestFor: "VMware/Hyper-V clusters, ERP/SQL databases, mission-critical IOPS",
+  },
+  {
+    architecture: "DAS (Direct Attached Storage)",
+    protocol: "SAS / SATA / NVMe Direct",
+    latency: "Ultra-Low (Single host)",
+    scalability: "Moderate (Host-bound)",
+    bestFor: "Local server expansion, video editing bays, cold archival shelves",
+  },
+  {
+    architecture: "All-Flash Arrays (NVMe / SSD)",
+    protocol: "NVMe-oF / Fibre Channel / 25GbE",
+    latency: "Sub-Millisecond",
+    scalability: "High (Enterprise scale-out)",
+    bestFor: "High-frequency analytics, virtual desktop (VDI), heavy DB workloads",
+  },
+];
+
 export default function StorageServerSupplierPage() {
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Enterprise Storage Server Supply & Colocation in Mumbai",
+    "serviceType": "SAN, NAS, DAS, All-Flash Storage Deployment & Server Colocation",
+    "provider": {
+      "@id": "https://www.lalanicomputers.com/#localbusiness"
+    },
+    "areaServed": ["Mumbai", "Navi Mumbai", "Thane", "India"],
+    "url": "https://www.lalanicomputers.com/solutions/storage-server-supplier-mumbai",
+    "description": "Enterprise SAN, NAS, DAS, and all-flash storage supply, migration, and Tier-3/Tier-4 server colocation support in Mumbai."
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+      { "@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://www.lalanicomputers.com/solutions" },
+      { "@type": "ListItem", "position": 3, "name": "Storage & Colocation", "item": "https://www.lalanicomputers.com/solutions/storage-server-supplier-mumbai" }
+    ]
+  };
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -84,6 +140,14 @@ export default function StorageServerSupplierPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -162,6 +226,48 @@ export default function StorageServerSupplierPage() {
               </div>
             </FadeIn>
           </div>
+        </div>
+      </Section>
+
+      <Section variant="light" className="border-t border-primary/10">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <Typography variant="h2" className="mb-4">SAN vs. NAS vs. DAS vs. All-Flash Comparison</Typography>
+              <Typography variant="lead">
+                A practical comparison to help IT teams choose the right storage architecture for throughput, redundancy, and future growth.
+              </Typography>
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <div className="overflow-x-auto bg-white rounded-2xl border border-primary/10 shadow-sm">
+              <table className="w-full text-left border-collapse min-w-[740px]">
+                <thead>
+                  <tr className="bg-primary text-white text-sm">
+                    <th className="py-4 px-5 font-semibold">Architecture</th>
+                    <th className="py-4 px-5 font-semibold">Protocol / Interface</th>
+                    <th className="py-4 px-5 font-semibold">Latency Profile</th>
+                    <th className="py-4 px-5 font-semibold">Scalability</th>
+                    <th className="py-4 px-5 font-semibold">Best Suited For</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-primary/10 text-sm text-text-dark/85">
+                  {storageComparison.map((row) => (
+                    <tr key={row.architecture} className="hover:bg-warm-bg1/60 transition-colors">
+                      <td className="py-4 px-5 font-semibold text-primary whitespace-nowrap">{row.architecture}</td>
+                      <td className="py-4 px-5">{row.protocol}</td>
+                      <td className="py-4 px-5 whitespace-nowrap">{row.latency}</td>
+                      <td className="py-4 px-5">{row.scalability}</td>
+                      <td className="py-4 px-5">{row.bestFor}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-text-dark/60 mt-4 text-center">
+              Looking for rack and tower compute alongside storage? Browse our <Link href="/products/servers" className="text-primary hover:underline font-medium">Enterprise Servers & Storage portfolio</Link>.
+            </p>
+          </FadeIn>
         </div>
       </Section>
 

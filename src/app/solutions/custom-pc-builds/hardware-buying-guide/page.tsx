@@ -13,11 +13,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: '2026 IT Hardware Buying Guide | Lalani Computers',
     description: 'The ultimate hardware buying guide for workstations, gaming rigs, and high-performance desktops in 2026.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

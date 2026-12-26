@@ -30,6 +30,7 @@ import {
   TIMELINE_OPTIONS,
   type EnquiryTypeKey,
 } from "@/lib/data/enquiryFlow";
+import { trackEvent } from "@/lib/analytics";
 
 const jsonLd = [
   {
@@ -37,7 +38,7 @@ const jsonLd = [
     "@type": "ContactPage",
     "name": "Contact Lalani Computers",
     "description": "Get in touch for custom IT hardware quotes.",
-    "url": "https://lalanicomputers.com/contact",
+    "url": "https://www.lalanicomputers.com/contact",
     "mainEntity": {
       "@type": "Organization",
       "contactPoint": {
@@ -53,15 +54,16 @@ const jsonLd = [
     "@type": ["LocalBusiness", "ComputerStore"],
     "name": "Lalani Computers",
     "description": "Mumbai's premier enterprise IT hardware supplier and turnkey infrastructure deployment partner.",
-    "image": "https://www.lalanicomputers.com/icon.png",
-    "@id": "https://www.lalanicomputers.com",
+    "image": "https://www.lalanicomputers.com/logo.png",
+    "@id": "https://www.lalanicomputers.com/#localbusiness",
     "url": "https://www.lalanicomputers.com",
     "telephone": "+919323332850",
     "priceRange": "₹₹₹",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "59, Janmabhoomi Marg, Janmabhoomi Bhavan, Fort",
+      "streetAddress": "59, Janmabhoomi Marg, Janmabhoomi Bhavan, Kala Ghoda, Fort",
       "addressLocality": "Mumbai",
+      "addressRegion": "Maharashtra",
       "postalCode": "400001",
       "addressCountry": "IN"
     },
@@ -161,6 +163,13 @@ export default function ContactPage() {
       const result = await res.json();
 
       if (result.success) {
+        trackEvent("lead_form_submit", {
+          source: "contact_page",
+          enquiry_type: enquiryType,
+          category: selectedCategory || undefined,
+          has_voice_note: Boolean(voiceFile),
+          has_po_file: Boolean(attachedFile),
+        });
         setSuccess(true);
         setSelectedCategory("");
         setQuantity("");

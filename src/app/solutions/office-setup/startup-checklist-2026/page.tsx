@@ -13,11 +13,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: '2026 Startup IT Checklist | Lalani Computers',
     description: 'A comprehensive IT checklist for new offices and startups in Mumbai, covering networking, laptops, and basic security.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

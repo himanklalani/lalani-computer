@@ -1,5 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
@@ -7,24 +8,13 @@ import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import Image from "next/image";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/products/computing/laptop-buying-guide' },
-  title: 'Top 10 Laptops to Buy in 2026 | Lalani Computers',
-  description: 'Don',
-  openGraph: {
-    title: 'Top 10 Laptops to Buy in 2026 | Lalani Computers',
-    description: 'Don',
-    url: 'https://www.lalanicomputers.com/products/computing/laptop-buying-guide',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Top 10 Laptops to Buy in 2026 | Lalani Computers',
-    description: 'Don',
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  path: "/products/computing/laptop-buying-guide",
+  title: "Top 10 Laptops to Buy in 2026 | Lalani Computers",
+  description:
+    "Do not overpay for the wrong specs. Compare the top 10 business and power-user laptops for 2026 tested by Mumbai hardware specialists.",
+  type: "article",
+});
 
 export default function LaptopBuyingGuidePage() {
   const jsonLd = {

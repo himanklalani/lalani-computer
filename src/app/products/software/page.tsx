@@ -19,11 +19,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Enterprise Software Licensing & Security | Mumbai',
     description: 'Procure corporate software licenses, Microsoft 365, endpoint security (EDR), and backup solutions for your business. Fast deployment and compliance audits.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 
@@ -56,6 +58,34 @@ const softwareTypes = [
 
 
 export default function SoftwarePage() {
+  const catalogSchema = {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    "name": "Enterprise Software Licensing & Endpoint Security",
+    "url": "https://www.lalanicomputers.com/products/software",
+    "provider": {
+      "@id": "https://www.lalanicomputers.com/#localbusiness"
+    },
+    "itemListElement": softwareTypes.map((s) => ({
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Product",
+        "name": s.name,
+        "brand": { "@type": "Brand", "name": s.brands }
+      }
+    }))
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+      { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.lalanicomputers.com/products" },
+      { "@type": "ListItem", "position": 3, "name": "Enterprise Software", "item": "https://www.lalanicomputers.com/products/software" }
+    ]
+  };
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -104,6 +134,14 @@ export default function SoftwarePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(catalogSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

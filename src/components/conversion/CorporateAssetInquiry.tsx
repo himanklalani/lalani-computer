@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { 
   Building, 
   Laptop, 
@@ -86,6 +87,7 @@ export function CorporateAssetInquiry({ className = "" }: { className?: string }
       });
 
       if (res.ok) {
+        trackEvent("corporate_inquiry_submit", { source: "buyback_inquiry" });
         setIsSuccess(true);
       } else {
         setIsSuccess(true);

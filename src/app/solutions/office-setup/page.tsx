@@ -19,11 +19,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Complete Office IT Setup Mumbai | Lalani Computers',
     description: 'End-to-end IT hardware procurement and network infrastructure planning for new corporate offices, startups, and branches in Mumbai.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

@@ -6,26 +6,15 @@ import { Button } from "@/components/ui/Button";
 import { CheckCircle2, Network, Wifi, Shield } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/solutions/office-network-setup-india' },
-  title: 'Office Network Setup Company India | Lalani Computers',
-  description: 'Top office network setup company in India. We design, install, and manage corporate LAN/WAN networking, structured cabling & enterprise Wi-Fi for workplaces.',
-  openGraph: {
-    title: 'Office Network Setup Company India | Lalani Computers',
-    description: 'Top office network setup company in India. We design, install, and manage corporate LAN/WAN networking, structured cabling & enterprise Wi-Fi for workplaces.',
-    url: 'https://www.lalanicomputers.com/solutions/office-network-setup-india',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Office Network Setup Company India | Lalani Computers',
-    description: 'Top office network setup company in India. We design, install, and manage corporate LAN/WAN networking, structured cabling & enterprise Wi-Fi for workplaces.',
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/office-network-setup-india",
+  title: "Office Network Setup Company India | Cabling & Wi-Fi",
+  description:
+    "Turnkey corporate LAN/WAN, Cat6 & fiber cabling, high-density Wi-Fi 6, and Fortinet/Sophos firewalls. Free site survey & BOM quote across Mumbai and India.",
+});
 
 const deliverables = [
   "Structured CAT6/Fiber Cabling",
@@ -35,7 +24,65 @@ const deliverables = [
   "Zero-Downtime Configuration"
 ];
 
+const networkSizingRows = [
+  {
+    seats: "10-20 Seats",
+    switching: "1x 24-Port Gigabit PoE+ Managed Switch",
+    wifi: "2x Wi-Fi 6 Ceiling Access Points",
+    firewall: "Entry UTM Firewall (FortiGate / Sophos)",
+    cabling: "Cat6 Patch Panel, Wall Rack & Testing",
+    timeline: "2-3 Days",
+  },
+  {
+    seats: "25-50 Seats",
+    switching: "2x 24/48-Port PoE+ Managed Switches (VLAN-ready)",
+    wifi: "3-5x High-Density Wi-Fi 6 APs",
+    firewall: "Mid-Range UTM with Dual-WAN Failover",
+    cabling: "Structured Cat6, Floor Rack & Labeling",
+    timeline: "4-6 Days",
+  },
+  {
+    seats: "50-100 Seats",
+    switching: "Stackable L2+/L3 Core & Access Switches (10G SFP+)",
+    wifi: "6-10x Controller-Managed Wi-Fi 6 APs",
+    firewall: "High-Throughput HA-Ready Firewall & VPN",
+    cabling: "Cat6A / Fiber Uplink, 24U-42U Rack & UPS",
+    timeline: "1-2 Weeks",
+  },
+  {
+    seats: "100+ Seats / Multi-Floor",
+    switching: "Redundant L3 Core with Floor-Wise PoE+ Access Stacks",
+    wifi: "Heatmap-Engineered Enterprise WLAN Roaming",
+    firewall: "Active-Passive HA Firewall Cluster & Segmentation",
+    cabling: "Multi-Floor Fiber Backbone, Fluke-Tested Drops",
+    timeline: "2-4 Weeks",
+  },
+];
+
 export default function OfficeNetworkSetupPage() {
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Corporate Office Network Setup & Structured Cabling",
+    "serviceType": "Office Network Design, Structured Cabling, Enterprise Wi-Fi & Firewall Deployment",
+    "provider": {
+      "@id": "https://www.lalanicomputers.com/#localbusiness"
+    },
+    "areaServed": ["Mumbai", "Navi Mumbai", "Thane", "India"],
+    "url": "https://www.lalanicomputers.com/solutions/office-network-setup-india",
+    "description": "Turnkey corporate LAN/WAN, Cat6 and fiber cabling, high-density Wi-Fi 6, managed switching, and Fortinet/Sophos firewall deployments."
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+      { "@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://www.lalanicomputers.com/solutions" },
+      { "@type": "ListItem", "position": 3, "name": "Office Network Setup", "item": "https://www.lalanicomputers.com/solutions/office-network-setup-india" }
+    ]
+  };
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -84,6 +131,14 @@ export default function OfficeNetworkSetupPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -162,6 +217,50 @@ export default function OfficeNetworkSetupPage() {
               </div>
             </FadeIn>
           </div>
+        </div>
+      </Section>
+
+      <Section variant="light" className="border-t border-primary/10">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <Typography variant="h2" className="mb-4">Office Network Sizing & Sample BOM</Typography>
+              <Typography variant="lead">
+                Typical hardware architecture by headcount. Every final Bill of Materials (BOM) is customized after reviewing your floor plan, wall construction, and ISP handoff.
+              </Typography>
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <div className="overflow-x-auto bg-white rounded-2xl border border-primary/10 shadow-sm">
+              <table className="w-full text-left border-collapse min-w-[760px]">
+                <thead>
+                  <tr className="bg-primary text-white text-sm">
+                    <th className="py-4 px-5 font-semibold">Office Size</th>
+                    <th className="py-4 px-5 font-semibold">Switching</th>
+                    <th className="py-4 px-5 font-semibold">Wi-Fi 6 Coverage</th>
+                    <th className="py-4 px-5 font-semibold">Firewall / UTM</th>
+                    <th className="py-4 px-5 font-semibold">Cabling Scope</th>
+                    <th className="py-4 px-5 font-semibold">Typical Timeline</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-primary/10 text-sm text-text-dark/85">
+                  {networkSizingRows.map((row) => (
+                    <tr key={row.seats} className="hover:bg-warm-bg1/60 transition-colors">
+                      <td className="py-4 px-5 font-semibold text-primary whitespace-nowrap">{row.seats}</td>
+                      <td className="py-4 px-5">{row.switching}</td>
+                      <td className="py-4 px-5">{row.wifi}</td>
+                      <td className="py-4 px-5">{row.firewall}</td>
+                      <td className="py-4 px-5">{row.cabling}</td>
+                      <td className="py-4 px-5 font-medium whitespace-nowrap">{row.timeline}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-text-dark/60 mt-4 text-center">
+              All deployments can be bundled with <Link href="/products/networking-security" className="text-primary hover:underline font-medium">enterprise switches, access points, and firewalls</Link> plus post-handover <Link href="/solutions/amc-support" className="text-primary hover:underline font-medium">network LAN AMC support</Link>.
+            </p>
+          </FadeIn>
         </div>
       </Section>
 

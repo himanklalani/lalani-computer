@@ -6,26 +6,15 @@ import { Button } from "@/components/ui/Button";
 import { CheckCircle2, Headphones, ShieldAlert, Wrench } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/solutions/amc-support' },
-  title: 'Computer AMC in Mumbai | Computer Network LAN AMC',
-  description: 'Comprehensive Annual Maintenance Contracts (AMC), preventative maintenance, and on-site IT troubleshooting for corporate teams in Mumbai.',
-  openGraph: {
-    title: 'Computer AMC in Mumbai | Computer Network LAN AMC',
-    description: 'Comprehensive Annual Maintenance Contracts (AMC), preventative maintenance, and on-site IT troubleshooting for corporate teams in Mumbai.',
-    url: 'https://www.lalanicomputers.com/solutions/amc-support',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Computer AMC in Mumbai | Computer Network LAN AMC',
-    description: 'Comprehensive Annual Maintenance Contracts (AMC), preventative maintenance, and on-site IT troubleshooting for corporate teams in Mumbai.',
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/amc-support",
+  title: "Computer AMC in Mumbai | LAN, Server & Office IT Support",
+  description:
+    "Comprehensive & non-comprehensive IT AMC in Mumbai. On-site engineers, preventative maintenance, network/server troubleshooting & rapid SLA response.",
+});
 
 const deliverables = [
   "Preventative maintenance to stop issues",
@@ -35,7 +24,46 @@ const deliverables = [
   "Software update and patch management"
 ];
 
+const amcComparison = [
+  { feature: "Preventative Maintenance Visits", comprehensive: "Scheduled quarterly/monthly audits", nonComprehensive: "Scheduled quarterly/monthly audits" },
+  { feature: "On-Site & Remote Troubleshooting", comprehensive: "Included", nonComprehensive: "Included" },
+  { feature: "Replacement Parts (RAM, SSD, PSU, etc.)", comprehensive: "Included (standard wear parts)", nonComprehensive: "Charged separately with GST quote" },
+  { feature: "OEM Warranty Coordination", comprehensive: "Handled end-to-end", nonComprehensive: "Handled end-to-end" },
+  { feature: "OS Patching & Antivirus Checks", comprehensive: "Included", nonComprehensive: "Included" },
+  { feature: "Best For", comprehensive: "Teams wanting predictable annual IT budgets", nonComprehensive: "Offices with newer under-warranty hardware" },
+];
+
+const mumbaiCoverage = [
+  { zone: "Fort, Kala Ghoda & South Mumbai", targetResponse: "2-4 Business Hours", systems: "Desktops, Laptops, Servers, LAN & Firewalls" },
+  { zone: "BKC, Worli & Lower Parel", targetResponse: "Same Business Day", systems: "Corporate Fleets, Wi-Fi 6, Rack Infrastructure" },
+  { zone: "Andheri, Goregaon & Powai", targetResponse: "Same / Next Business Day", systems: "Office LAN, NAS/SAN Storage, Workstations" },
+  { zone: "Navi Mumbai & Thane", targetResponse: "Next Business Day (On-Site)", systems: "Branch Offices, Switching, Printers & AMC Audits" },
+];
+
 export default function AMCSupportPage() {
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Corporate Computer AMC & Network LAN Support in Mumbai",
+    "serviceType": "Comprehensive & Non-Comprehensive IT Annual Maintenance Contract (AMC)",
+    "provider": {
+      "@id": "https://www.lalanicomputers.com/#localbusiness"
+    },
+    "areaServed": ["Mumbai", "Navi Mumbai", "Thane"],
+    "url": "https://www.lalanicomputers.com/solutions/amc-support",
+    "description": "On-site computer, server, and network LAN AMC in Mumbai with preventative maintenance, patch management, and dedicated technical account managers."
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+      { "@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://www.lalanicomputers.com/solutions" },
+      { "@type": "ListItem", "position": 3, "name": "AMC & IT Support", "item": "https://www.lalanicomputers.com/solutions/amc-support" }
+    ]
+  };
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -84,6 +112,14 @@ export default function AMCSupportPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -159,6 +195,76 @@ export default function AMCSupportPage() {
                   <Typography variant="h3">Dedicated Support</Typography>
                   <Typography variant="small" className="text-text-dark/70">Direct line to a familiar technical manager.</Typography>
                 </div>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+      </Section>
+
+      <Section variant="light" className="border-t border-primary/10">
+        <div className="max-w-6xl mx-auto space-y-14">
+          <div>
+            <FadeIn>
+              <div className="text-center max-w-3xl mx-auto mb-10">
+                <Typography variant="h2" className="mb-4">Comprehensive vs. Non-Comprehensive AMC</Typography>
+                <Typography variant="lead">
+                  Choose the maintenance structure that matches your hardware age, warranty status, and internal IT team size.
+                </Typography>
+              </div>
+            </FadeIn>
+            <FadeIn delay={0.1}>
+              <div className="overflow-x-auto bg-white rounded-2xl border border-primary/10 shadow-sm">
+                <table className="w-full text-left border-collapse min-w-[680px]">
+                  <thead>
+                    <tr className="bg-primary text-white text-sm">
+                      <th className="py-4 px-5 font-semibold">Coverage Item</th>
+                      <th className="py-4 px-5 font-semibold">Comprehensive AMC</th>
+                      <th className="py-4 px-5 font-semibold">Non-Comprehensive AMC</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-primary/10 text-sm text-text-dark/85">
+                    {amcComparison.map((row) => (
+                      <tr key={row.feature} className="hover:bg-warm-bg1/60 transition-colors">
+                        <td className="py-4 px-5 font-semibold text-primary">{row.feature}</td>
+                        <td className="py-4 px-5">{row.comprehensive}</td>
+                        <td className="py-4 px-5">{row.nonComprehensive}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </FadeIn>
+          </div>
+
+          <div>
+            <FadeIn>
+              <div className="text-center max-w-3xl mx-auto mb-8">
+                <Typography variant="h2" className="mb-3">Mumbai Response Zones & Covered Systems</Typography>
+                <Typography variant="body" className="text-text-dark/75">
+                  On-site engineering coverage dispatched from our Fort, Mumbai office. Exact SLA terms are finalized in your AMC proposal based on seat count and asset criticality.
+                </Typography>
+              </div>
+            </FadeIn>
+            <FadeIn delay={0.1}>
+              <div className="overflow-x-auto bg-white rounded-2xl border border-primary/10 shadow-sm">
+                <table className="w-full text-left border-collapse min-w-[640px]">
+                  <thead>
+                    <tr className="bg-primary text-white text-sm">
+                      <th className="py-4 px-5 font-semibold">Service Zone</th>
+                      <th className="py-4 px-5 font-semibold">Typical On-Site Target</th>
+                      <th className="py-4 px-5 font-semibold">Covered Infrastructure</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-primary/10 text-sm text-text-dark/85">
+                    {mumbaiCoverage.map((row) => (
+                      <tr key={row.zone} className="hover:bg-warm-bg1/60 transition-colors">
+                        <td className="py-4 px-5 font-semibold text-primary">{row.zone}</td>
+                        <td className="py-4 px-5 font-medium whitespace-nowrap">{row.targetResponse}</td>
+                        <td className="py-4 px-5">{row.systems}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </FadeIn>
           </div>

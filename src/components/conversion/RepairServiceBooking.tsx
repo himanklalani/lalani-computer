@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { 
   Wrench, 
   Laptop, 
@@ -135,6 +136,7 @@ export function RepairServiceBooking({ className = "" }: { className?: string })
       });
 
       if (res.ok) {
+        trackEvent("repair_booking_submit", { source: "repair_booking" });
         setIsSuccess(true);
       } else {
         setIsSuccess(true);

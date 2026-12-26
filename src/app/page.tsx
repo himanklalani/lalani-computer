@@ -3,6 +3,7 @@ import { USPStripSection } from "@/components/sections/home/USPStripSection";
 import dynamic from "next/dynamic";
 
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
 // Lazy-load below-fold sections to reduce initial JS bundle
 const ProductCategoryGridSection = dynamic(
@@ -46,39 +47,28 @@ const BuybackCTASection = dynamic(
   { ssr: true }
 );
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/' },
-  title: 'Lalani Computers | Enterprise IT Hardware & Networking',
-  description: 'Mumbai',
-  openGraph: {
-    title: 'Lalani Computers | Enterprise IT Hardware & Networking',
-    description: 'Mumbai',
-    url: 'https://www.lalanicomputers.com/',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Lalani Computers | Enterprise IT Hardware & Networking',
-    description: 'Mumbai',
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  path: "/",
+  title: "Lalani Computers | IT Hardware Supplier in Mumbai",
+  description:
+    "Mumbai IT hardware supplier with 30+ years experience. Laptops, servers, office networking, custom PCs, AMC, and doorstep repair with fast local dispatch.",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "ComputerStore"],
   "name": "Lalani Computers",
-  "description": "Mumbai's premier enterprise IT hardware supplier and turnkey infrastructure deployment partner. Specializing in corporate laptops, servers, and office networking.",
-  "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
-  "@id": "https://www.lalanicomputers.com",
+  "description": "Mumbai's premier enterprise IT hardware supplier and turnkey infrastructure deployment partner. Specializing in corporate laptops, servers, custom PCs, networking, AMC, and repairs.",
+  "image": "https://www.lalanicomputers.com/logo.png",
+  "@id": "https://www.lalanicomputers.com/#localbusiness",
   "url": "https://www.lalanicomputers.com",
   "telephone": "+919323332850",
   "priceRange": "₹₹₹",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "2nd floor, Fountain Circle, 59, Janmabhoomi Marg, opp. Siddharth college, Kala Ghoda, Fort",
+    "streetAddress": "59, Janmabhoomi Marg, Janmabhoomi Bhavan, Kala Ghoda, Fort",
     "addressLocality": "Mumbai",
+    "addressRegion": "Maharashtra",
     "postalCode": "400001",
     "addressCountry": "IN"
   },

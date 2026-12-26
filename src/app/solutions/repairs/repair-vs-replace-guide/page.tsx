@@ -14,11 +14,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'IT Hardware: Repair vs Replace Guide 2026 | Lalani Computers',
     description: 'Learn when you should upgrade your aging corporate laptops and desktop fleets, and when it makes financial sense to procure new machines in Mumbai.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

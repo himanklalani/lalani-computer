@@ -18,11 +18,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Best Laptops Under ₹60,000 in India | Lalani Computers',
     description: 'Step up your productivity. Here are the top enterprise laptops under ₹60,000 featuring the Lenovo V15 Ryzen 5, Dell 15 Ryzen 7, and Acer AL15 i5.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

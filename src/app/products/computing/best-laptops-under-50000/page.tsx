@@ -18,11 +18,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Best Laptops Under ₹50,000 (2026 Guide) | Lalani Computers',
     description: 'Looking for a reliable work laptop on a budget? Expert review of the best corporate laptops under ₹50,000 including HP 255 G10, Lenovo V14, and Dell Inspiron.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

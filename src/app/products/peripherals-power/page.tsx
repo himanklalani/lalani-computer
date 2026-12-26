@@ -6,26 +6,15 @@ import { Button } from "@/components/ui/Button";
 import { CheckCircle2, Battery, Keyboard, Cable, Headphones, Truck, ShieldCheck, Zap, Briefcase, Plug, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/products/peripherals-power' },
-  title: 'IT Peripherals, Accessories & Power Backup | Mumbai',
-  description: 'Mumbai',
-  openGraph: {
-    title: 'IT Peripherals, Accessories & Power Backup | Mumbai',
-    description: 'Mumbai',
-    url: 'https://www.lalanicomputers.com/products/peripherals-power',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'IT Peripherals, Accessories & Power Backup | Mumbai',
-    description: 'Mumbai',
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  path: "/products/peripherals-power",
+  title: "IT Peripherals, Accessories & Power Backup | Mumbai",
+  description:
+    "Supply of online UPS systems (APC, Vertiv), docking stations, monitors, ergonomic keyboards, headsets, and racks in Mumbai with warranty and fast delivery.",
+});
 
 const peripheralTypes = [
   {
@@ -56,6 +45,34 @@ const peripheralTypes = [
 
 
 export default function PeripheralsPowerPage() {
+  const catalogSchema = {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    "name": "IT Peripherals, Accessories & Enterprise Power Backup",
+    "url": "https://www.lalanicomputers.com/products/peripherals-power",
+    "provider": {
+      "@id": "https://www.lalanicomputers.com/#localbusiness"
+    },
+    "itemListElement": peripheralTypes.map((p) => ({
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Product",
+        "name": p.name,
+        "brand": { "@type": "Brand", "name": p.brands }
+      }
+    }))
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+      { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.lalanicomputers.com/products" },
+      { "@type": "ListItem", "position": 3, "name": "Peripherals & Power", "item": "https://www.lalanicomputers.com/products/peripherals-power" }
+    ]
+  };
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -128,6 +145,14 @@ export default function PeripheralsPowerPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(catalogSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

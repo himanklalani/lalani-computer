@@ -6,6 +6,7 @@ import { Phone, Mail, X, MessageSquare, ClipboardList } from "lucide-react";
 import { loaderState } from "@/lib/loaderState";
 import { usePathname } from "next/navigation";
 import { FloatingContactPopupForm } from "@/components/conversion/FloatingContactPopupForm";
+import { trackEvent } from "@/lib/analytics";
 
 const CONTACT_INFO = {
   phone: "+919323332850",
@@ -102,6 +103,7 @@ export function FloatingContactButtons() {
       color: "bg-primary-light",
       glow: "shadow-[0_0_15px_rgba(71,84,214,0.45)]",
       onClick: () => {
+        trackEvent("popup_form_open", { source: "floating_bubble" });
         setIsOpen(false);
         setIsFormOpen(true);
       },
@@ -213,6 +215,15 @@ export function FloatingContactButtons() {
                     target={item.label === "WhatsApp" ? "_blank" : undefined}
                     rel={item.label === "WhatsApp" ? "noopener noreferrer" : undefined}
                     aria-label={item.label}
+                    onClick={() => {
+                      const eventName =
+                        item.label === "WhatsApp"
+                          ? "whatsapp_click"
+                          : item.label === "Call Us"
+                          ? "phone_click"
+                          : "email_click";
+                      trackEvent(eventName, { source: "floating_bubble" });
+                    }}
                     initial={{ opacity: 0, y: 20, scale: 0.5 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.5 }}

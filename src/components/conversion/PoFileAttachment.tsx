@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { Paperclip, FileSpreadsheet, X } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 export interface AttachedDocumentFile {
   name: string;
@@ -52,6 +53,11 @@ export function PoFileAttachment({
         setFileError("Failed to read file. Please try again.");
         return;
       }
+      trackEvent("po_file_attached", {
+        source: compact ? "floating_popup" : "contact_page",
+        file_type: ext.toUpperCase(),
+        file_size_kb: Math.round(file.size / 1024),
+      });
       onChange({
         name: file.name,
         size: `${(file.size / 1024).toFixed(1)} KB`,

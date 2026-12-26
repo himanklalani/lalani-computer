@@ -18,11 +18,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Education IT Hardware & Smart Classrooms | Lalani Computers',
     description: 'Campus-wide Wi-Fi networking, smart projectors, and computer lab setups for schools, colleges, and educational institutions in Mumbai.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

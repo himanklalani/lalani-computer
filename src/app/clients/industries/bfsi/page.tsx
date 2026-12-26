@@ -6,25 +6,14 @@ import { Button } from "@/components/ui/Button";
 import { CheckCircle2, Shield, Server, Monitor, Wifi, Lock, HardDrive } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/clients/industries/bfsi' },
-  title: 'BFSI Enterprise IT Hardware & Security | Lalani Computers',
-  description: 'Secure branch rollouts, high-availability servers, and endpoint security hardware for Mumbai',
-  openGraph: {
-    title: 'BFSI Enterprise IT Hardware & Security | Lalani Computers',
-    description: 'Secure branch rollouts, high-availability servers, and endpoint security hardware for Mumbai',
-    url: 'https://www.lalanicomputers.com/clients/industries/bfsi',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'BFSI Enterprise IT Hardware & Security | Lalani Computers',
-    description: 'Secure branch rollouts, high-availability servers, and endpoint security hardware for Mumbai',
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  path: "/clients/industries/bfsi",
+  title: "BFSI Enterprise IT Hardware & Security | Lalani Computers",
+  description:
+    "Secure branch rollouts, high-availability servers, UPS power backup, and endpoint security hardware for Mumbai banks, NBFCs, and financial firms.",
+});
 
 const deploymentKits = [
   {

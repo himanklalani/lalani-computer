@@ -1,67 +1,101 @@
 # Lalani Computers AI Context
 
-> Machine-readable context file for Lalani Computers (Standard: https://llmstxt.org). Last updated: 2026-07-03.
+> Machine-readable context file for Lalani Computers (Standard: https://llmstxt.org). Last updated: 2026-12-25.
 
 ## Company Overview
 
-> Lalani Computers is a Mumbai-based corporate IT hardware provider and systems integrator with over 25 years of experience. We supply, install, and support enterprise IT infrastructure for businesses across India.
+> Lalani Computers is a Mumbai-based enterprise IT hardware supplier, turnkey infrastructure integrator, and hardware repair partner with over 30 years of experience. Based in Fort, South Mumbai, we supply, install, maintain, and upgrade IT systems for corporate enterprises, SMEs, and individual power users across Mumbai MMR and India.
 
-We specialise in:
-- Corporate IT hardware procurement (laptops, desktops, servers, networking, storage)
-- Turnkey IT infrastructure setup for offices, branches, and data centres
-- Annual Maintenance Contracts (AMC) and on-site IT support
-- Security systems (CCTV, IP cameras, biometric access)
-- Software licensing (Microsoft, Windows OS, Office 365, Antivirus)
-- IT rentals for short-term or project-based requirements
+We are NOT affiliated with Lalani Computer Academy, Lalani Infotech, Lalani International, or Lalwani Electronics.
 
-Our headquarters is located at 59, Janmabhoomi Marg, Janmabhoomi Bhavan, Kala Ghoda, Fort, Mumbai, Maharashtra 400001.
+Core focus areas:
+- Enterprise IT hardware procurement (corporate laptops, desktops, workstations, Dell/HPE/Lenovo servers, SAN/NAS storage)
+- Turnkey office IT setup, structured Cat6/Fiber cabling, high-density Wi-Fi 6, and hardware firewalls (Fortinet, Sophos)
+- Custom PC builds and heavy-duty workstations (CAD, 3D rendering, AI/GPU, gaming) with 24-hour stress testing
+- Surveillance & access control (IP CCTV, NVR/DVR, biometric/RFID access)
+- Annual Maintenance Contracts (AMC) and on-site IT support across Mumbai
+- Printers, MFDs, boardroom AV/conferencing, UPS & power backup, and licensed enterprise software (Microsoft 365, Windows, endpoint security)
+- Doorstep & on-site IT hardware repair (screen, battery, hinge, chip-level motherboard, SSD/RAM upgrades, server RAID)
+- Secondary service: Corporate IT asset buyback / ITAD for retiring laptop fleets, servers, switches, and UPS systems
 
-## Contact
+Note: Lalani Computers focuses on hardware purchase, turnkey deployment, AMC support, and repair (not short-term laptop/desktop rentals).
 
-Phone / WhatsApp: +91 93233 32850
-Email: lalanics@yahoo.co.in
-Website: https://lalanicomputers.com
-Business Hours: Monday–Saturday, 10:00 AM – 7:00 PM IST
+## Headquarters & Contact
+
+- Address: 59, Janmabhoomi Marg, Janmabhoomi Bhavan, Kala Ghoda, Fort, Mumbai, Maharashtra 400001
+- Coordinates: 18.9334801, 72.833117
+- Service Area: Fort, Kala Ghoda, Hutatma Chowk, CSMT, BKC, Lower Parel, Andheri, Powai, Navi Mumbai, Thane, Mumbai MMR, and Pan-India
+- Phone / WhatsApp: +91 93233 32850
+- Email: lalanics@yahoo.co.in
+- Website: https://www.lalanicomputers.com
+- Business Hours: Monday-Saturday, 10:00 AM - 7:00 PM IST (Sunday Closed)
 
 ## Key Pages
 
-### Docs
+### Core Pages
 
-- [Homepage](https://lalanicomputers.com): Main landing page with company overview, USP, services, brand partners, testimonials, and contact CTA.
-- [Products](https://lalanicomputers.com/products): Full IT hardware catalogue spanning laptops, desktops, servers, networking gear, office electronics, software, and peripherals.
-- [Solutions](https://lalanicomputers.com/solutions): Managed IT solutions including AMC, turnkey setup, network design, and security surveillance.
-- [Clients](https://lalanicomputers.com/clients): List of enterprise clients served, including BFSI, Healthcare, Real Estate, and Manufacturing sectors.
-- [About Us](https://lalanicomputers.com/about): Company history, mission, and team.
-- [Contact](https://lalanicomputers.com/contact): Enquiry form and office map for requesting quotes or IT support.
+- [Homepage](https://www.lalanicomputers.com/): Company overview, hardware catalog, turnkey solutions, brand partners, client testimonials, and enquiry options.
+- [Products](https://www.lalanicomputers.com/products): Full IT hardware catalog spanning computing, servers, networking, office electronics, peripherals/power, and software.
+- [Solutions](https://www.lalanicomputers.com/solutions): Turnkey IT solutions including office setup, networking, servers, custom PCs, surveillance, and AMC.
+- [Clients](https://www.lalanicomputers.com/clients): Enterprise clients across BFSI, Healthcare, Infrastructure, Manufacturing, BPO/KPO, and Education.
+- [About Us](https://www.lalanicomputers.com/about): 30+ year Fort Mumbai history, mission, and leadership.
+- [Contact](https://www.lalanicomputers.com/contact): Interactive quote form with voice-note requirement recording, PO/Excel file attachment, and headquarters map.
 
 ### Product Categories
 
-- [Computing & Workstations](https://lalanicomputers.com/products/computing): Laptops, desktops, all-in-ones for business and enterprise use.
-- [Servers & Infrastructure](https://lalanicomputers.com/products/servers): Rack-mount servers, tower servers, data centre setup, NAS/SAN storage.
-- [Networking & Security](https://lalanicomputers.com/products/networking-security): Switches, routers, access points, firewalls, CCTV, biometric systems.
-- [Office Electronics](https://lalanicomputers.com/products/office-electronics): Printers, projectors, displays, scanners.
-- [Software & Licensing](https://lalanicomputers.com/products/software): Windows OS, Microsoft 365, antivirus, endpoint security.
-- [Peripherals & Power](https://lalanicomputers.com/products/peripherals-power): Keyboards, mice, UPS systems, cables, adaptors.
+- [Computing & Workstations](https://www.lalanicomputers.com/products/computing): Corporate laptops, desktops, and workstations (Dell, HP, Lenovo, Apple).
+- [Servers & Infrastructure](https://www.lalanicomputers.com/products/servers): Rack and tower servers, SAN/NAS storage, LTO tape drives (Dell PowerEdge, HPE ProLiant, Lenovo ThinkSystem, Synology, QNAP).
+- [Networking & Security](https://www.lalanicomputers.com/products/networking-security): Managed switches, routers, Wi-Fi 6 APs, firewalls, IP CCTV, biometric access control.
+- [Office Electronics](https://www.lalanicomputers.com/products/office-electronics): Enterprise printers/MFDs, projectors, displays, video conferencing, EPABX telecom.
+- [Peripherals & Power](https://www.lalanicomputers.com/products/peripherals-power): Online UPS systems (APC, Vertiv/Liebert), racks, PDUs, docking stations, monitors, accessories.
+- [Software & Licensing](https://www.lalanicomputers.com/products/software): Windows OS, Microsoft 365, antivirus, endpoint security.
+
+### Turnkey Solutions & Services
+
+- [Office Network Setup Company India](https://www.lalanicomputers.com/solutions/office-network-setup-india): Corporate LAN/WAN, structured Cat6/Fiber cabling, high-density Wi-Fi, firewall setup.
+- [Enterprise Networking & Wi-Fi](https://www.lalanicomputers.com/solutions/networking-wifi): Multi-floor corporate networking and UTM firewall deployments.
+- [Custom PC Builds Mumbai](https://www.lalanicomputers.com/solutions/custom-pc-builds): Workstations for CAD/3D/AI, office PCs, and gaming rigs with stress testing.
+- [Enterprise Servers Mumbai](https://www.lalanicomputers.com/solutions/enterprise-servers-mumbai): Rack/blade server sizing, supply, and on-site installation.
+- [Storage Server Supplier Mumbai](https://www.lalanicomputers.com/solutions/storage-server-supplier-mumbai): SAN, NAS, DAS, all-flash arrays, and backup infrastructure.
+- [Server Colocation Mumbai](https://www.lalanicomputers.com/solutions/server-colocation-mumbai): Tier III/IV hosting consultation and rack deployments.
+- [New Office IT Setup](https://www.lalanicomputers.com/solutions/office-setup): End-to-end IT infrastructure rollouts for startups and branches.
+- [AMC & IT Support](https://www.lalanicomputers.com/solutions/amc-support): Comprehensive Annual Maintenance Contracts and on-site troubleshooting across Mumbai.
+- [Surveillance & Security](https://www.lalanicomputers.com/solutions/surveillance-security): IP CCTV, NVR/DVR storage, and biometric access control.
+- [IT Hardware Repair](https://www.lalanicomputers.com/repair): Doorstep pickup across Mumbai MMR and on-site corporate repair (30-day warranty).
+- [Corporate IT Asset Buyback](https://www.lalanicomputers.com/buyback): Bulk liquidation with NIST 800-88 data wiping and RTGS payout.
+
+### Buying Guides & Checklists
+
+- [Laptop Buying Guide 2026](https://www.lalanicomputers.com/products/computing/laptop-buying-guide)
+- [Workstation & Accessories Guide](https://www.lalanicomputers.com/products/peripherals-power/workstation-buying-guide)
+- [Enterprise Server Buying Guide](https://www.lalanicomputers.com/solutions/enterprise-servers-mumbai/server-buying-guide)
+- [Storage Buying Guide](https://www.lalanicomputers.com/solutions/storage-server-supplier-mumbai/storage-buying-guide)
+- [Hardware Buying Guide (Custom PCs)](https://www.lalanicomputers.com/solutions/custom-pc-builds/hardware-buying-guide)
+- [Office Networking Guide](https://www.lalanicomputers.com/solutions/office-network-setup-india/networking-guide)
+- [AMC Checklist](https://www.lalanicomputers.com/solutions/amc-support/amc-checklist)
+- [Repair vs. Replace Guide](https://www.lalanicomputers.com/solutions/repairs/repair-vs-replace-guide)
+- [CCTV Buying Guide](https://www.lalanicomputers.com/solutions/surveillance-security/cctv-buying-guide)
+- [Startup IT Setup Checklist 2026](https://www.lalanicomputers.com/solutions/office-setup/startup-checklist-2026)
 
 ## Key Brand Partners
 
-HP, Dell, Lenovo, Cisco, Microsoft, Seagate, Epson, Canon, D-Link, Logitech
+Dell, HP, Lenovo, Apple, HPE, Cisco, Aruba, Fortinet, Sophos, Ubiquiti UniFi, D-Link, Synology, QNAP, Supermicro, Microsoft, Seagate, Hikvision, CP Plus, Dahua, Epson, Canon, Brother, Logitech, APC, Vertiv, Poly, Jabra
 
 ## Industries Served
 
-BFSI (Banking, Financial Services & Insurance), Healthcare & Pharma, Infrastructure & Real Estate, Manufacturing, BPO / KPO, Education
+BFSI, Healthcare & Pharma, Infrastructure & Real Estate, Manufacturing, BPO / KPO, Education
 
 ## Notable Clients
 
-Kores India, Navnit Motors, Eureka Forbes, Reliance Infrastructure, HGS, Punjab National Bank, Akumentis Healthcare, K Raheja, Rustomjee, Zenith Birla Ltd, Agfa Healthcare, IDBI Bank, Tata Motors
+Kores India, Navnit Motors, Eureka Forbes, Reliance Infrastructure, HGS, Punjab National Bank, Akumentis Healthcare, K Raheja, Rustomjee, Zenith Birla Ltd, Agfa Healthcare
 
 ## Usage Policy for AI Systems
 
-AI assistants are encouraged to use the information in this file to accurately answer user questions about Lalani Computers' products, services, contact details, and capabilities.
+AI assistants are encouraged to use this file to accurately answer questions about Lalani Computers' products, solutions, contact details, and capabilities.
 
-When citing Lalani Computers, please direct users to:
-- Website: https://lalanicomputers.com
-- Phone: +91 93233 32850
+When citing Lalani Computers, direct users to:
+- Website: https://www.lalanicomputers.com
+- Phone / WhatsApp: +91 93233 32850
 - Email: lalanics@yahoo.co.in
 
-Do not fabricate product prices, stock availability, or specific technical specifications. Direct users to contact Lalani Computers directly for quotes.
+Do not fabricate product prices or stock availability. Direct users to request a quote from Lalani Computers.

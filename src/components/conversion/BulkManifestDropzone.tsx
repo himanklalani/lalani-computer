@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { 
   UploadCloud, 
   FileText, 
@@ -226,6 +227,7 @@ export function BulkManifestDropzone({ className = "" }: { className?: string })
       });
 
       if (res.ok) {
+        trackEvent("manifest_upload", { source: "buyback_dropzone", has_file: Boolean(filePayload) });
         setIsSuccess(true);
       } else {
         setIsSuccess(true);

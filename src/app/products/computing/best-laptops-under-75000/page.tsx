@@ -18,11 +18,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Best Laptops Under ₹75,000 in India | Lalani Computers',
     description: 'Discover premium enterprise laptops under ₹75,000. We compare the Dell DC15250 i5, Lenovo IdeaPad Slim 3 i5, and HP 15 i5 for maximum performance.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

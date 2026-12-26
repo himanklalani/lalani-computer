@@ -7,25 +7,14 @@ import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { CheckCircle2, Wifi, Shield, Lock, Router, Network, Cable, ShieldAlert, ShieldCheck, ClipboardCheck, Truck, Wrench, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/products/networking-security' },
-  title: 'Networking & Security Hardware Mumbai | Cisco & Fortinet',
-  description: 'Enterprise networking gear, Wi-Fi access points, hardware firewalls, and corporate CCTV surveillance systems supplied and installed across Mumbai.',
-  openGraph: {
-    title: 'Networking & Security Hardware Mumbai | Cisco & Fortinet',
-    description: 'Enterprise networking gear, Wi-Fi access points, hardware firewalls, and corporate CCTV surveillance systems supplied and installed across Mumbai.',
-    url: 'https://www.lalanicomputers.com/products/networking-security',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Networking & Security Hardware Mumbai | Cisco & Fortinet',
-    description: 'Enterprise networking gear, Wi-Fi access points, hardware firewalls, and corporate CCTV surveillance systems supplied and installed across Mumbai.',
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  path: "/products/networking-security",
+  title: "Networking & Security Hardware Mumbai | Cisco & Fortinet",
+  description:
+    "Enterprise switches, Wi-Fi 6 access points, Fortinet/Sophos firewalls, and IP CCTV surveillance supplied and installed across Mumbai with warranty.",
+});
 
 const networkTypes = [
   {
@@ -75,8 +64,38 @@ const faqs = [
 
 
 export default function NetworkingSecurityPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqs.map((f) => ({
+          "@type": "Question",
+          "name": f.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": f.answer,
+          },
+        })),
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Networking & Security Hardware Mumbai",
+        "itemListElement": networkTypes.map((n) => ({
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": n.name,
+            "brand": { "@type": "Brand", "name": n.brands },
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="bg-warm-bg1 border-b border-primary/10">
         <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex items-center gap-2 text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>

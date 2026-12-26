@@ -25,7 +25,7 @@ const categories = [
     projects: [
       { id: "s1", image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=400&q=60", title: "Rack Mount Servers", href: "/products/servers" },
       { id: "s2", image: "https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=400&q=60", title: "Data Centre Setup", href: "/products/servers" },
-      { id: "s3", image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=400&q=60", title: "Server Rentals", href: "/products/servers" },
+      { id: "s3", image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=400&q=60", title: "Enterprise Storage", href: "/products/servers" },
     ],
   },
   {

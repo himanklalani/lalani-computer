@@ -7,25 +7,14 @@ import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { CheckCircle2, Printer, Tv, PhoneCall, MonitorPlay, ShieldCheck, Network } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/products/office-electronics' },
-  title: 'Office Electronics & Printers Mumbai | Lalani Computers',
-  description: 'Procure enterprise laser printers, office projectors, EPABX telecom, and video conferencing systems for your corporate office in Mumbai.',
-  openGraph: {
-    title: 'Office Electronics & Printers Mumbai | Lalani Computers',
-    description: 'Procure enterprise laser printers, office projectors, EPABX telecom, and video conferencing systems for your corporate office in Mumbai.',
-    url: 'https://www.lalanicomputers.com/products/office-electronics',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Office Electronics & Printers Mumbai | Lalani Computers',
-    description: 'Procure enterprise laser printers, office projectors, EPABX telecom, and video conferencing systems for your corporate office in Mumbai.',
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  path: "/products/office-electronics",
+  title: "Office Electronics & Printers Mumbai | Lalani Computers",
+  description:
+    "Enterprise laser printers, MFDs, projectors, EPABX telecom, and boardroom video conferencing systems supplied and supported in Mumbai.",
+});
 
 const electronicTypes = [
   {
@@ -75,8 +64,38 @@ const faqs = [
 
 
 export default function OfficeElectronicsPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqs.map((f) => ({
+          "@type": "Question",
+          "name": f.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": f.answer,
+          },
+        })),
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Office Electronics & Printers Mumbai",
+        "itemListElement": electronicTypes.map((e) => ({
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "name": e.name,
+            "brand": { "@type": "Brand", "name": e.brands },
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="bg-warm-bg1 border-b border-primary/10">
         <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex items-center gap-2 text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>

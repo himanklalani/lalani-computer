@@ -44,6 +44,57 @@ export const GuideLayout: React.FC<GuideLayoutProps> = ({
 }) => {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Article",
+                "headline": title,
+                "description": description,
+                "image": "https://www.lalanicomputers.com/logo.png",
+                "author": {
+                  "@type": "Organization",
+                  "name": "Lalani Computers",
+                  "url": "https://www.lalanicomputers.com"
+                },
+                "publisher": {
+                  "@type": "Organization",
+                  "name": "Lalani Computers",
+                  "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://www.lalanicomputers.com/logo.png"
+                  }
+                }
+              },
+              {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                  {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://www.lalanicomputers.com/"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Solutions",
+                    "item": "https://www.lalanicomputers.com/solutions"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": breadcrumbTopic
+                  }
+                ]
+              }
+            ]
+          }),
+        }}
+      />
       <div className="bg-warm-bg1 border-b border-primary/10">
         <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center gap-2 text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>

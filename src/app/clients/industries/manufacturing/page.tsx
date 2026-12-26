@@ -18,11 +18,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Factory IT Hardware & Networking Mumbai | Lalani Computers',
     description: 'Industrial PCs, factory-floor Wi-Fi networking, and robust IT setups designed for manufacturing plants and warehouses across India.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

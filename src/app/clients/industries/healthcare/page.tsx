@@ -18,11 +18,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Healthcare IT & Surveillance Mumbai | Lalani Computers',
     description: 'Compliance-ready data storage, hospital surveillance (CCTV), and specialized IT hardware for healthcare facilities and pharmaceuticals in Mumbai.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

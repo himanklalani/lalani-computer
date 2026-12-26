@@ -69,6 +69,14 @@ export function HeroSection() {
         {/* Headline */}
         <h1 className="font-heading font-black text-4xl sm:text-5xl md:text-6xl lg:text-[5.5rem] text-[#E8E6E0] leading-[1.1] sm:leading-[1.05] tracking-tight mb-4 sm:mb-6 drop-shadow-[0_0_40px_rgba(25,37,170,0.6)]">
           <WordReveal text={HEADLINE} delay={0.4} isLoaded={isLoaded} />
+          <motion.span
+            initial={{ opacity: 0, y: 12, filter: "blur(8px)" }}
+            animate={isLoaded ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+            transition={{ delay: 0.72, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            className="block font-sans font-semibold text-base sm:text-xl md:text-2xl tracking-normal text-[#E8E6E0]/90 mt-2 sm:mt-3"
+          >
+            IT Hardware Supplier in Mumbai
+          </motion.span>
         </h1>
 
         {/* Subheadline */}

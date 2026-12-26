@@ -18,11 +18,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Server Colocation Mumbai | Tier III Rack Space Leasing',
     description: 'Enterprise server colocation services in Mumbai. Secure data center rack space leasing with 99.99% uptime, advanced cooling, and redundant power.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

@@ -47,6 +47,8 @@ next-env.d.ts
 /gsc and ga4 data/
 seoplaybook.md
 seracontent.md
+report.md
+gsc_seo_ai_visibility_report.md
 
 # agent configs, staging folders & one-off scripts/artifacts
 /.agents/

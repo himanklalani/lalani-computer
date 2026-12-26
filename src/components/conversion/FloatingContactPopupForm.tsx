@@ -27,6 +27,7 @@ import {
   TIMELINE_OPTIONS,
   type EnquiryTypeKey,
 } from "@/lib/data/enquiryFlow";
+import { trackEvent } from "@/lib/analytics";
 
 const TOTAL_STEPS = 5;
 
@@ -146,6 +147,13 @@ export function FloatingContactPopupForm({
       const result = await res.json();
 
       if (result.success) {
+        trackEvent("popup_enquiry_submit", {
+          source: "floating_popup",
+          enquiry_type: enquiryType || "Product Enquiry",
+          category: selectedCategory || undefined,
+          has_voice_note: Boolean(voiceFile),
+          has_po_file: Boolean(attachedFile),
+        });
         setSuccess(true);
       } else {
         setError(result.error || "Failed to send request. Please try again.");

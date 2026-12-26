@@ -90,7 +90,7 @@ export default async function BuybackCategoryPage({ params }: PageProps) {
           "telephone": "+91-93233-32850",
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "59, Janmabhoomi Marg, Fort",
+            "streetAddress": "59, Janmabhoomi Marg, Janmabhoomi Bhavan, Kala Ghoda, Fort",
             "addressLocality": "Mumbai",
             "addressRegion": "Maharashtra",
             "postalCode": "400001",

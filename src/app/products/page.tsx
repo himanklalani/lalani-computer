@@ -8,25 +8,14 @@ import Link from "next/link";
 import { SwipeHint } from "@/components/ui/SwipeHint";
 
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/products' },
-  title: 'IT Hardware Supplier Mumbai | Laptops, Servers & Networking',
-  description: 'Mumbai',
-  openGraph: {
-    title: 'IT Hardware Supplier Mumbai | Laptops, Servers & Networking',
-    description: 'Mumbai',
-    url: 'https://www.lalanicomputers.com/products',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'IT Hardware Supplier Mumbai | Laptops, Servers & Networking',
-    description: 'Mumbai',
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  path: "/products",
+  title: "IT Hardware Supplier Mumbai | Laptops, Servers & Networking",
+  description:
+    "Mumbai IT hardware catalog covering corporate laptops, desktops, Dell/HPE servers, networking, printers, UPS backup, and licensed software with fast dispatch.",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

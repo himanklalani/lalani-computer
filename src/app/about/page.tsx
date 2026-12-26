@@ -8,27 +8,59 @@ import Image from "next/image";
 import { Clock, Users, Zap, Award } from "lucide-react";
 
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/about' },
-  title: 'About Lalani Computers | Mumbai',
-  description: 'Learn about Lalani Computers, Mumbai',
-  openGraph: {
-    title: 'About Lalani Computers | Mumbai',
-    description: 'Learn about Lalani Computers, Mumbai',
-    url: 'https://www.lalanicomputers.com/about',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'About Lalani Computers | Mumbai',
-    description: 'Learn about Lalani Computers, Mumbai',
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  path: "/about",
+  title: "About Lalani Computers | 30+ Years in Fort, Mumbai",
+  description:
+    "Learn about Lalani Computers, Mumbai's trusted IT hardware supplier and systems integrator in Fort for 30+ years across enterprises, SMEs, and retail buyers.",
+});
 
 export default function AboutPage() {
+  const aboutSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://www.lalanicomputers.com/about#webpage",
+        "url": "https://www.lalanicomputers.com/about",
+        "name": "About Lalani Computers | Fort, Mumbai",
+        "description": "Lalani Computers is an enterprise IT hardware supplier and systems integrator headquartered in Fort, Mumbai for over 30 years.",
+        "mainEntity": {
+          "@id": "https://www.lalanicomputers.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.lalanicomputers.com/#organization",
+        "name": "Lalani Computers",
+        "alternateName": "Lalani Computers Fort Mumbai",
+        "url": "https://www.lalanicomputers.com",
+        "disambiguatingDescription": "Independent B2B and retail IT hardware supplier and systems integrator located at 59, Janmabhoomi Marg, Janmabhoomi Bhavan, Kala Ghoda, Fort, Mumbai 400001. Not affiliated with Lalani Computer Academy, Lalani Infotech, Lalani International, or Lalwani Electronics.",
+        "founder": {
+          "@type": "Person",
+          "name": "Khemchand Lalani"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "59, Janmabhoomi Marg, Janmabhoomi Bhavan, Kala Ghoda, Fort",
+          "addressLocality": "Mumbai",
+          "addressRegion": "Maharashtra",
+          "postalCode": "400001",
+          "addressCountry": "IN"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+          { "@type": "ListItem", "position": 2, "name": "About Us", "item": "https://www.lalanicomputers.com/about" }
+        ]
+      }
+    ]
+  };
+
   const values = [
     { title: "Unwavering Reliability", desc: "When systems fail, businesses stop. We ensure maximum uptime with rapid replacements." },
     { title: "Lightning Speed", desc: "E-commerce is too slow for B2B. Our massive local inventory guarantees same-day turnarounds in Mumbai." },
@@ -38,6 +70,10 @@ export default function AboutPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
+      />
       <div className="bg-warm-bg1 border-b border-primary/10">
         <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex items-center gap-2 text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>
@@ -162,6 +198,22 @@ export default function AboutPage() {
               </div>
             </FadeIn>
           ))}
+        </div>
+      </Section>
+
+      <Section variant="white" className="border-t border-primary/10">
+        <div className="max-w-4xl mx-auto">
+          <FadeIn>
+            <div className="bg-warm-bg1 rounded-2xl p-8 border border-primary/10">
+              <Typography variant="h2" className="text-2xl mb-4">Official Business Identity & Disambiguation</Typography>
+              <Typography variant="body" className="text-text-dark/80 leading-relaxed mb-4">
+                <strong>Lalani Computers</strong> is an independent B2B and retail IT hardware supplier and systems integrator headquartered at <strong>59, Janmabhoomi Marg, Janmabhoomi Bhavan, Kala Ghoda, Fort, Mumbai, Maharashtra 400001</strong>. Our official website is <Link href="/" className="text-primary hover:underline font-medium">www.lalanicomputers.com</Link>.
+              </Typography>
+              <Typography variant="small" className="text-text-dark/70 leading-relaxed">
+                For clarity: Lalani Computers (Fort, Mumbai) is <strong>not affiliated with</strong> Lalani Computer Academy, Lalani Infotech, Lalani International, or Lalwani Electronics. For verified inquiries, quotes, or service requests, please reach us directly via our <Link href="/contact" className="text-primary hover:underline font-medium">Contact page</Link> or +91 93233 32850.
+              </Typography>
+            </div>
+          </FadeIn>
         </div>
       </Section>
     </>

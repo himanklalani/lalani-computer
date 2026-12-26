@@ -48,11 +48,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Laptop & IT Hardware Repair Mumbai | Doorstep & On-Site',
     description: 'Doorstep laptop & desktop repair across Mumbai. Screen & battery replacement, broken hinges, SSD upgrades & server maintenance with 30-day warranty.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 
@@ -68,7 +70,7 @@ export default function RepairHubPage() {
         "url": "https://www.lalanicomputers.com/repair",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "59, Janmabhoomi Marg, Fort",
+          "streetAddress": "59, Janmabhoomi Marg, Janmabhoomi Bhavan, Kala Ghoda, Fort",
           "addressLocality": "Mumbai",
           "addressRegion": "Maharashtra",
           "postalCode": "400001",
@@ -83,10 +85,10 @@ export default function RepairHubPage() {
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
             "opens": "10:00",
-            "closes": "19:30"
+            "closes": "19:00"
           }
         ],
-        "priceRange": "₹₹"
+        "priceRange": "₹₹₹"
       },
       {
         "@type": "Service",

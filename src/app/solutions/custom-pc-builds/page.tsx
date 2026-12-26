@@ -6,26 +6,15 @@ import { Button } from "@/components/ui/Button";
 import { CheckCircle2, Monitor, Zap, Shield } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/solutions/custom-pc-builds' },
-  title: 'Best Custom PC Builder in Mumbai | Workstations & Gaming',
-  description: 'Looking for the best PC builder in Mumbai? Lalani Computers specializes in building custom high-performance desktops for gaming, editing, and corporate offices.',
-  openGraph: {
-    title: 'Best Custom PC Builder in Mumbai | Workstations & Gaming',
-    description: 'Looking for the best PC builder in Mumbai? Lalani Computers specializes in building custom high-performance desktops for gaming, editing, and corporate offices.',
-    url: 'https://www.lalanicomputers.com/solutions/custom-pc-builds',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Best Custom PC Builder in Mumbai | Workstations & Gaming',
-    description: 'Looking for the best PC builder in Mumbai? Lalani Computers specializes in building custom high-performance desktops for gaming, editing, and corporate offices.',
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/custom-pc-builds",
+  title: "Custom PC Build in Mumbai: Workstations & Gaming | Lalani",
+  description:
+    "Custom PC builds in Mumbai for gaming, CAD/3D rendering, AI, and office teams. Genuine OEM parts, transparent BOM quote, 24-hr stress test & local warranty.",
+});
 
 const deliverables = [
   "High-End Gaming Rigs (RTX 40-series)",
@@ -35,7 +24,66 @@ const deliverables = [
   "24-hour stress testing before delivery"
 ];
 
+const buildTiers = [
+  {
+    tier: "Office & Accounting PC",
+    specs: "Intel Core i3/i5 or Ryzen 5, 16GB DDR4/DDR5, 512GB NVMe SSD, 80+ Bronze PSU",
+    workloads: "Tally, ERP, Excel, browser-heavy corporate workflows, BPO/KPO seats",
+    timeline: "1-2 Days",
+  },
+  {
+    tier: "CAD / 3D Rendering Workstation",
+    specs: "Core i7/i9, Ryzen 9 or Xeon, 32GB-128GB RAM (ECC option), RTX / RTX Ada GPU, Dual NVMe",
+    workloads: "AutoCAD, Revit, Blender, SolidWorks, Premiere Pro, After Effects",
+    timeline: "2-4 Days",
+  },
+  {
+    tier: "AI / Deep Learning GPU Rig",
+    specs: "Threadripper / Xeon / Ryzen 9, 64GB-256GB RAM, High-VRAM NVIDIA RTX GPU(s), 1000W+ Gold/Platinum PSU",
+    workloads: "Local LLM inference, PyTorch/TensorFlow training, computer vision, simulation",
+    timeline: "3-5 Days",
+  },
+  {
+    tier: "Performance Gaming PC",
+    specs: "Ryzen 7/9 X3D or Core i5/i7/i9, 32GB DDR5, RTX 40-Series GPU, Airflow Chassis, AIO / Air Cooling",
+    workloads: "1440p/4K competitive gaming, live streaming, content creation",
+    timeline: "2-3 Days",
+  },
+];
+
+const qaChecklist = [
+  { title: "OEM Component Verification", desc: "Sealed genuine parts logged by serial number for individual manufacturer warranty registration." },
+  { title: "BIOS, XMP/EXPO & Firmware Tuning", desc: "Updated motherboard BIOS, verified memory profiles, resizable BAR, and clean fan curves." },
+  { title: "Precision Cable Management", desc: "Routed power and data cabling for unobstructed front-to-back airflow and easy future upgrades." },
+  { title: "24-Hour CPU & GPU Load Test", desc: "Continuous multi-core and GPU thermal stability checks before handoff to catch early faults." },
+  { title: "Memory & NVMe Health Check", desc: "RAM stability pass and SSD SMART/read-write verification under active OS load." },
+  { title: "Clean OS & Driver Handover", desc: "Genuine Windows Pro/Linux setup on request with chipset, GPU, and LAN drivers installed." },
+];
+
 export default function CustomPCBuildsPage() {
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Custom PC & Workstation Builds in Mumbai",
+    "serviceType": "Custom Desktop Assembly, CAD/3D Workstations, AI GPU Rigs & Gaming PCs",
+    "provider": {
+      "@id": "https://www.lalanicomputers.com/#localbusiness"
+    },
+    "areaServed": ["Mumbai", "Navi Mumbai", "Thane", "India"],
+    "url": "https://www.lalanicomputers.com/solutions/custom-pc-builds",
+    "description": "Custom-assembled PCs and workstations in Mumbai using genuine OEM components, transparent BOM quotes, and 24-hour stress testing before delivery."
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+      { "@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://www.lalanicomputers.com/solutions" },
+      { "@type": "ListItem", "position": 3, "name": "Custom PC Builds", "item": "https://www.lalanicomputers.com/solutions/custom-pc-builds" }
+    ]
+  };
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -84,6 +132,14 @@ export default function CustomPCBuildsPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -162,6 +218,69 @@ export default function CustomPCBuildsPage() {
               </div>
             </FadeIn>
           </div>
+        </div>
+      </Section>
+
+      <Section variant="light" className="border-t border-primary/10">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <Typography variant="h2" className="mb-4">Custom PC & Workstation Build Tiers</Typography>
+              <Typography variant="lead">
+                Representative build configurations assembled at our Fort, Mumbai facility. Share your workload or target budget for a live parts list and GST invoice quote.
+              </Typography>
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <div className="overflow-x-auto bg-white rounded-2xl border border-primary/10 shadow-sm mb-14">
+              <table className="w-full text-left border-collapse min-w-[740px]">
+                <thead>
+                  <tr className="bg-primary text-white text-sm">
+                    <th className="py-4 px-5 font-semibold">Build Tier</th>
+                    <th className="py-4 px-5 font-semibold">Typical Hardware Profile</th>
+                    <th className="py-4 px-5 font-semibold">Ideal Workloads</th>
+                    <th className="py-4 px-5 font-semibold">Build Time</th>
+                    <th className="py-4 px-5 font-semibold">Quote</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-primary/10 text-sm text-text-dark/85">
+                  {buildTiers.map((row) => (
+                    <tr key={row.tier} className="hover:bg-warm-bg1/60 transition-colors">
+                      <td className="py-4 px-5 font-semibold text-primary whitespace-nowrap">{row.tier}</td>
+                      <td className="py-4 px-5">{row.specs}</td>
+                      <td className="py-4 px-5">{row.workloads}</td>
+                      <td className="py-4 px-5 font-medium whitespace-nowrap">{row.timeline}</td>
+                      <td className="py-4 px-5 whitespace-nowrap">
+                        <Link href="/contact" className="text-primary font-semibold hover:underline">Get BOM</Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </FadeIn>
+
+          <FadeIn delay={0.15}>
+            <div className="text-center max-w-3xl mx-auto mb-8">
+              <Typography variant="h2" className="mb-3">6-Point QA & 24-Hour Stress-Test Checklist</Typography>
+              <Typography variant="body" className="text-text-dark/75">
+                Every desktop and workstation goes through our bench validation process before dispatch in Mumbai.
+              </Typography>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {qaChecklist.map((step, i) => (
+                <div key={step.title} className="bg-white p-6 rounded-2xl border border-primary/10 shadow-sm">
+                  <div className="flex items-center gap-3 mb-2">
+                    <span className="w-7 h-7 rounded-lg bg-primary/10 text-primary text-xs font-bold flex items-center justify-center flex-shrink-0">
+                      {i + 1}
+                    </span>
+                    <Typography variant="h3" className="text-base">{step.title}</Typography>
+                  </div>
+                  <Typography variant="small" className="text-text-dark/75 leading-relaxed">{step.desc}</Typography>
+                </div>
+              ))}
+            </div>
+          </FadeIn>
         </div>
       </Section>
 

@@ -6,26 +6,15 @@ import { Button } from "@/components/ui/Button";
 import { CheckCircle2, Server, Database, Activity, HardDrive, ShieldCheck, LineChart, Truck, Wrench, Settings, Briefcase, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/products/servers' },
-  title: 'Enterprise Server Dealer Mumbai | Dell, HPE & Lenovo',
-  description: 'Authorized dealer for Dell, HPE, and Lenovo enterprise servers in Mumbai. We provide tower, rack, and blade servers with full installation and AMC support.',
-  openGraph: {
-    title: 'Enterprise Server Dealer Mumbai | Dell, HPE & Lenovo',
-    description: 'Authorized dealer for Dell, HPE, and Lenovo enterprise servers in Mumbai. We provide tower, rack, and blade servers with full installation and AMC support.',
-    url: 'https://www.lalanicomputers.com/products/servers',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Enterprise Server Dealer Mumbai | Dell, HPE & Lenovo',
-    description: 'Authorized dealer for Dell, HPE, and Lenovo enterprise servers in Mumbai. We provide tower, rack, and blade servers with full installation and AMC support.',
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  path: "/products/servers",
+  title: "Dell & HPE Server Supplier in Mumbai | Lalani Computers",
+  description:
+    "Buy Dell PowerEdge, HPE ProLiant, Lenovo ThinkSystem servers, and Synology/QNAP NAS in Mumbai. Ready stock, on-site setup, OEM warranty & AMC support.",
+});
 
 const serverTypes = [
   {
@@ -55,7 +44,100 @@ const serverTypes = [
 ];
 
 
+const serverPlatforms = [
+  {
+    platform: "Dell PowerEdge R & T Series",
+    formFactor: "1U / 2U Rack & Tower",
+    management: "iDRAC9 Enterprise",
+    workloads: "Virtualization (VMware/Hyper-V), ERP, SQL databases, branch offices",
+  },
+  {
+    platform: "HPE ProLiant DL & ML Series",
+    formFactor: "1U / 2U Rack & Tower",
+    management: "HPE iLO 6",
+    workloads: "High-availability clusters, core business apps, hybrid cloud nodes",
+  },
+  {
+    platform: "Lenovo ThinkSystem SR & ST",
+    formFactor: "Rack & Quiet Tower",
+    management: "XClarity Controller",
+    workloads: "SMB server rooms, accounting/Tally hubs, multi-site deployments",
+  },
+  {
+    platform: "Synology RackStation / DiskStation",
+    formFactor: "Desktop & Rackmount NAS",
+    management: "DSM + Snapshot Replication",
+    workloads: "Centralized file sharing, VM/Microsoft 365 backups, surveillance NVR",
+  },
+  {
+    platform: "QNAP TS & TDS Series",
+    formFactor: "Desktop & Rackmount NAS/SAN",
+    management: "QTS / QuTS hero (ZFS)",
+    workloads: "Media post-production, 10GbE/25GbE shared editing, immutable backups",
+  },
+  {
+    platform: "Supermicro Rack & GPU Servers",
+    formFactor: "1U-4U High-Density",
+    management: "IPMI / Redfish",
+    workloads: "AI/ML GPU compute nodes, HCI storage clusters, custom OEM specs",
+  },
+];
+
 export default function ServersPage() {
+  const catalogSchema = {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    "name": "Enterprise Servers & Storage Hardware",
+    "url": "https://www.lalanicomputers.com/products/servers",
+    "provider": {
+      "@id": "https://www.lalanicomputers.com/#localbusiness"
+    },
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Dell PowerEdge & HPE ProLiant Rack Servers",
+          "category": "Enterprise Rack Servers"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Lenovo ThinkSystem & HPE ProLiant ML Tower Servers",
+          "category": "Enterprise Tower Servers"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Synology, QNAP & Dell PowerVault NAS/SAN Storage",
+          "category": "Enterprise Storage"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "HPE StoreEver & IBM LTO Tape Drives",
+          "category": "Archival Backup Storage"
+        }
+      }
+    ]
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+      { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.lalanicomputers.com/products" },
+      { "@type": "ListItem", "position": 3, "name": "Servers & Storage", "item": "https://www.lalanicomputers.com/products/servers" }
+    ]
+  };
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -104,6 +186,14 @@ export default function ServersPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(catalogSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -178,6 +268,47 @@ export default function ServersPage() {
               </div>
             </FadeIn>
           ))}
+        </div>
+      </Section>
+
+      {/* Server & Storage Platforms Comparison Table */}
+      <Section variant="light" className="border-t border-primary/10">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <Typography variant="h2" className="mb-4">Enterprise Server & Storage Platforms We Supply</Typography>
+              <Typography variant="lead">
+                Authorized procurement, custom RAID/drive sizing, and on-site rack installation across Mumbai, Navi Mumbai, and Thane.
+              </Typography>
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <div className="overflow-x-auto bg-white rounded-2xl border border-primary/10 shadow-sm">
+              <table className="w-full text-left border-collapse min-w-[740px]">
+                <thead>
+                  <tr className="bg-primary text-white text-sm">
+                    <th className="py-4 px-5 font-semibold">Platform / Series</th>
+                    <th className="py-4 px-5 font-semibold">Form Factor</th>
+                    <th className="py-4 px-5 font-semibold">Management Stack</th>
+                    <th className="py-4 px-5 font-semibold">Primary Corporate Workloads</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-primary/10 text-sm text-text-dark/85">
+                  {serverPlatforms.map((row) => (
+                    <tr key={row.platform} className="hover:bg-warm-bg1/60 transition-colors">
+                      <td className="py-4 px-5 font-semibold text-primary whitespace-nowrap">{row.platform}</td>
+                      <td className="py-4 px-5 whitespace-nowrap">{row.formFactor}</td>
+                      <td className="py-4 px-5">{row.management}</td>
+                      <td className="py-4 px-5">{row.workloads}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-text-dark/60 mt-4 text-center">
+              Comparing SAN, NAS, DAS, or colocation options? Explore our <Link href="/solutions/storage-server-supplier-mumbai" className="text-primary hover:underline font-medium">Storage Server & Colocation solutions</Link>.
+            </p>
+          </FadeIn>
         </div>
       </Section>
 

@@ -14,11 +14,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Enterprise Server Buying Guide 2026 | Lalani Computers',
     description: 'A detailed guide on selecting the right tower, rack, and blade servers for your corporate data center.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

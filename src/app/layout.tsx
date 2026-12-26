@@ -83,20 +83,29 @@ export default function RootLayout({
                   "@type": "Organization",
                   "@id": "https://www.lalanicomputers.com/#organization",
                   "name": "Lalani Computers",
+                  "alternateName": "Lalani Computers Fort Mumbai",
                   "url": "https://www.lalanicomputers.com",
                   "logo": "https://www.lalanicomputers.com/logo.png",
+                  "sameAs": [
+                    "https://www.linkedin.com/in/vikrant-lalani-821b5b6",
+                    "https://www.instagram.com/lalanicomputers?igsh=MmZka3I4MGRkcWRr",
+                    "https://maps.app.goo.gl/gfr5SrUZUbKmEZQ2A"
+                  ],
                   "contactPoint": {
                     "@type": "ContactPoint",
                     "telephone": "+91-93233-32850",
-                    "contactType": "customer service"
+                    "contactType": "sales",
+                    "areaServed": "IN"
                   }
                 },
                 {
                   "@type": "LocalBusiness",
                   "@id": "https://www.lalanicomputers.com/#localbusiness",
                   "name": "Lalani Computers",
+                  "image": "https://www.lalanicomputers.com/logo.png",
                   "telephone": "+91-93233-32850",
                   "url": "https://www.lalanicomputers.com",
+                  "priceRange": "₹₹₹",
                   "address": {
                     "@type": "PostalAddress",
                     "streetAddress": "59, Janmabhoomi Marg, Janmabhoomi Bhavan, Kala Ghoda, Fort",
@@ -105,6 +114,23 @@ export default function RootLayout({
                     "postalCode": "400001",
                     "addressCountry": "IN"
                   },
+                  "geo": {
+                    "@type": "GeoCoordinates",
+                    "latitude": 18.9334801,
+                    "longitude": 72.833117
+                  },
+                  "areaServed": ["Mumbai", "Navi Mumbai", "Thane", "India"],
+                  "openingHoursSpecification": {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                    "opens": "10:00",
+                    "closes": "19:00"
+                  },
+                  "sameAs": [
+                    "https://www.linkedin.com/in/vikrant-lalani-821b5b6",
+                    "https://www.instagram.com/lalanicomputers?igsh=MmZka3I4MGRkcWRr",
+                    "https://maps.app.goo.gl/gfr5SrUZUbKmEZQ2A"
+                  ],
                   "hasOfferCatalog": {
                     "@type": "OfferCatalog",
                     "name": "IT Hardware and Turnkey Solutions",

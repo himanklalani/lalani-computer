@@ -47,11 +47,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Corporate IT Asset Buyback & ITAD Mumbai | Lalani Computers',
     description: 'Corporate IT asset disposition (ITAD) for laptop fleets, rack servers, SAN storage & Cisco switches in Mumbai. NIST 800-88 data wiping & instant RTGS.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 
@@ -67,7 +69,7 @@ export default function BuybackPortalPage() {
         "url": "https://www.lalanicomputers.com/buyback",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "59, Janmabhoomi Marg, Fort",
+          "streetAddress": "59, Janmabhoomi Marg, Janmabhoomi Bhavan, Kala Ghoda, Fort",
           "addressLocality": "Mumbai",
           "addressRegion": "Maharashtra",
           "postalCode": "400001",

@@ -19,11 +19,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Corporate Surveillance & Security | Lalani Computers',
     description: 'End-to-end CCTV, NVR, and biometric access control installations for offices, schools, and hospitals in Mumbai.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

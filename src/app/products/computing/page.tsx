@@ -19,11 +19,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Corporate Laptops & Desktops | IT Hardware Supplier Mumbai',
     description: 'Bulk procurement of corporate laptops, business desktops, and heavy-duty workstations from HP, Dell, Lenovo, and Apple in Mumbai.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 
@@ -61,7 +63,80 @@ const computingTypes = [
 ];
 
 
+const fleetCapabilities = [
+  {
+    title: "Dell Latitude, Lenovo ThinkPad & HP EliteBook",
+    desc: "Standardized commercial laptop lineups with TPM 2.0, vPro options, and matching docks for easy spares management.",
+  },
+  {
+    title: "GST Invoicing & PO Procurement",
+    desc: "Compliant B2B GST tax invoices, purchase-order billing, and vendor onboarding support for finance teams.",
+  },
+  {
+    title: "Custom OS Pre-Imaging & Asset Tagging",
+    desc: "Systems can be pre-loaded with your corporate Windows Pro image, essential apps, and serial-number asset sheets.",
+  },
+  {
+    title: "24-Hour Mumbai Dispatch",
+    desc: "Ready inventory from our Fort, Mumbai hub for urgent new-hire laptops, replacements, or staged floor rollouts.",
+  },
+];
+
 export default function ComputingPage() {
+  const catalogSchema = {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    "name": "Corporate Laptops, Business Desktops & Workstations",
+    "url": "https://www.lalanicomputers.com/products/computing",
+    "provider": {
+      "@id": "https://www.lalanicomputers.com/#localbusiness"
+    },
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Corporate Laptops (Dell Latitude, Lenovo ThinkPad, HP EliteBook, Apple MacBook)",
+          "category": "Business Laptops"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Business Desktops (Dell OptiPlex, HP ProDesk, Lenovo ThinkCentre)",
+          "category": "Business Desktops"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "ISV-Certified Workstations (HP Z-Series, Dell Precision, Lenovo ThinkStation)",
+          "category": "Workstations"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Thin Clients (HP t-series, Dell Wyse)",
+          "category": "Thin Clients"
+        }
+      }
+    ]
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+      { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.lalanicomputers.com/products" },
+      { "@type": "ListItem", "position": 3, "name": "Computing", "item": "https://www.lalanicomputers.com/products/computing" }
+    ]
+  };
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -122,6 +197,14 @@ export default function ComputingPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(catalogSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -221,6 +304,40 @@ export default function ComputingPage() {
               </div>
             </FadeIn>
           ))}
+        </div>
+      </Section>
+
+      {/* Corporate Fleet Procurement Capabilities */}
+      <Section variant="light" className="border-t border-primary/10">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <Typography variant="h2" className="mb-4">Corporate Fleet Procurement Capabilities</Typography>
+              <Typography variant="lead">
+                Structured laptop and desktop rollouts built for IT managers, procurement heads, and finance teams across Mumbai and India.
+              </Typography>
+            </div>
+          </FadeIn>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {fleetCapabilities.map((item, i) => (
+              <FadeIn key={item.title} delay={i * 0.08}>
+                <div className="bg-white rounded-2xl p-6 border border-primary/10 shadow-sm h-full flex items-start gap-4">
+                  <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <CheckCircle2 className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <Typography variant="h3" className="text-lg mb-1">{item.title}</Typography>
+                    <Typography variant="small" className="text-text-dark/75 leading-relaxed">{item.desc}</Typography>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+          <div className="text-center mt-8">
+            <Link href="/contact" className="text-sm font-semibold text-primary hover:underline">
+              Share your model list or headcount for a GST bulk quote
+            </Link>
+          </div>
         </div>
       </Section>
 

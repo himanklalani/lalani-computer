@@ -2,19 +2,15 @@
 
 import React, { useEffect, useState } from "react";
 import Script from "next/script";
+import { usePathname } from "next/navigation";
 import { useCookieConsent } from "@/components/providers/CookieConsentProvider";
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
-declare global {
-  interface Window {
-    dataLayer: any[];
-    gtag: (...args: any[]) => void;
-  }
-}
-
 export function GTMScript() {
   const { consent } = useCookieConsent();
+  const pathname = usePathname();
+  const isAdminRoute = Boolean(pathname?.startsWith("/admin"));
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -23,10 +19,10 @@ export function GTMScript() {
 
   // Push consent update to dataLayer whenever it changes
   useEffect(() => {
-    if (!mounted || !GTM_ID) return;
+    if (!mounted || !GTM_ID || isAdminRoute) return;
     
     window.dataLayer = window.dataLayer || [];
-    const gtag = function(...args: any[]){ window.dataLayer.push(arguments); };
+    const gtag = function(...args: unknown[]){ window.dataLayer.push(arguments as unknown as Record<string, unknown>); };
 
     if (consent.given) {
       gtag("consent", "update", {
@@ -36,9 +32,9 @@ export function GTMScript() {
         ad_personalization: consent.marketing ? "granted" : "denied",
       });
     }
-  }, [consent, mounted]);
+  }, [consent, mounted, isAdminRoute]);
 
-  if (!GTM_ID) return null;
+  if (!GTM_ID || isAdminRoute) return null;
 
   return (
     <>

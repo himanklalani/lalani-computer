@@ -19,11 +19,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Enterprise Servers & Storage Mumbai | Lalani Computers',
     description: 'Enterprise servers and storage solutions in Mumbai. High-performance rack, tower, and blade servers for corporate data centers with same-day Mumbai delivery.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

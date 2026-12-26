@@ -38,7 +38,8 @@ export async function GET(
   const secretFromHeader = req.headers.get("x-admin-secret");
   const secret = secretFromQuery || secretFromHeader;
 
-  if (!secret || secret !== (process.env.ADMIN_SECRET_KEY || "default_secret")) {
+  const adminSecret = process.env.ADMIN_SECRET_KEY;
+  if (!adminSecret || !secret || secret !== adminSecret) {
     return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
   }
 

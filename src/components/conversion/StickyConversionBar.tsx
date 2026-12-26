@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { Phone, ArrowRight, X, Wrench, MessageCircle, Building, Laptop, Recycle, HardDrive } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { trackEvent } from "@/lib/analytics";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -165,7 +166,10 @@ export function StickyConversionBar() {
             href={`https://wa.me/919323332850?text=${encodeURIComponent(message)}`}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => setIsDropdownOpen(false)}
+            onClick={() => {
+              trackEvent("whatsapp_click", { source: "sticky_bar_category", category: label });
+              setIsDropdownOpen(false);
+            }}
             className="flex items-center gap-3 px-4 py-3 hover:bg-emerald-50/80 active:bg-emerald-100/60 transition-colors group border-b border-gray-50 last:border-0"
           >
             <span className="w-9 h-9 rounded-xl bg-[#25D366]/15 flex items-center justify-center flex-shrink-0 group-hover:bg-[#25D366]/25 transition-colors">
@@ -194,10 +198,12 @@ export function StickyConversionBar() {
         {/* Mobile */}
         <div className="flex md:hidden items-center gap-2 w-full">
           <a href={`https://wa.me/919323332850?text=${encodeURIComponent(whatsAppMessage)}`} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+            onClick={() => trackEvent("whatsapp_click", { source: "sticky_bar_mobile" })}
             className="w-10 h-10 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center flex-shrink-0 shadow-md active:scale-95 transition-transform">
             <WhatsAppIcon className="w-5 h-5 fill-current" />
           </a>
           <a href="tel:+919323332850" aria-label="Call Lalani Computers"
+            onClick={() => trackEvent("phone_click", { source: "sticky_bar_mobile" })}
             className="w-10 h-10 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white flex items-center justify-center flex-shrink-0 shadow-md active:scale-95 transition-all">
             <Phone className="w-4 h-4 fill-current text-white" />
           </a>
@@ -235,12 +241,12 @@ export function StickyConversionBar() {
               </button>
               {isQuotationAction && isDropdownOpen && <DropdownMenu />}
             </div>
-            <a href={`https://wa.me/919323332850?text=${encodeURIComponent(whatsAppMessage)}`} target="_blank" rel="noopener noreferrer">
+            <a href={`https://wa.me/919323332850?text=${encodeURIComponent(whatsAppMessage)}`} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("whatsapp_click", { source: "sticky_bar_desktop" })}>
               <Button size="sm" className="bg-[#25D366] hover:bg-[#1EBE5D] text-white border-0 text-xs px-3.5 py-2 flex items-center justify-center gap-1.5 shadow-sm">
                 <span>WhatsApp Us</span>
               </Button>
             </a>
-            <a href="tel:+919323332850" className="hidden lg:flex items-center gap-1 text-xs text-beige hover:text-white px-2 py-1.5 font-medium">
+            <a href="tel:+919323332850" onClick={() => trackEvent("phone_click", { source: "sticky_bar_desktop" })} className="hidden lg:flex items-center gap-1 text-xs text-beige hover:text-white px-2 py-1.5 font-medium">
               <Phone className="w-3.5 h-3.5 text-primary-light" />
               <span>+91 93233 32850</span>
             </a>

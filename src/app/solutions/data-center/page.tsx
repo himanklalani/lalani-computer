@@ -19,11 +19,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Data Center & Server Room Refresh Mumbai | Lalani Computers',
     description: 'Legacy system upgrades, tower and rack server deployments, NAS/SAN storage, and server room optimization for corporate clients.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

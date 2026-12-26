@@ -21,7 +21,6 @@ export const testimonials = [
   { tempId: 5, testimonial: "Best in Class Solution with affordable options meeting all our requirements.", by: "Ajay Khubchandani", rating: 5 },
   { tempId: 8, testimonial: "Guarantee for genuine products.", by: "Ravishankar Nadar", rating: 5 },
   { tempId: 12, testimonial: "Excellent service", by: "Aditi Jain", rating: 5 },
-  { tempId: 15, testimonial: "Mr. Vikrant Lalani is a nice person.", by: "Puneet Lalani", rating: 5 }
 ];
 
 interface TestimonialCardProps {

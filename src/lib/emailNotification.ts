@@ -21,8 +21,10 @@ export interface LeadNotificationPayload {
 }
 
 export function buildEmailHTML(data: LeadNotificationPayload) {
-  const secret = process.env.ADMIN_SECRET_KEY || "my_secret_key_123";
-  const dashboardUrl = `https://www.lalanicomputers.com/admin/leads/${secret}`;
+  const secret = process.env.ADMIN_SECRET_KEY;
+  const dashboardUrl = secret
+    ? `https://www.lalanicomputers.com/admin/leads/${secret}`
+    : "https://www.lalanicomputers.com";
   const phoneClean = (data.phone || "").replace(/\D/g, "");
   const whatsAppUrl = `https://wa.me/${phoneClean.startsWith("91") ? phoneClean : `91${phoneClean}`}`;
 

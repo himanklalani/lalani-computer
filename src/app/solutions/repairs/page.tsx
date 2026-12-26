@@ -19,11 +19,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Expert Laptop & IT Hardware Repair | Lalani Computers',
     description: 'Professional chip-level repairs, motherboard fixes, and SSD/RAM upgrades for corporate laptops, desktops, and servers in Mumbai. Trust the hardware experts.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 

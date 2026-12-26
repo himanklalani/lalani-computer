@@ -17,17 +17,47 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Corporate Workstation Guide 2026 | Lalani Computers',
     description: 'OEM docking stations, dual monitors & ergonomic peripherals. Expert guide to building high-productivity corporate desk setups in Mumbai.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 
 export default function GuidePage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "The Complete Corporate Workstation & Accessories Guide 2026",
+        "description": "OEM docking stations, dual monitors & ergonomic peripherals. Expert guide to building high-productivity corporate desk setups in Mumbai.",
+        "url": "https://www.lalanicomputers.com/products/peripherals-power/workstation-buying-guide",
+        "author": { "@id": "https://www.lalanicomputers.com/#organization" },
+        "publisher": { "@id": "https://www.lalanicomputers.com/#organization" },
+        "mainEntityOfPage": "https://www.lalanicomputers.com/products/peripherals-power/workstation-buying-guide"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+          { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.lalanicomputers.com/products" },
+          { "@type": "ListItem", "position": 3, "name": "Peripherals & Power", "item": "https://www.lalanicomputers.com/products/peripherals-power" },
+          { "@type": "ListItem", "position": 4, "name": "Corporate Workstation Guide 2026", "item": "https://www.lalanicomputers.com/products/peripherals-power/workstation-buying-guide" }
+        ]
+      }
+    ]
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="bg-warm-bg1 border-b border-primary/10">
         <div className="max-w-4xl mx-auto px-4 md:px-6 py-4 flex items-center gap-2 text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>

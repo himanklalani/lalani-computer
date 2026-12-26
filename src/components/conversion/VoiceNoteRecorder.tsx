@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { Mic, Square, Trash2, RotateCcw } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 export interface RecordedVoiceFile {
   name: string;
@@ -139,6 +140,11 @@ export function VoiceNoteRecorder({
           const base64 = typeof reader.result === "string" ? reader.result : "";
           if (!base64) return;
           const ext = getExtensionFromMime(resolvedMime);
+          trackEvent("voice_note_recorded", {
+            source: compact ? "floating_popup" : "contact_page",
+            duration_sec: elapsed,
+            mime_type: resolvedMime,
+          });
           onChange({
             name: `voice-requirement-${Date.now()}.${ext}`,
             size: formatBytes(blob.size),

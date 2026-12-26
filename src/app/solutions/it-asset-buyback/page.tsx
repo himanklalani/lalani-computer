@@ -18,11 +18,13 @@ export const metadata: Metadata = {
     siteName: 'Lalani Computers',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'IT Asset Buyback Mumbai | Used Storage Server Supplier',
     description: 'Enterprise IT Asset Disposition (ITAD). We buy old servers and laptops with secure data wiping. Wholesale supplier of used server memory and hard disks.',
+    images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
 
