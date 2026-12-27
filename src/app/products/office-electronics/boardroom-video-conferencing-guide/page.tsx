@@ -27,14 +27,14 @@ const roomMatrix = [
   },
   {
     room: "Mid Conference Room (8 to 12 seats)",
-    display: "75 to 86 inch Commercial LFD or Short-Throw Projector",
+    display: "75 to 86 inch Commercial LFD or Epson / BenQ Short-Throw Projector",
     videoAudio: "4K auto-framing bar + 1 to 2 expansion table/ceiling mics",
     cabling: "Under-table HDMI/USB-C pop-up box + hardwired Cat6 for codec",
     notes: "Verify brightness against glass-wall sunlight before picking projector vs. LFD.",
   },
   {
     room: "Executive Boardroom (14 to 24 seats)",
-    display: "Dual 75 to 86 inch LFDs or High-Lumen Laser Projector",
+    display: "Dual 75 to 86 inch LFDs or High-Lumen Epson / BenQ Laser Projector",
     videoAudio: "PTZ optical-zoom camera + ceiling array mics + DSP speakers (Cisco Webex / Poly / Logitech)",
     cabling: "Dual Cat6 drops to credenza rack, floor box power, isolated AV VLAN",
     notes: "Coordinate table cutouts and conduit routing before interiors close.",

@@ -80,6 +80,14 @@ const jsonLd = [
       "opens": "10:00",
       "closes": "19:00"
     }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+      { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.lalanicomputers.com/contact" }
+    ]
   }
 ];
 
@@ -494,6 +502,7 @@ export default function ContactPage() {
                       <Typography variant="h3" className="text-lg mb-1">Phone / WhatsApp</Typography>
                       <a 
                         href="tel:+919323332850" 
+                        onClick={() => trackEvent("phone_click", { source: "contact_page" })}
                         className="text-text-dark/80 hover:text-primary hover:underline transition-all block"
                       >
                         +91 93233 32850
@@ -509,6 +518,7 @@ export default function ContactPage() {
                       <Typography variant="h3" className="text-lg mb-1">Email</Typography>
                       <a 
                         href="mailto:lalanics@yahoo.co.in" 
+                        onClick={() => trackEvent("email_click", { source: "contact_page" })}
                         className="text-text-dark/80 hover:text-primary hover:underline transition-all block"
                       >
                         lalanics@yahoo.co.in
@@ -523,7 +533,7 @@ export default function ContactPage() {
                     <div>
                       <Typography variant="h3" className="text-lg mb-1">Business Hours</Typography>
                       <Typography variant="body" className="opacity-80">
-                        Mon - Sat: 10:00 AM - 7:00 PM<br />Sunday: Closed
+                        Mon to Sat: 10:00 AM to 7:00 PM<br />Sunday: Closed
                       </Typography>
                     </div>
                   </div>

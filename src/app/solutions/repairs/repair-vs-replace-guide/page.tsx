@@ -94,10 +94,7 @@ export default function RepairVsReplaceGuide() {
           title: "Data Destruction vs. Data Migration:",
           desc: (
             <>
-              When decommissioning aging machines, Lalani Computers provides tamper-proof NIST 800-88 compliant data wiping with itemized serial audit logs as part of our{" "}
-              <Link href="/buyback" className="text-primary font-semibold underline underline-offset-2 hover:opacity-80">
-                corporate IT asset buyback process
-              </Link>.
+              When decommissioning aging machines, Lalani Computers provides tamper-proof NIST 800-88 compliant data wiping with itemized serial audit logs as part of our corporate IT asset retirement process.
             </>
           )
         },

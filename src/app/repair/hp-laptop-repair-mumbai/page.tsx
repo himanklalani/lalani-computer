@@ -236,6 +236,8 @@ export default function HpLaptopRepairMumbaiPage() {
       <Section variant="light" className="py-12 border-t border-primary/10">
         <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold">
           <Link href="/repair" className="text-primary hover:underline">All IT Hardware Repairs</Link>
+          <Link href="/repair/laptop-desktop-repairs" className="text-primary hover:underline">Laptop &amp; Desktop Repairs</Link>
+          <Link href="/repair/motherboard-component-repair" className="text-primary hover:underline">Motherboard &amp; BIOS Repair</Link>
           <Link href="/repair/dell-laptop-repair-mumbai" className="text-primary hover:underline">Dell Repair Mumbai</Link>
           <Link href="/repair/lenovo-thinkpad-repair-mumbai" className="text-primary hover:underline">Lenovo ThinkPad Repair</Link>
           <Link href="/repair/macbook-repair-mumbai" className="text-primary hover:underline">MacBook Repair Mumbai</Link>

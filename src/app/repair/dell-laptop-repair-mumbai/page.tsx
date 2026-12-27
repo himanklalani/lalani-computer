@@ -212,7 +212,7 @@ export default function DellLaptopRepairMumbaiPage() {
         </div>
       </Section>
 
-      <section id="service-booking" className="py-16 bg-warm-bg1/40 border-t border-primary/10">
+      <section id="service-booking" className="scroll-mt-24 py-16 bg-warm-bg1/40 border-t border-primary/10">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <Typography variant="h2" className="text-2xl sm:text-3xl font-extrabold mb-3">
@@ -236,6 +236,7 @@ export default function DellLaptopRepairMumbaiPage() {
       <Section variant="light" className="py-12 border-t border-primary/10">
         <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold">
           <Link href="/repair" className="text-primary hover:underline">All IT Hardware Repairs</Link>
+          <Link href="/repair/laptop-desktop-repairs" className="text-primary hover:underline">Laptop &amp; Desktop Repairs</Link>
           <Link href="/repair/hp-laptop-repair-mumbai" className="text-primary hover:underline">HP Repair Mumbai</Link>
           <Link href="/repair/lenovo-thinkpad-repair-mumbai" className="text-primary hover:underline">Lenovo ThinkPad Repair</Link>
           <Link href="/repair/macbook-repair-mumbai" className="text-primary hover:underline">MacBook Repair Mumbai</Link>

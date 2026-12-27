@@ -6,6 +6,7 @@ import { CookieSettingsButton } from "@/components/ui/CookieSettingsButton";
 import { useRef, useEffect, useState } from "react";
 import { useInView, motion } from "framer-motion";
 import { scrollState } from "@/lib/scrollState";
+import { trackEvent } from "@/lib/analytics";
 
 const LinkedinIcon = ({ size = 24, className = "" }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -147,11 +148,23 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3 text-beige/70 group">
                 <Phone className="w-5 h-5 text-primary-light shrink-0 group-hover:scale-110 transition-transform" />
-                <a href="tel:+919323332850" className="text-sm hover:text-white transition-colors">+91 93233 32850</a>
+                <a
+                  href="tel:+919323332850"
+                  onClick={() => trackEvent("phone_click", { source: "footer" })}
+                  className="text-sm hover:text-white transition-colors"
+                >
+                  +91 93233 32850
+                </a>
               </li>
               <li className="flex items-center gap-3 text-beige/70 group">
                 <Mail className="w-5 h-5 text-primary-light shrink-0 group-hover:scale-110 transition-transform" />
-                <a href="mailto:lalanics@yahoo.co.in" className="text-sm hover:text-white transition-colors">lalanics@yahoo.co.in</a>
+                <a
+                  href="mailto:lalanics@yahoo.co.in"
+                  onClick={() => trackEvent("email_click", { source: "footer" })}
+                  className="text-sm hover:text-white transition-colors"
+                >
+                  lalanics@yahoo.co.in
+                </a>
               </li>
             </ul>
           </div>
