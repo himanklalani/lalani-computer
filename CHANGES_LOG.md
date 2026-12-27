@@ -1,5 +1,5 @@
 # LALANI COMPUTERS � CHANGES LOG
-# Unpushed changes as of Aug 31, 2026 (NOT yet live on lalanicomputers.com)
+# Updated through Dec 27, 2026 (pushed to origin main & client main)
 
 ================================================================================
 SESSION 1 � AUG 25, 2026
@@ -860,9 +860,16 @@ CHANGE 35: FINAL PHASE COMPLETENESS AUDIT & POLISH PASS
 OVERALL STATUS -- DEC 27, 2026
 ================================================================================
 
-LOCAL:   Phases 1-4, 5B GTM guard, and Phases 6-8 ready locally (unpushed)
-REMAIN:  Owner-controlled push once additional planned features are done, GSC
-         indexing, Phase 5B ops (ADMIN_SECRET_KEY, GTM blocking trigger, GA4
-         Key Events, email cutover when verified), and Phase 5D GBP/citations
+STATUS:  Pushed to origin main & client main (Dec 27, 2026) -- includes
+         checkpoint 4ea0687, Phases 1-4 & 5B GTM guard (342c859), Phases 6-8
+         hubs/brand repairs/tools/AV guide (2f50ccd), and final audit polish
+         (aaa9601). Build verified: 81/81 static pages, 51/51 SSR checks OK,
+         0 active orphans.
+SKIPPED: Phase 5C warehouse photos (per owner).
+REMAIN:  External/dashboard ops only -- Vercel deploy verification, GSC sitemap
+         resubmit & URL indexing requests, Phase 5B ops (ADMIN_SECRET_KEY
+         rotation, GTM /admin blocking trigger, GA4 Key Events, GSC regex
+         bookmark, email cutover once sales@lalanicomputers.com DNS is live),
+         and Phase 5D GBP / off-page citations.
 ADMIN:   https://www.lalanicomputers.com/admin/leads/<ADMIN_SECRET_KEY>
 HANDOFF: PROJECT_HANDOFF_CONTEXT.md + SEO_AEO_GEO_CONTEXT.md
