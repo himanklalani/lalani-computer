@@ -24,6 +24,7 @@ import { Button } from "@/components/ui/Button";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { RepairServiceBooking } from "@/components/conversion/RepairServiceBooking";
 import { REPAIR_CATEGORIES, RepairCategory, PRIMARY_REPAIR_CATEGORIES } from "@/lib/data/repairData";
+import { buildPageMetadata } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -38,31 +39,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const category: RepairCategory | undefined = REPAIR_CATEGORIES[slug];
 
   if (!category) {
-    return { title: "Repair Service Not Found | Lalani Computers" };
+    return { title: "Repair Service Not Found | Lalani Computers", robots: { index: false, follow: false } };
   }
 
-  const canonicalUrl = category.slug === "laptop-desktop-repairs"
-    ? "https://www.lalanicomputers.com/repair"
-    : `https://www.lalanicomputers.com/repair/${category.slug}`;
-
-  return {
-    alternates: { canonical: canonicalUrl },
-    title: `${category.metaTitle} | Lalani Computers`,
+  return buildPageMetadata({
+    path: `/repair/${category.slug}`,
+    title: category.metaTitle,
     description: category.metaDescription,
-    keywords: [
-      category.title.toLowerCase(),
-      `${category.title.toLowerCase()} mumbai`,
-      "doorstep laptop repair mumbai",
-      "on-site computer repair mumbai",
-      "lalani computers repair"
-    ],
-    openGraph: {
-      title: `${category.metaTitle} | Lalani Computers`,
-      description: category.metaDescription,
-      url: canonicalUrl,
-      type: "article"
-    }
-  };
+    type: "article",
+  });
 }
 
 export default async function RepairCategoryPage({ params }: PageProps) {
@@ -81,9 +66,12 @@ export default async function RepairCategoryPage({ params }: PageProps) {
         "name": category.title,
         "description": category.metaDescription,
         "provider": {
+          "@id": "https://www.lalanicomputers.com/#localbusiness",
           "@type": "LocalBusiness",
           "name": "Lalani Computers",
+          "url": "https://www.lalanicomputers.com",
           "telephone": "+91-93233-32850",
+          "priceRange": "₹₹₹",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "59, Janmabhoomi Marg, Janmabhoomi Bhavan, Kala Ghoda, Fort",
@@ -354,41 +342,6 @@ export default async function RepairCategoryPage({ params }: PageProps) {
         </div>
       </Section>
 
-      {/* Beyond Economical Repair (Cross-Funnel Buyback Bridge) */}
-      <Section variant="light" className="py-12 bg-white border-t border-primary/10">
-        <div className="max-w-4xl mx-auto px-4 md:px-6">
-          <div className="p-6 md:p-8 rounded-3xl bg-warm-bg1/60 border border-primary/15 shadow-sm space-y-4">
-            <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-text-dark">
-              {buybackBridgeConfig.title}
-            </h3>
-            <p className="text-xs sm:text-sm text-text-dark/75 leading-relaxed">
-              {buybackBridgeConfig.description}
-            </p>
-
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <Link href={buybackBridgeConfig.ctaHref} className="flex-1 sm:flex-none">
-                <Button 
-                  size="md" 
-                  className="w-full sm:w-auto whitespace-nowrap bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
-                >
-                  <span>{buybackBridgeConfig.ctaText}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
-              </Link>
-              <Link href="/buyback" className="flex-1 sm:flex-none">
-                <Button 
-                  variant="secondary" 
-                  size="md" 
-                  className="w-full sm:w-auto whitespace-nowrap bg-white hover:bg-warm-bg1 text-text-dark border-primary/20 font-semibold py-3 px-6 text-sm rounded-xl transition-all"
-                >
-                  View All ITAD Programs
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </Section>
-
       {/* Embedded Service Booking Component */}
       <section id="service-booking" className="py-16 bg-warm-bg1/40 border-t border-primary/10">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
@@ -401,6 +354,40 @@ export default async function RepairCategoryPage({ params }: PageProps) {
           <RepairServiceBooking />
         </div>
       </section>
+
+      {/* Ongoing Support & New Hardware Bridge (subtle buyback note below booking) */}
+      <Section variant="light" className="py-12 bg-white border-t border-primary/10">
+        <div className="max-w-4xl mx-auto px-4 md:px-6">
+          <div className="p-6 md:p-8 rounded-3xl bg-warm-bg1/60 border border-primary/15 shadow-sm space-y-4">
+            <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-text-dark">
+              Need Ongoing Maintenance or Replacement Hardware?
+            </h3>
+            <p className="text-xs sm:text-sm text-text-dark/75 leading-relaxed">
+              For recurring office support, cover your laptops, desktops, servers, and LAN under a Mumbai corporate AMC. If older units cost more to repair than replace, request a GST quote on new commercial laptops or servers.
+            </p>
+
+            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <Link href="/solutions/amc-support" className="flex-1 sm:flex-none">
+                <Button size="md" className="w-full sm:w-auto whitespace-nowrap bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                  <span>Explore Corporate AMC</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+              </Link>
+              <Link href={slug === "servers" ? "/products/servers" : "/products/computing"} className="flex-1 sm:flex-none">
+                <Button variant="secondary" size="md" className="w-full sm:w-auto whitespace-nowrap bg-white hover:bg-warm-bg1 text-text-dark border-primary/20 font-semibold py-3 px-6 text-sm rounded-xl transition-all">
+                  {slug === "servers" ? "View New Servers" : "View Corporate Laptops"}
+                </Button>
+              </Link>
+            </div>
+            <p className="text-xs text-text-dark/65 pt-1">
+              Retiring an entire damaged corporate batch? See our{" "}
+              <Link href={buybackBridgeConfig.ctaHref} className="text-primary font-medium hover:underline">
+                {buybackBridgeConfig.ctaText}
+              </Link>.
+            </p>
+          </div>
+        </div>
+      </Section>
 
       {/* FAQ Section */}
       <Section variant="light" className="py-16 border-t border-primary/10">
@@ -469,7 +456,14 @@ export default async function RepairCategoryPage({ params }: PageProps) {
             ))}
           </div>
 
-          <div className="mt-10 text-center">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <Link
+              href="/repair/dell-laptop-repair-mumbai"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-primary-light hover:text-white transition-colors"
+            >
+              <span>Dell Laptop Repair in Mumbai</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
             <Link
               href="/repair"
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-primary-light hover:text-white transition-colors"

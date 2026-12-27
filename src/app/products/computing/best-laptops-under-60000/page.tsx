@@ -7,46 +7,38 @@ import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import Image from "next/image";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/products/computing/best-laptops-under-60000' },
-  title: 'Best Laptops Under ₹60,000 in India | Lalani Computers',
-  description: 'Step up your productivity. Here are the top enterprise laptops under ₹60,000 featuring the Lenovo V15 Ryzen 5, Dell 15 Ryzen 7, and Acer AL15 i5.',
-  openGraph: {
-    title: 'Best Laptops Under ₹60,000 in India | Lalani Computers',
-    description: 'Step up your productivity. Here are the top enterprise laptops under ₹60,000 featuring the Lenovo V15 Ryzen 5, Dell 15 Ryzen 7, and Acer AL15 i5.',
-    url: 'https://www.lalanicomputers.com/products/computing/best-laptops-under-60000',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Best Laptops Under ₹60,000 in India | Lalani Computers',
-    description: 'Step up your productivity. Here are the top enterprise laptops under ₹60,000 featuring the Lenovo V15 Ryzen 5, Dell 15 Ryzen 7, and Acer AL15 i5.',
-    images: ["https://www.lalanicomputers.com/logo.png"],
-  },
-};
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/products/computing/best-laptops-under-60000",
+  title: "Best Business Laptops Under ₹60,000 (2027 Guide)",
+  description:
+    "Compare business laptops under ₹60,000 from Lenovo, Dell & Acer for finance, sales and hybrid teams. Upgrade options, warranties & bulk GST quotes.",
+  type: "article",
+});
 
 export default function BestLaptopsUnder60kPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Best Laptops Under ₹60,000 for Professionals (2026)",
-    "description": metadata.description,
-    "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
-    "author": {
-      "@type": "Organization",
-      "name": "Lalani Computers IT Team"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Lalani Computers",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.lalanicomputers.com/icon.png"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Best Business Laptops Under ₹60,000 for Professionals (2027)",
+        "description": "Compare business laptops under ₹60,000 from Lenovo, Dell & Acer for finance, sales and hybrid teams. Upgrade options, warranties & bulk GST quotes.",
+        "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        "author": { "@id": "https://www.lalanicomputers.com/#organization" },
+        "publisher": { "@id": "https://www.lalanicomputers.com/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+          { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.lalanicomputers.com/products" },
+          { "@type": "ListItem", "position": 3, "name": "Computing", "item": "https://www.lalanicomputers.com/products/computing" },
+          { "@type": "ListItem", "position": 4, "name": "Best Laptops Under ₹60,000", "item": "https://www.lalanicomputers.com/products/computing/best-laptops-under-60000" }
+        ]
       }
-    }
+    ]
   };
 
   return (
@@ -73,7 +65,7 @@ export default function BestLaptopsUnder60kPage() {
           <FadeIn>
             <div className="mb-8">
               <Typography variant="h1" className="mb-6 leading-tight text-3xl md:text-4xl lg:text-5xl">
-                Best Laptops Under ₹60,000 for Professionals (2026)
+                Best Laptops Under ₹60,000 for Professionals (2027)
               </Typography>
               <Typography variant="lead" className="text-text-dark/80 text-xl">
                 When your budget stretches to ₹60,000, you enter the sweet spot of corporate computing. At this tier, you get powerful processors, premium build quality, and better thermal management. These are our top picks for heavy multitaskers and coders.
@@ -107,7 +99,7 @@ export default function BestLaptopsUnder60kPage() {
               <p>Getting a Ryzen 7 processor under 60k is rare, but the <strong>Dell 15 Ryzen 7</strong> delivers. It provides near-desktop-level performance in a portable chassis. This is our top recommendation for data analysts and developers who need raw processing power on the go.</p>
 
               <h2>3. Acer AL15 (Core i5)</h2>
-              <p>For those who prefer Intel architecture, the <strong>Acer AL15 i5</strong> brings the highly efficient Intel Core i5 processor paired with blazing-fast SSD storage. It is lightweight, features a gorgeous display, and has an impressive battery life for travel.</p>
+              <p>For those who prefer Intel architecture, the <strong>Acer AL15 i5</strong> pairs an Intel Core i5 processor with fast NVMe SSD storage. It stays lightweight for daily commutes and delivers practical battery life for meetings and travel.</p>
               
               <h2>Bulk Corporate Deployment Made Easy</h2>
               <p>Are you an IT manager looking to refresh your team's hardware? Lalani Computers specializes in bulk corporate deployments across Mumbai. We image the laptops with your corporate OS, tag them for inventory, and deliver them directly to your desks.</p>
@@ -129,6 +121,22 @@ export default function BestLaptopsUnder60kPage() {
                   Get Bulk Corporate Quote
                 </Button>
               </a>
+            </div>
+            <div className="mt-10 pt-8 border-t border-primary/10">
+              <Typography variant="h3" className="text-lg mb-4">Related Laptop Guides &amp; Services</Typography>
+              <div className="flex flex-wrap gap-3 text-sm font-medium">
+                <Link href="/products/computing" className="text-primary hover:underline">Corporate Laptops &amp; Desktops</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/best-laptops-under-50000" className="text-primary hover:underline">Under ₹50,000 Picks</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/best-laptops-under-75000" className="text-primary hover:underline">Under ₹75,000 Picks</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/laptop-buying-guide" className="text-primary hover:underline">Top 10 Buying Guide 2027</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/business-laptop-warranty-comparison-india" className="text-primary hover:underline">Warranty &amp; GST Guide</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/solutions/amc-support" className="text-primary hover:underline">Corporate IT AMC</Link>
+              </div>
             </div>
           </FadeIn>
         </div>

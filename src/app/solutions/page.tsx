@@ -70,7 +70,7 @@ export default function SolutionsPage() {
       title: "Storage Server Supplier & Colocation",
       useCase: "Data intensive enterprises and growing startups.",
       process: "Storage Needs Analysis → Hardware Supply → Space Assignment → Setup",
-      deliverables: ["New and Refurbished SAN/NAS", "All-Flash Arrays", "Tested Pre-Owned Storage Servers", "Colocation Space"],
+      deliverables: ["Enterprise SAN & NAS Systems", "All-Flash Arrays", "RAID & Backup Expansion", "Colocation Space"],
       href: "/solutions/storage-server-supplier-mumbai"
     },
     {
@@ -84,7 +84,7 @@ export default function SolutionsPage() {
       title: "Office Network Setup Company India",
       useCase: "SMEs, Startups & Corporates.",
       process: "Network Design → Cabling → Hardware Setup → Configuration → Optimization",
-      deliverables: ["Enterprise routing & switching", "Seamless Wi-Fi coverage", "Secure firewall configuration", "Load Balancers"],
+      deliverables: ["Enterprise routing & switching", "High-density Wi-Fi coverage", "Secure firewall configuration", "Load Balancers"],
       href: "/solutions/office-network-setup-india"
     },
     {

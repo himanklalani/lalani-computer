@@ -16,8 +16,7 @@ import {
   ArrowRight,
   ChevronRight,
   BatteryCharging,
-  HardDrive,
-  Banknote
+  HardDrive
 } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
@@ -29,8 +28,8 @@ import { REPAIR_CATEGORIES, PRIMARY_REPAIR_CATEGORIES } from "@/lib/data/repairD
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://www.lalanicomputers.com/repair' },
-  title: 'Laptop & IT Hardware Repair Mumbai | Doorstep & On-Site',
-  description: 'Doorstep laptop & desktop repair across Mumbai. Screen & battery replacement, broken hinges, SSD upgrades & server maintenance with 30-day warranty.',
+  title: 'Laptop Repair & Upgrade Mumbai | Doorstep & On-Site',
+  description: 'Doorstep laptop & desktop repair in Mumbai: screen, battery, hinge fixes, SSD/RAM upgrades, OS formatting, motherboard & server service. 30-day warranty.',
   keywords: [
     "laptop repair mumbai",
     "desktop hardware service mumbai",
@@ -38,12 +37,13 @@ export const metadata: Metadata = {
     "laptop battery replacement mumbai",
     "laptop hinge repair mumbai",
     "ssd ram upgrade service mumbai",
+    "computer formatting and os installation mumbai",
     "enterprise server maintenance mumbai",
     "on site it repair mumbai"
   ],
   openGraph: {
-    title: 'Laptop & IT Hardware Repair Mumbai | Doorstep & On-Site',
-    description: 'Doorstep laptop & desktop repair across Mumbai. Screen & battery replacement, broken hinges, SSD upgrades & server maintenance with 30-day warranty.',
+    title: 'Laptop Repair & Upgrade Mumbai | Doorstep & On-Site',
+    description: 'Doorstep laptop & desktop repair in Mumbai: screen, battery, hinge fixes, SSD/RAM upgrades, OS formatting, motherboard & server service. 30-day warranty.',
     url: 'https://www.lalanicomputers.com/repair',
     siteName: 'Lalani Computers',
     locale: 'en_IN',
@@ -52,8 +52,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Laptop & IT Hardware Repair Mumbai | Doorstep & On-Site',
-    description: 'Doorstep laptop & desktop repair across Mumbai. Screen & battery replacement, broken hinges, SSD upgrades & server maintenance with 30-day warranty.',
+    title: 'Laptop Repair & Upgrade Mumbai | Doorstep & On-Site',
+    description: 'Doorstep laptop & desktop repair in Mumbai: screen, battery, hinge fixes, SSD/RAM upgrades, OS formatting, motherboard & server service. 30-day warranty.',
     images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
@@ -65,7 +65,7 @@ export default function RepairHubPage() {
       {
         "@type": "LocalBusiness",
         "@id": "https://www.lalanicomputers.com/#localbusiness",
-        "name": "Lalani Computers - IT Hardware Repair Services",
+        "name": "Lalani Computers",
         "telephone": "+91-93233-32850",
         "url": "https://www.lalanicomputers.com/repair",
         "address": {
@@ -94,17 +94,17 @@ export default function RepairHubPage() {
         "@type": "Service",
         "name": "Laptop, Desktop & Enterprise Hardware Repair",
         "provider": {
-          "@type": "LocalBusiness",
-          "name": "Lalani Computers"
+          "@id": "https://www.lalanicomputers.com/#localbusiness"
         },
         "areaServed": "Mumbai Metropolitan Region",
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Hardware Repair Services",
           "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Laptop Screen, Battery & Hinge Replacement" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Motherboard Component & Circuit Repair" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SSD Storage & RAM Speed Upgrades" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Laptop Screen, Battery & Hinge Fabrication" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Motherboard Component, Short Circuit & BIOS Chip Repair" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SSD Storage & RAM Hardware Upgrades" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Computer Formatting & Windows OS Installation" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Enterprise Server & Storage Array Maintenance" } }
           ]
         }
@@ -172,6 +172,14 @@ export default function RepairHubPage() {
     {
       question: "Do your repairs include a warranty?",
       answer: "Yes, every component replacement and hardware repair carries a 30-day comprehensive service warranty."
+    },
+    {
+      question: "Do you handle computer formatting and OS installation with data backup?",
+      answer: "Yes. We back up user files before formatting, perform a clean Windows or Linux installation, install official chipset and hardware drivers, and verify basic applications before returning the device."
+    },
+    {
+      question: "What is the difference between service warranty and OEM part warranty?",
+      answer: "Every hardware repair carries our 30-day service warranty covering the work performed. New OEM replacement parts such as SSDs, RAM modules, or branded batteries also retain their respective manufacturer warranties."
     },
     {
       question: "Do you provide on-site repair support for corporate fleets?",
@@ -256,7 +264,7 @@ export default function RepairHubPage() {
       <section className="bg-warm-bg1/60 py-8 border-b border-primary/10">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <p className="text-sm md:text-base text-text-dark/90 leading-relaxed font-medium">
-            <strong>Lalani Computers</strong> provides full-service hardware repairs, component replacements, and performance upgrades for laptops, desktops, and enterprise servers. Operating with over 30 years of pedigree in Mumbai, all repairs are conducted through <strong>scheduled doorstep pickups</strong> or <strong>on-site enterprise engineer visits</strong> across Mumbai MMR, backed by genuine OEM parts and a 30-day warranty.
+            <strong>Lalani Computers</strong> handles laptop, desktop, and server hardware repairs from our Fort, Mumbai office with scheduled doorstep pickup across South Mumbai, BKC, Lower Parel, Andheri, Powai, Navi Mumbai, and Thane. We repair cracked displays, swollen batteries, broken hinges, short circuits, BIOS faults, SSD/RAM upgrades, and clean OS installations, backed by a 30-day service warranty.
           </p>
         </div>
       </section>
@@ -296,36 +304,36 @@ export default function RepairHubPage() {
               </p>
             </div>
 
-            {/* Box 3: SSD & RAM Upgrades */}
+            {/* Box 3: SSD, RAM & OS Formatting */}
             <div className="p-6 rounded-2xl bg-white border border-primary/10 shadow-sm space-y-3">
               <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                 <HardDrive className="w-5 h-5" />
               </div>
-              <h3 className="font-heading font-bold text-lg text-text-dark">Storage & RAM Upgrades</h3>
+              <h3 className="font-heading font-bold text-lg text-text-dark">SSD, RAM &amp; OS Formatting</h3>
               <p className="text-xs sm:text-sm text-text-dark/70 leading-relaxed">
-                Speed up sluggish laptops and desktops with high-speed NVMe SSDs, memory expansions, and clean operating system reloads with complete data backup.
+                Speed up sluggish Dell, HP, Lenovo, and office PCs with NVMe SSDs, DDR4/DDR5 RAM upgrades, computer formatting, clean Windows installation, drivers, and user data backup.
               </p>
             </div>
 
-            {/* Box 4: Keyboard & Trackpad */}
+            {/* Box 4: Keyboard, Trackpad & Ports */}
             <div className="p-6 rounded-2xl bg-white border border-primary/10 shadow-sm space-y-3">
               <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                 <Cpu className="w-5 h-5" />
               </div>
-              <h3 className="font-heading font-bold text-lg text-text-dark">Keyboard, Trackpad & Ports</h3>
+              <h3 className="font-heading font-bold text-lg text-text-dark">Keyboard, LAN &amp; Charging Ports</h3>
               <p className="text-xs sm:text-sm text-text-dark/70 leading-relaxed">
-                Replacement of unresponsive or liquid-damaged keyboards, sticky trackpads, burnt USB interfaces, and internal ribbon cables.
+                Replacement of unresponsive or spill-damaged keyboards, sticky trackpads, loose DC jacks, damaged RJ45 LAN ports, burnt USB-C interfaces, and internal ribbon cables.
               </p>
             </div>
 
-            {/* Box 5: Motherboard Power IC */}
+            {/* Box 5: Motherboard Power IC & BIOS */}
             <div className="p-6 rounded-2xl bg-white border border-primary/10 shadow-sm space-y-3">
               <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                 <Wrench className="w-5 h-5" />
               </div>
-              <h3 className="font-heading font-bold text-lg text-text-dark">Motherboard Diagnostics</h3>
+              <h3 className="font-heading font-bold text-lg text-text-dark">Motherboard, Short Circuit &amp; BIOS</h3>
               <p className="text-xs sm:text-sm text-text-dark/70 leading-relaxed">
-                Component-level diagnosis for non-booting machines, resolving 19V rail short circuits, blown MOSFETs, and power delivery controller faults.
+                Component-level diagnosis for dead laptops, 19V rail short circuits, blown MOSFETs, power delivery controller faults, and corrupted BIOS chip reprogramming.
               </p>
             </div>
 
@@ -449,168 +457,7 @@ export default function RepairHubPage() {
         </div>
       </Section>
 
-      {/* Beyond Economical Repair / Corporate Buyback Bridge */}
-      <Section variant="dark" className="py-16 md:py-20 bg-primary-dark text-white border-t border-white/10">
-        <div className="max-w-6xl mx-auto px-4 md:px-6">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <Typography variant="h2" className="text-white text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-4 tracking-tight">
-              Hardware Beyond Economical Repair or Reaching IT Refresh?
-            </Typography>
-            <Typography variant="lead" className="text-beige/80 text-sm sm:text-base leading-relaxed">
-              When hardware repair costs exceed the residual book value, or your enterprise is upgrading entire device fleets, don&apos;t let depreciating assets sit idle. Liquidate corporate laptops, decommissioned rack servers, and network switches with itemized serial verification and immediate settlement.
-            </Typography>
-          </div>
-
-          {/* 3 Core Assurance Pillars */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-10">
-            <div className="p-5 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 text-primary-light">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="font-heading font-bold text-sm sm:text-base text-white mb-1">
-                  NIST 800-88 Compliant Sanitization
-                </h4>
-                <p className="text-xs text-beige/70 leading-relaxed">
-                  Cryptographic multi-pass data wiping with itemized drive wipe audit logs for internal IT records.
-                </p>
-              </div>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 text-emerald-400">
-                <Banknote className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="font-heading font-bold text-sm sm:text-base text-white mb-1">
-                  Immediate Corporate RTGS
-                </h4>
-                <p className="text-xs text-beige/70 leading-relaxed">
-                  Full upfront valuation and payout within 24 hours of physical serial audit, backed by official GST invoices.
-                </p>
-              </div>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 text-blue-400">
-                <Truck className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="font-heading font-bold text-sm sm:text-base text-white mb-1">
-                  On-Site De-Racking & Pickup
-                </h4>
-                <p className="text-xs text-beige/70 leading-relaxed">
-                  Direct logistics across Mumbai MMR and Pan-India hubs. Our crew handles anti-static packing and rack extraction.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Category Liquidation Deep Links */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            <Link
-              href="/buyback/corporate-it-fleets"
-              className="group p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-primary-light/40 transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-white/10 group-hover:bg-primary text-primary-light group-hover:text-white flex items-center justify-center mb-4 transition-colors">
-                  <Laptop className="w-5 h-5" />
-                </div>
-                <h3 className="font-heading font-bold text-lg text-white group-hover:text-primary-light transition-colors mb-2">
-                  Corporate Laptop Fleets
-                </h3>
-                <p className="text-xs text-beige/70 leading-relaxed">
-                  Bulk buyback for Dell Latitude, HP EliteBook, Lenovo ThinkPad & MacBook fleets. Tested, cosmetically worn, or mixed batches.
-                </p>
-              </div>
-              <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-primary-light group-hover:text-white">
-                <span>View Fleet Buyback</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </Link>
-
-            <Link
-              href="/buyback/enterprise-servers-storage"
-              className="group p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-primary-light/40 transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-white/10 group-hover:bg-primary text-primary-light group-hover:text-white flex items-center justify-center mb-4 transition-colors">
-                  <Server className="w-5 h-5" />
-                </div>
-                <h3 className="font-heading font-bold text-lg text-white group-hover:text-primary-light transition-colors mb-2">
-                  Enterprise Servers & SAN
-                </h3>
-                <p className="text-xs text-beige/70 leading-relaxed">
-                  1U–4U Dell PowerEdge, HPE ProLiant, Supermicro racks, SAN arrays, and ECC RDIMM memory modules from retired data centers.
-                </p>
-              </div>
-              <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-primary-light group-hover:text-white">
-                <span>View Server Buyback</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </Link>
-
-            <Link
-              href="/buyback/networking-switches-infrastructure"
-              className="group p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-primary-light/40 transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-white/10 group-hover:bg-primary text-primary-light group-hover:text-white flex items-center justify-center mb-4 transition-colors">
-                  <Network className="w-5 h-5" />
-                </div>
-                <h3 className="font-heading font-bold text-lg text-white group-hover:text-primary-light transition-colors mb-2">
-                  Managed Switches & Network
-                </h3>
-                <p className="text-xs text-beige/70 leading-relaxed">
-                  Cisco Catalyst, Aruba, Fortinet firewalls, and enterprise access points liquidated with quick serial audits and settlement.
-                </p>
-              </div>
-              <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-primary-light group-hover:text-white">
-                <span>View Network Buyback</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </Link>
-          </div>
-
-          {/* Action Row */}
-          <div className="p-6 md:p-8 rounded-3xl bg-white/5 border border-white/15 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div>
-              <h4 className="font-heading font-bold text-base sm:text-lg text-white mb-1">
-                Have an asset list or surplus hardware inventory?
-              </h4>
-              <p className="text-xs sm:text-sm text-beige/70">
-                Upload your manifest or get an instant valuation offer from our corporate procurement desk.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto flex-shrink-0">
-              <Link href="/buyback" className="w-full sm:w-auto">
-                <Button 
-                  size="md" 
-                  className="w-full sm:w-auto whitespace-nowrap bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 text-sm rounded-xl shadow-md transition-all"
-                >
-                  Explore IT Asset Buyback & ITAD →
-                </Button>
-              </Link>
-              <a
-                href="https://wa.me/919323332850?text=Hi,%20we%20have%20retired%20or%20faulty%20hardware%20that%20might%20be%20beyond%20economical%20repair.%20Can%20we%20discuss%20a%20buyback%20valuation?"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto"
-              >
-                <Button 
-                  variant="darkCard" 
-                  size="md" 
-                  className="w-full sm:w-auto whitespace-nowrap bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold py-3 px-6 text-sm rounded-xl transition-all"
-                >
-                  WhatsApp ITAD Desk
-                </Button>
-              </a>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* Embedded Service Booking Component */}
+      {/* Embedded Service Booking Component (Moved above secondary buyback note) */}
       <section id="service-booking" className="py-16 md:py-20 bg-warm-bg1/40 border-t border-primary/10">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
@@ -618,13 +465,41 @@ export default function RepairHubPage() {
               Book Doorstep Pickup or On-Site Visit
             </Typography>
             <Typography variant="lead" className="text-text-dark/70 text-xs sm:text-sm">
-              Select your equipment type and issue to schedule your appointment with Lalani Computers.
+              Select your equipment type and issue to schedule your appointment with our Fort, Mumbai service desk.
             </Typography>
           </div>
 
           <RepairServiceBooking />
         </div>
       </section>
+
+      {/* Ongoing AMC, New Hardware & Helpful Resources */}
+      <Section variant="light" className="py-12 bg-white border-t border-primary/10">
+        <div className="max-w-5xl mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <Link href="/solutions/amc-support" className="p-6 rounded-2xl bg-warm-bg1/60 border border-primary/10 hover:border-primary/30 transition-colors">
+              <h3 className="font-heading font-bold text-base text-primary mb-2">Ongoing Corporate IT AMC</h3>
+              <p className="text-xs text-text-dark/75 leading-relaxed">Cover laptops, desktops, servers, and office LAN under scheduled preventative maintenance in Mumbai.</p>
+            </Link>
+            <Link href="/solutions/repairs/repair-vs-replace-guide" className="p-6 rounded-2xl bg-warm-bg1/60 border border-primary/10 hover:border-primary/30 transition-colors">
+              <h3 className="font-heading font-bold text-base text-primary mb-2">Repair vs. Replace Guide</h3>
+              <p className="text-xs text-text-dark/75 leading-relaxed">Check when an SSD/RAM upgrade or board fix makes more financial sense than buying new hardware.</p>
+            </Link>
+            <Link href="/products/computing" className="p-6 rounded-2xl bg-warm-bg1/60 border border-primary/10 hover:border-primary/30 transition-colors">
+              <h3 className="font-heading font-bold text-base text-primary mb-2">Replace Older Fleets</h3>
+              <p className="text-xs text-text-dark/75 leading-relaxed">Source new Dell, HP, Lenovo, and Apple business laptops with GST invoicing across Mumbai and India.</p>
+            </Link>
+          </div>
+          <p className="text-xs text-text-dark/60 text-center mt-6">
+            Need Dell-specific servicing? Visit{" "}
+            <Link href="/repair/dell-laptop-repair-mumbai" className="text-primary font-medium hover:underline">Dell laptop repair in Mumbai</Link>.{" "}
+            Operating near Kala Ghoda or Nariman Point? See{" "}
+            <Link href="/locations/fort-south-mumbai" className="text-primary font-medium hover:underline">Fort &amp; South Mumbai IT services</Link>.{" "}
+            Have retired, unrepairable corporate hardware from an IT refresh? View our{" "}
+            <Link href="/buyback" className="text-primary font-medium hover:underline">corporate IT asset buyback page</Link>.
+          </p>
+        </div>
+      </Section>
 
       {/* FAQ Section */}
       <Section variant="light" className="py-16 bg-white border-t border-primary/10">

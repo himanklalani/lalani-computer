@@ -169,6 +169,14 @@ export default function BFSIPage() {
               Tell us how many branches and we&apos;ll send you a detailed BOM with pricing within 24 hours.
             </Typography>
             <Link href="/contact"><Button size="lg">Request a Branch IT Quote</Button></Link>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold">
+              <Link href="/products/computing/business-laptop-warranty-comparison-india" className="text-primary hover:underline">
+                Compare Laptop Warranties &amp; HSN 8471 GST
+              </Link>
+              <Link href="/solutions/amc-support" className="text-primary hover:underline">
+                Branch IT AMC Support
+              </Link>
+            </div>
           </div>
         </FadeIn>
       </Section>

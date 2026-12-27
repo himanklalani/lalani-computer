@@ -7,46 +7,38 @@ import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import Image from "next/image";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/products/computing/best-laptops-under-75000' },
-  title: 'Best Laptops Under ₹75,000 in India | Lalani Computers',
-  description: 'Discover premium enterprise laptops under ₹75,000. We compare the Dell DC15250 i5, Lenovo IdeaPad Slim 3 i5, and HP 15 i5 for maximum performance.',
-  openGraph: {
-    title: 'Best Laptops Under ₹75,000 in India | Lalani Computers',
-    description: 'Discover premium enterprise laptops under ₹75,000. We compare the Dell DC15250 i5, Lenovo IdeaPad Slim 3 i5, and HP 15 i5 for maximum performance.',
-    url: 'https://www.lalanicomputers.com/products/computing/best-laptops-under-75000',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Best Laptops Under ₹75,000 in India | Lalani Computers',
-    description: 'Discover premium enterprise laptops under ₹75,000. We compare the Dell DC15250 i5, Lenovo IdeaPad Slim 3 i5, and HP 15 i5 for maximum performance.',
-    images: ["https://www.lalanicomputers.com/logo.png"],
-  },
-};
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/products/computing/best-laptops-under-75000",
+  title: "Best Business Laptops Under ₹75,000 (2027 Guide)",
+  description:
+    "Compare business laptops under ₹75,000 including Dell DC15250 i5, Lenovo IdeaPad Slim 3 i5 & HP 15 i5. Bulk GST quotes from Fort, Mumbai.",
+  type: "article",
+});
 
 export default function BestLaptopsUnder75kPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Best Laptops Under ₹75,000: Premium Performance",
-    "description": metadata.description,
-    "image": "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
-    "author": {
-      "@type": "Organization",
-      "name": "Lalani Computers IT Team"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Lalani Computers",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.lalanicomputers.com/icon.png"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Best Business Laptops Under ₹75,000 (2027 Guide)",
+        "description": "Compare business laptops under ₹75,000 including Dell DC15250 i5, Lenovo IdeaPad Slim 3 i5 & HP 15 i5. Bulk GST quotes from Fort, Mumbai.",
+        "image": "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        "author": { "@id": "https://www.lalanicomputers.com/#organization" },
+        "publisher": { "@id": "https://www.lalanicomputers.com/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+          { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.lalanicomputers.com/products" },
+          { "@type": "ListItem", "position": 3, "name": "Computing", "item": "https://www.lalanicomputers.com/products/computing" },
+          { "@type": "ListItem", "position": 4, "name": "Best Laptops Under ₹75,000", "item": "https://www.lalanicomputers.com/products/computing/best-laptops-under-75000" }
+        ]
       }
-    }
+    ]
   };
 
   return (
@@ -73,7 +65,7 @@ export default function BestLaptopsUnder75kPage() {
           <FadeIn>
             <div className="mb-8">
               <Typography variant="h1" className="mb-6 leading-tight text-3xl md:text-4xl lg:text-5xl">
-                Best Laptops Under ₹75,000: Premium Performance
+                Best Business Laptops Under ₹75,000 (2027 Guide)
               </Typography>
               <Typography variant="lead" className="text-text-dark/80 text-xl">
                 At ₹75,000, you are buying into premium enterprise territory. These laptops offer aluminum chassis, color-accurate displays, and top-tier Intel Core i5 processors. These are built for executives, creatives, and power users.
@@ -129,6 +121,22 @@ export default function BestLaptopsUnder75kPage() {
                   Request Premium Quote
                 </Button>
               </a>
+            </div>
+            <div className="mt-10 pt-8 border-t border-primary/10">
+              <Typography variant="h3" className="text-lg mb-4">Related Laptop Guides &amp; Services</Typography>
+              <div className="flex flex-wrap gap-3 text-sm font-medium">
+                <Link href="/products/computing" className="text-primary hover:underline">Corporate Laptops &amp; Desktops</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/best-laptops-under-50000" className="text-primary hover:underline">Under ₹50,000 Picks</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/best-laptops-under-60000" className="text-primary hover:underline">Under ₹60,000 Picks</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/laptop-buying-guide" className="text-primary hover:underline">Top 10 Buying Guide 2027</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/business-laptop-warranty-comparison-india" className="text-primary hover:underline">Warranty &amp; GST Guide</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/repair/dell-laptop-repair-mumbai" className="text-primary hover:underline">Dell Laptop Repair Mumbai</Link>
+              </div>
             </div>
           </FadeIn>
         </div>

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.lalanicomputers.com'),
   title: {
     default: "Lalani Computers | Corporate IT Hardware & Turnkey Solutions Mumbai",
-    template: "%s",  // Pages already include "| Lalani Computers" — avoid double-branding
+    template: "%s",  // Pages already include "| Lalani Computers" to avoid double-branding
   },
   description: "Mumbai's trusted partner for enterprise IT hardware, peripherals, turnkey office setups, and AMC services. Over 30 years of excellence.",
   keywords: ["IT Hardware", "Corporate IT", "Laptops", "Servers", "Networking", "Mumbai IT supplier", "Turnkey IT Solutions"],
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
         url: "https://www.lalanicomputers.com/logo.png",
         width: 1200,
         height: 630,
-        alt: "Lalani Computers – Enterprise IT Hardware & Solutions Mumbai",
+        alt: "Lalani Computers, Enterprise IT Hardware & Solutions Mumbai",
       },
     ],
   },
@@ -84,6 +84,7 @@ export default function RootLayout({
                   "@id": "https://www.lalanicomputers.com/#organization",
                   "name": "Lalani Computers",
                   "alternateName": "Lalani Computers Fort Mumbai",
+                  "description": "Lalani Computers, headquartered in Fort, Mumbai for over 30 years, supplies new enterprise IT hardware, office networking, server colocation, custom workstations, doorstep hardware repairs, and corporate AMC across Mumbai, Thane, and India.",
                   "url": "https://www.lalanicomputers.com",
                   "logo": "https://www.lalanicomputers.com/logo.png",
                   "sameAs": [
@@ -155,7 +156,7 @@ export default function RootLayout({
                         "@type": "Offer",
                         "itemOffered": {
                           "@type": "Service",
-                          "name": "Used Storage Server Supplier and Colocation",
+                          "name": "Enterprise Storage Server Supply and Colocation",
                           "url": "https://www.lalanicomputers.com/solutions/storage-server-supplier-mumbai"
                         }
                       }

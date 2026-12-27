@@ -115,7 +115,7 @@ export function HeroSection() {
           <span className="opacity-30">•</span>
           <Link href="/repair" className="hover:text-white hover:underline underline-offset-4 decoration-primary/50 transition-all">Hardware Repairs</Link>
           <span className="opacity-30">•</span>
-          <Link href="/buyback" className="hover:text-white hover:underline underline-offset-4 decoration-primary/50 transition-all">Corporate IT Buyback</Link>
+          <Link href="/solutions/amc-support" className="hover:text-white hover:underline underline-offset-4 decoration-primary/50 transition-all">AMC &amp; IT Support</Link>
         </motion.div>
 
         {/* SEO Contextual Links — Mobile: Clean Pills */}
@@ -129,7 +129,7 @@ export function HeroSection() {
           <Link href="/solutions/enterprise-servers-mumbai" className="px-3 py-1.5 border border-white/20 bg-black/20 backdrop-blur-sm rounded-full text-[11px] font-medium text-[#E8E6E0] hover:bg-white/10 hover:border-white/40 transition-colors">Enterprise Servers</Link>
           <Link href="/products/computing" className="px-3 py-1.5 border border-white/20 bg-black/20 backdrop-blur-sm rounded-full text-[11px] font-medium text-[#E8E6E0] hover:bg-white/10 hover:border-white/40 transition-colors">Laptops &amp; PCs</Link>
           <Link href="/repair" className="px-3 py-1.5 border border-white/20 bg-black/20 backdrop-blur-sm rounded-full text-[11px] font-medium text-[#E8E6E0] hover:bg-white/10 hover:border-white/40 transition-colors">Hardware Repairs</Link>
-          <Link href="/buyback" className="px-3 py-1.5 border border-white/20 bg-black/20 backdrop-blur-sm rounded-full text-[11px] font-medium text-[#E8E6E0] hover:bg-white/10 hover:border-white/40 transition-colors">IT Buyback</Link>
+          <Link href="/solutions/amc-support" className="px-3 py-1.5 border border-white/20 bg-black/20 backdrop-blur-sm rounded-full text-[11px] font-medium text-[#E8E6E0] hover:bg-white/10 hover:border-white/40 transition-colors">AMC Support</Link>
         </motion.div>
 
       </div>

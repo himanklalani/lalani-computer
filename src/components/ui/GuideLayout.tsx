@@ -19,6 +19,7 @@ export interface GuideLayoutProps {
   description: string;
   introTitle: string;
   introParagraphs: (string | React.ReactNode)[];
+  afterIntro?: React.ReactNode;
   sections: GuideSection[];
   conclusionTitle?: string;
   conclusionParagraphs?: (string | React.ReactNode)[];
@@ -34,6 +35,7 @@ export const GuideLayout: React.FC<GuideLayoutProps> = ({
   description,
   introTitle,
   introParagraphs,
+  afterIntro,
   sections,
   conclusionTitle,
   conclusionParagraphs,
@@ -130,6 +132,7 @@ export const GuideLayout: React.FC<GuideLayoutProps> = ({
                       {p}
                     </Typography>
                   ))}
+                  {afterIntro}
                 </div>
               </FadeIn>
 

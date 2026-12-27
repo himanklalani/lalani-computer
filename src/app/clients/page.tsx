@@ -126,7 +126,7 @@ export default function ClientsPage() {
             <FadeIn delay={0.1}>
               <div className="bg-card-dark-alt border border-white/10 p-8 rounded-2xl cursor-pointer hover:bg-white/5 transition-colors">
                 <Typography variant="h3" className="text-white mb-4">Branch Office Refresh for a National Bank</Typography>
-                <Typography variant="small" className="text-beige/70 block mb-2">• Deployed 150+ robust desktops & networking gear.</Typography>
+                <Typography variant="small" className="text-beige/70 block mb-2">• Deployed 150+ commercial desktops & networking gear.</Typography>
                 <Typography variant="small" className="text-beige/70 block mb-2">• Strict compliance with data security norms.</Typography>
                 <Typography variant="small" className="text-success block mt-4 font-medium">Outcome: Zero downtime during rollout.</Typography>
               </div>

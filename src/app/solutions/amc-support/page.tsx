@@ -8,12 +8,13 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
+import { AmcEstimator } from "@/components/tools/AmcEstimator";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/solutions/amc-support",
-  title: "Computer AMC in Mumbai | LAN, Server & Office IT Support",
+  title: "Computer AMC in Mumbai | Server, LAN & Office IT",
   description:
-    "Comprehensive & non-comprehensive IT AMC in Mumbai. On-site engineers, preventative maintenance, network/server troubleshooting & rapid SLA response.",
+    "Comprehensive & non-comprehensive computer AMC in Mumbai for desktops, laptops, servers & LAN networks. On-site engineers, PM audits & clear SLA quotes.",
 });
 
 const deliverables = [
@@ -62,6 +63,24 @@ export default function AMCSupportPage() {
       { "@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://www.lalanicomputers.com/solutions" },
       { "@type": "ListItem", "position": 3, "name": "AMC & IT Support", "item": "https://www.lalanicomputers.com/solutions/amc-support" }
     ]
+  };
+
+  const plannerSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "IT AMC Scope & SLA Planner",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://www.lalanicomputers.com/solutions/amc-support#amc-planner",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "provider": {
+      "@id": "https://www.lalanicomputers.com/#organization"
+    },
+    "description": "Free interactive AMC scope planner to map Mumbai office zone SLA response targets, asset counts, contract type, and preventative maintenance cadence."
   };
 
   const faqSchema = {
@@ -122,6 +141,10 @@ export default function AMCSupportPage() {
       />
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(plannerSchema) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <div className="bg-warm-bg1 border-b border-primary/10">
@@ -142,11 +165,24 @@ export default function AMCSupportPage() {
               Keep your corporate team running smoothly with our dedicated AMC services. We handle the IT headaches so you can focus on your business.
             </Typography>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/contact"><Button size="lg">Request an AMC Quote</Button></Link>
+              <a href="#amc-planner"><Button size="lg">Plan Your AMC Scope</Button></a>
+              <Link href="/contact"><Button variant="secondary" size="lg">Request an AMC Quote</Button></Link>
             </div>
+            <p className="text-xs text-text-dark/70 mt-4">
+              Need a one-off repair instead of an annual contract? Visit{" "}
+              <Link href="/repair" className="text-primary font-semibold hover:underline">Doorstep &amp; On-Site IT Hardware Repair</Link>.
+            </p>
           </FadeIn>
         </div>
       </Section>
+
+      <section className="bg-warm-bg1/60 py-8 border-t border-primary/10">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <p className="text-sm md:text-base text-text-dark/90 leading-relaxed font-medium">
+            Lalani Computers provides comprehensive and non-comprehensive computer, server, and network LAN AMC plans dispatched from our Fort, Mumbai office. Offices in Fort and South Mumbai target 2 to 4 business hour on-site response, BKC and Lower Parel target same business day, and Thane or Navi Mumbai target next business day visits with scheduled preventative audits.
+          </p>
+        </div>
+      </section>
 
       <Section variant="white" className="border-t border-primary/10">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-12 items-center">
@@ -154,7 +190,7 @@ export default function AMCSupportPage() {
             <FadeIn direction="left">
               <Typography variant="h2" className="mb-6">What We Cover</Typography>
               <Typography variant="body" className="mb-8 text-text-dark/80">
-                Our AMC packages are tailored for corporate environments. Whether you have 20 or 2000 users, we scale our support to match your exact needs.
+                Our AMC plans cover offices from 20 to 2,000 seats, including CA firms, law offices, BFSI branches, clinics, and multi-branch SMEs across Mumbai, Thane, and Navi Mumbai.
               </Typography>
               <ul className="space-y-4">
                 {deliverables.map((item, i) => (
@@ -266,10 +302,26 @@ export default function AMCSupportPage() {
                   </tbody>
                 </table>
               </div>
+              <p className="text-xs text-text-dark/65 mt-4 text-center">
+                Operating out of South Mumbai? See local dispatch details on our{" "}
+                <Link href="/locations/fort-south-mumbai" className="text-primary font-semibold hover:underline">Fort &amp; South Mumbai IT Services page</Link>.
+              </p>
             </FadeIn>
           </div>
         </div>
       </Section>
+
+      <section id="amc-planner" className="scroll-mt-24 py-16 bg-white border-t border-primary/10">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 space-y-8">
+          <div className="text-center max-w-3xl mx-auto">
+            <Typography variant="h2" className="mb-3">Interactive IT AMC Scope &amp; SLA Planner</Typography>
+            <Typography variant="lead">
+              Select your office zone, hardware inventory, and preventative visit cadence to generate an asset coverage sheet ready to send for a formal GST proposal.
+            </Typography>
+          </div>
+          <AmcEstimator />
+        </div>
+      </section>
 
       <Section variant="white" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto mb-12 text-center">
@@ -316,7 +368,8 @@ export default function AMCSupportPage() {
           </FadeIn>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {[
-              { title: "Definitive AMC Checklist for 2026", url: "/solutions/amc-support/amc-checklist" },
+              { title: "Definitive AMC Checklist for 2027", url: "/solutions/amc-support/amc-checklist" },
+              { title: "Repair vs. Replace Guide 2027", url: "/solutions/repairs/repair-vs-replace-guide" },
             ].map((guide, i) => (
               <FadeIn key={i} delay={i * 0.1}>
                 <Link href={guide.url} className="block group bg-white rounded-xl p-6 border border-primary/10 hover:shadow-md hover:border-primary/30 transition-all">

@@ -167,7 +167,7 @@ export default function StorageServerSupplierPage() {
           <FadeIn>
             <Typography variant="h1" className="mb-6">Storage Server Supplier & Colocation in Mumbai</Typography>
             <Typography variant="lead">
-              Secure your corporate data with robust, scalable storage systems and enterprise-grade colocation services designed for growing enterprises in Mumbai.
+              Protect corporate data with dependable, scalable storage systems and server colocation services for growing offices in Mumbai.
             </Typography>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/contact"><Button size="lg">Consult Our Storage Experts</Button></Link>
@@ -315,7 +315,8 @@ export default function StorageServerSupplierPage() {
           </FadeIn>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {[
-              { title: "Storage & NAS Setup Guide 2026", url: "/solutions/storage-server-supplier-mumbai/storage-buying-guide" },
+              { title: "Storage & NAS Setup Guide 2027", url: "/solutions/storage-server-supplier-mumbai/storage-buying-guide" },
+              { title: "Enterprise Server Buying Guide 2027", url: "/solutions/enterprise-servers-mumbai/server-buying-guide" },
             ].map((guide, i) => (
               <FadeIn key={i} delay={i * 0.1}>
                 <Link href={guide.url} className="block group bg-white rounded-xl p-6 border border-primary/10 hover:shadow-md hover:border-primary/30 transition-all">

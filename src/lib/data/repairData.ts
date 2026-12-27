@@ -36,12 +36,12 @@ export const REPAIR_CATEGORIES: Record<string, RepairCategory> = {
   "laptop-desktop-repairs": {
     slug: "laptop-desktop-repairs",
     title: "Laptop & Desktop General Repairs",
-    metaTitle: "Laptop & Desktop Repair Mumbai | Screen, Battery, Hinge & SSD Upgrade",
-    metaDescription: "Professional laptop and desktop repairs across Mumbai. Same-day doorstep pickup and on-site corporate service for screens, batteries, keyboards, hinges, and SSD upgrades.",
+    metaTitle: "Laptop & Desktop Repair Mumbai | Hinge, SSD & OS",
+    metaDescription: "Doorstep laptop & desktop repair in Mumbai: screens, batteries, broken hinges, SSD/RAM upgrades, OS formatting & data backup. 30-day service warranty.",
     eyebrow: "Complete Hardware Care",
     headline: "End-to-End Laptop & Desktop Hardware Support Across Mumbai",
     subheadline: "Everyday hardware breakdowns resolved with genuine OEM parts. Doorstep pickup across Mumbai MMR and on-site corporate IT fleet servicing.",
-    turnaroundTime: "Same Day / 24 – 48 Hours",
+    turnaroundTime: "Same Day / 24 to 48 Hours",
     warrantyPeriod: "30-Day Hardware Warranty",
     iconName: "Laptop",
     overview: "From cracked screens and worn-out batteries to broken hinges, unresponsive keyboards, overheating fans, and sluggish hard drives. Lalani Computers provides complete end-to-end hardware repair and upgrade services for individual users and corporate office fleets across Mumbai with scheduled doorstep pickup or direct on-site technician visits.",
@@ -62,7 +62,7 @@ export const REPAIR_CATEGORIES: Record<string, RepairCategory> = {
         issue: "Broken Screen Hinges & Body Fabrication",
         symptoms: "Screen wobbles, clicking sound upon opening, or plastic base separating near corner.",
         resolution: "Internal brass anchor rebuilding, hinge tension rebalancing, and structural chassis reinforcement.",
-        estimatedTime: "24 – 48 Hours"
+        estimatedTime: "24 to 48 Hours"
       },
       {
         issue: "Keyboard, Trackpad & Type-C / USB Port Faults",
@@ -75,6 +75,12 @@ export const REPAIR_CATEGORIES: Record<string, RepairCategory> = {
         symptoms: "System freezing under everyday load, loud spinning fan noise, sudden thermal shutdowns.",
         resolution: "High-speed NVMe SSD installation, RAM expansion, internal dust remediation, and premium thermal paste re-application.",
         estimatedTime: "Same Day"
+      },
+      {
+        issue: "Computer Formatting & Windows OS Installation",
+        symptoms: "Corrupted operating system, malware pop-ups, blue screens after updates, or slow boot times.",
+        resolution: "User data backup, clean Windows or Linux OS installation, official chipset and GPU drivers, and basic setup verification.",
+        estimatedTime: "Same Day / 24 Hours"
       }
     ],
     supportedBrands: ["Dell (Latitude, XPS, Inspiron, Vostro)", "HP (EliteBook, ProBook, Pavilion, Spectre)", "Lenovo (ThinkPad, IdeaPad, Yoga)", "Apple (MacBook Air, MacBook Pro)", "Asus (ZenBook, ExpertBook, ROG)", "Acer & Commercial Desktops"],
@@ -89,7 +95,7 @@ export const REPAIR_CATEGORIES: Record<string, RepairCategory> = {
       },
       {
         title: "Storage & Operating System Restoration",
-        description: "Seamless data migration from old drives to lightning-fast NVMe SSDs with complete OS reloading and driver optimization."
+        description: "Data migration from aging hard drives to NVMe SSDs with clean operating system reloading and driver optimization."
       },
       {
         title: "Preventative Thermal Overhaul",
@@ -132,6 +138,10 @@ export const REPAIR_CATEGORIES: Record<string, RepairCategory> = {
         answer: "Yes. Our technicians reinforce the internal brass screw mounts and rebalance hinge tension, saving you the expense of purchasing an entirely new chassis."
       },
       {
+        question: "Do you handle computer formatting and OS installation with data backup in Mumbai?",
+        answer: "Yes. We back up user files before formatting, install clean Windows or Linux builds with official hardware drivers, and verify applications before returning your laptop or desktop."
+      },
+      {
         question: "Do you offer on-site maintenance for corporate office laptops?",
         answer: "Yes, for companies with 5 or more laptops needing servicing, SSD upgrades, or thermal cleaning, we dispatch field hardware engineers directly to your office."
       }
@@ -141,12 +151,12 @@ export const REPAIR_CATEGORIES: Record<string, RepairCategory> = {
   "motherboard-component-repair": {
     slug: "motherboard-component-repair",
     title: "Motherboard & Component Diagnostics",
-    metaTitle: "Motherboard & Component Repair Mumbai | Power IC & Circuit Fixes",
-    metaDescription: "Professional motherboard component repair for laptops, workstations & desktops in Mumbai. Doorstep pickup and corporate on-site dispatch. 30-day warranty.",
+    metaTitle: "Motherboard & Circuit Repair Mumbai | Short & BIOS",
+    metaDescription: "Laptop & desktop motherboard repair in Mumbai: 19V short circuits, power ICs, BIOS chip flashing, liquid damage, DC jack & LAN port fixes. 30-day warranty.",
     eyebrow: "Circuit & Power Diagnostics",
     headline: "Reliable Motherboard Component Diagnostics & Circuit Repair in Mumbai",
     subheadline: "Avoid expensive motherboard replacement costs. Experienced engineers diagnose and replace shorted power ICs, blown capacitors, and damaged charging rails.",
-    turnaroundTime: "24 – 48 Hours Standard",
+    turnaroundTime: "24 to 48 Hours Standard",
     warrantyPeriod: "30-Day Service Warranty",
     iconName: "Cpu",
     overview: "When a laptop or desktop motherboard fails, authorized brand centers frequently quote exorbitant prices for complete board replacement. In reality, most failures stem from isolated component issues, such as a shorted 19V input MOSFET, a blown PWM charging controller, or liquid-damaged trace. We isolate and renew the exact faulty semiconductor, restoring your original board with doorstep logistics across Mumbai.",
@@ -161,13 +171,25 @@ export const REPAIR_CATEGORIES: Record<string, RepairCategory> = {
         issue: "Liquid Spillage & Corrosion",
         symptoms: "Sudden shutdown after coffee/water spillage; erratic power cycling.",
         resolution: "Safe chemical de-corrosion, damaged passive component replacement, and circuit trace restoration.",
-        estimatedTime: "24 – 48 Hours"
+        estimatedTime: "24 to 48 Hours"
       },
       {
-        issue: "Intermittent Restart & BSOD Crashes",
-        symptoms: "System crashes under rendering or multitasking load with blue screen memory errors.",
-        resolution: "VRM capacitor replacement, thermal bridge re-alignment, and corrupted BIOS re-flashing.",
-        estimatedTime: "24 – 48 Hours"
+        issue: "Intermittent Restart, Short Circuit & BSOD",
+        symptoms: "System crashes under load with blue screen errors or trips charger LED due to 19V rail short circuit.",
+        resolution: "Power rail isolation, VRM capacitor and MOSFET replacement, and full-load stability testing.",
+        estimatedTime: "24 to 48 Hours"
+      },
+      {
+        issue: "BIOS Chip Corruption & No Display",
+        symptoms: "Power LED turns on and fans spin, yet screen stays blank after failed firmware update or power cut.",
+        resolution: "Dedicated programmer BIOS chip backup, clean region reprogramming, and verified POST display testing.",
+        estimatedTime: "24 to 48 Hours"
+      },
+      {
+        issue: "Damaged LAN Port, DC Jack & USB-C Charging",
+        symptoms: "Loose power pin, adapter disconnects on movement, or Ethernet cable fails to link on Dell, HP, or Lenovo laptops.",
+        resolution: "Direct board-level DC jack, RJ45 LAN connector, or USB-C power controller replacement.",
+        estimatedTime: "24 Hours"
       }
     ],
     supportedBrands: ["Dell Precision / Latitude / XPS", "HP ZBook / EliteBook", "Lenovo ThinkPad / ThinkStation", "Apple MacBook Pro / Air", "ASUS ProArt / Workstation", "Custom PC Desktop Boards"],
@@ -230,8 +252,8 @@ export const REPAIR_CATEGORIES: Record<string, RepairCategory> = {
   "servers": {
     slug: "servers",
     title: "Enterprise Server & Storage Maintenance",
-    metaTitle: "Enterprise Server Repair & Storage Maintenance Mumbai | On-Site SLA",
-    metaDescription: "Mission-critical on-site enterprise server repair, RAID rebuilds, SAS backplane fixes, and redundant PSU replacements in Mumbai. Dell PowerEdge, HPE ProLiant, Supermicro.",
+    metaTitle: "Enterprise Server Repair Mumbai | RAID & PSU Support",
+    metaDescription: "On-site enterprise server repair, RAID rebuilds, SAS backplane fixes & redundant PSU swaps in Mumbai for Dell PowerEdge, HPE ProLiant & Lenovo servers.",
     eyebrow: "Enterprise Uptime & On-Site SLA",
     headline: "Enterprise Server Repair, Storage Maintenance & Uptime Recovery in Mumbai",
     subheadline: "Minimize corporate downtime. Experienced enterprise engineers for Dell PowerEdge, HPE ProLiant, and Lenovo ThinkSystem servers, SAN/NAS arrays, and RAID storage.",
@@ -244,13 +266,13 @@ export const REPAIR_CATEGORIES: Record<string, RepairCategory> = {
         issue: "RAID Controller Failure / Degraded Virtual Disk",
         symptoms: "Amber warning LEDs on drive bays; controller BIOS halts; volume offline with missing logical disks.",
         resolution: "Direct RAID controller swapping, cache battery renewal, array metadata rebuilding, and sector-by-sector cloning.",
-        estimatedTime: "4 – 12 Hours"
+        estimatedTime: "4 to 12 Hours"
       },
       {
         issue: "Redundant PSU & Power Distribution Faults",
         symptoms: "Amber blinking power supply; server refuses to power on despite dual feeds; iDRAC/iLO power faults.",
         resolution: "Hot-swap redundant PSU module replacement and backplane power distribution board (PDB) testing.",
-        estimatedTime: "2 – 4 Hours"
+        estimatedTime: "2 to 4 Hours"
       },
       {
         issue: "Memory Bus (ECC) Errors & Kernel Panics",
@@ -319,12 +341,12 @@ export const REPAIR_CATEGORIES: Record<string, RepairCategory> = {
   "networking-infrastructure": {
     slug: "networking-infrastructure",
     title: "Enterprise Switch & Wi-Fi Repair",
-    metaTitle: "Enterprise Network Switch & Wi-Fi Repair Mumbai | On-Site Support",
-    metaDescription: "Hardware repair and on-site maintenance for Cisco, Aruba, Fortinet enterprise switches, routers, and PoE access points in Mumbai. Power supply fixes, 30-day warranty.",
+    metaTitle: "Network Switch & Wi-Fi Repair Mumbai | Cisco & Aruba",
+    metaDescription: "Hardware repair for Cisco, Aruba & Fortinet switches, routers & PoE access points in Mumbai. Power module fixes, port testing & 30-day service warranty.",
     eyebrow: "Network Core & Access Infrastructure",
     headline: "Enterprise Switch, Router & Wi-Fi Hardware Repair in Mumbai",
     subheadline: "Avoid expensive core network hardware replacements. Expert hardware diagnostics for PoE switches, core routers, unified firewalls, and enterprise access points.",
-    turnaroundTime: "24 – 48 Hours",
+    turnaroundTime: "24 to 48 Hours",
     warrantyPeriod: "30-Day Hardware Warranty",
     iconName: "Network",
     overview: "Enterprise network switches, firewalls, and PoE access points form the backbone of corporate communications. When core units suffer from voltage surges, failed internal power modules, burnt RJ45/SFP+ ports, or corrupted bootloaders, Lalani Computers provides circuit-level repairs and on-site network hardware support to keep your office connected.",
@@ -339,7 +361,7 @@ export const REPAIR_CATEGORIES: Record<string, RepairCategory> = {
         issue: "Burnt RJ45 or SFP+ Fiber Transceiver Port",
         symptoms: "Port LED remains dark or flashes amber; packet loss exceeds 50% on specific high-speed uplinks.",
         resolution: "PHY controller chip replacement, magnetic jack isolation transformer swap, and optical bus testing.",
-        estimatedTime: "24 – 48 Hours"
+        estimatedTime: "24 to 48 Hours"
       },
       {
         issue: "Boot Loop / Rommon / Corrupted Firmware",

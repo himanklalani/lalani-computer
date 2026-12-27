@@ -16,7 +16,7 @@ const marqueeData = [
   "What are the best backup solutions?",
   "How do we streamline IT procurement?",
   "What is the most cost-effective hardware?",
-  "How do we ensure seamless remote work?",
+  "How do we keep remote work reliable and secure?",
   "What are the latest compliance standards?",
   "What laptop specs should I buy for office use?",
   "Which workstation is best for CAD and 3D modeling?",

@@ -247,7 +247,7 @@ export default function RepairsPage() {
           </FadeIn>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {[
-              { title: "IT Hardware: Repair vs Replace Guide 2026", url: "/solutions/repairs/repair-vs-replace-guide" },
+              { title: "IT Hardware: Repair vs Replace Guide 2027", url: "/solutions/repairs/repair-vs-replace-guide" },
             ].map((guide, i) => (
               <FadeIn key={i} delay={i * 0.1}>
                 <Link href={guide.url} className="block group bg-white rounded-xl p-6 border border-primary/10 hover:shadow-md hover:border-primary/30 transition-all">

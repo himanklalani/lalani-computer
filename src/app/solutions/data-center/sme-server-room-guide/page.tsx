@@ -2,33 +2,22 @@ import React from "react";
 import { Metadata } from "next";
 import { GuideLayout } from "@/components/ui/GuideLayout";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/solutions/data-center/sme-server-room-guide' },
-  title: 'How to Build an SME Server Room | Lalani Computers',
-  description: 'Expert advice on building secure, scalable server rooms with proper cooling and power management for SMEs.',
-  openGraph: {
-    title: 'How to Build an SME Server Room | Lalani Computers',
-    description: 'Expert advice on building secure, scalable server rooms with proper cooling and power management for SMEs.',
-    url: 'https://www.lalanicomputers.com/solutions/data-center/sme-server-room-guide',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'How to Build an SME Server Room | Lalani Computers',
-    description: 'Expert advice on building secure, scalable server rooms with proper cooling and power management for SMEs.',
-    images: ["https://www.lalanicomputers.com/logo.png"],
-  },
-};
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/data-center/sme-server-room-guide",
+  title: "How to Build an SME Server Room | Mumbai Guide",
+  description:
+    "Design a practical SME server room in India: rack sizing, precision cooling, online UPS runtime, structured cabling & fire-safety checks.",
+  type: "article",
+});
 
 export default function GuidePage() {
   return (
     <GuideLayout
       breadcrumbTopic="Server Room Guide"
       title="How to Build a Modern Server Room"
-      description="A server room is the beating heart of your business. If it overheats or loses power, everything stops. Here is how to build it right."
+      description="Practical power, cooling, rack, and cabling guidelines for reliable SME server rooms in Mumbai offices."
       introTitle="The 'Closet Server' Mistake"
       introParagraphs={[
         "Too many SMEs stuff their critical corporate servers into an unventilated storage closet. This is a ticking time bomb. High temperatures drastically reduce the lifespan of expensive hard drives, and a single power surge can wipe out months of data.",

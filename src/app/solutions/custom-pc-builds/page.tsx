@@ -11,9 +11,9 @@ import { FAQAccordion } from "@/components/ui/FAQAccordion";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/solutions/custom-pc-builds",
-  title: "Custom PC Build in Mumbai: Workstations & Gaming | Lalani",
+  title: "Custom PC & Workstation Build Mumbai | CAD, AI & Gaming",
   description:
-    "Custom PC builds in Mumbai for gaming, CAD/3D rendering, AI, and office teams. Genuine OEM parts, transparent BOM quote, 24-hr stress test & local warranty.",
+    "Custom PC & workstation builds in Mumbai for CAD, 3D rendering, AI GPU workloads & gaming. Genuine OEM parts, BOM quote & 24-hour stress testing.",
 });
 
 const deliverables = [
@@ -232,7 +232,7 @@ export default function CustomPCBuildsPage() {
             </div>
           </FadeIn>
           <FadeIn delay={0.1}>
-            <div className="overflow-x-auto bg-white rounded-2xl border border-primary/10 shadow-sm mb-14">
+            <div className="overflow-x-auto bg-white rounded-2xl border border-primary/10 shadow-sm">
               <table className="w-full text-left border-collapse min-w-[740px]">
                 <thead>
                   <tr className="bg-primary text-white text-sm">
@@ -258,6 +258,10 @@ export default function CustomPCBuildsPage() {
                 </tbody>
               </table>
             </div>
+            <p className="text-xs text-text-dark/65 mt-4 mb-12 text-center">
+              Prefer OEM-branded mobile or tower workstations? Compare Dell Precision, HP Z-Series, and Lenovo ThinkStation options on our{" "}
+              <Link href="/products/computing" className="text-primary font-medium hover:underline">Corporate Computing &amp; Workstations page</Link>.
+            </p>
           </FadeIn>
 
           <FadeIn delay={0.15}>
@@ -329,7 +333,8 @@ export default function CustomPCBuildsPage() {
           </FadeIn>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {[
-              { title: "2026 IT Hardware Buying Guide", url: "/solutions/custom-pc-builds/hardware-buying-guide" },
+              { title: "2027 IT Hardware Buying Guide", url: "/solutions/custom-pc-builds/hardware-buying-guide" },
+              { title: "Corporate Workstation & Dock Guide 2027", url: "/products/peripherals-power/workstation-buying-guide" },
             ].map((guide, i) => (
               <FadeIn key={i} delay={i * 0.1}>
                 <Link href={guide.url} className="block group bg-white rounded-xl p-6 border border-primary/10 hover:shadow-md hover:border-primary/30 transition-all">

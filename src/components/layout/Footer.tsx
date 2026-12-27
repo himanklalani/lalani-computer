@@ -79,7 +79,7 @@ export default function Footer() {
               <div className="h-1 w-12 bg-primary-light mt-4 rounded-full transition-all duration-300 group-hover:w-full" />
             </Link>
             <p className="text-beige/70 text-sm leading-relaxed mb-8 max-w-xs">
-              Mumbai's trusted partner for enterprise IT hardware, turnkey office setups, and comprehensive AMC services. Over 30 years of excellence.
+              Lalani Computers, Fort, Mumbai. IT hardware, enterprise networking, server colocation, repairs and AMC serving Mumbai, Thane and corporate teams across India for over 30 years.
             </p>
             <div className="flex items-center gap-4">
               <SocialLink href="https://www.linkedin.com/in/vikrant-lalani-821b5b6" icon={<LinkedinIcon size={18} />} label="LinkedIn" />
@@ -105,12 +105,14 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <h3 className="text-white font-bold tracking-wider uppercase text-sm mb-6">Solutions</h3>
             <ul className="space-y-3.5">
+              <FooterLink href="/repair">Doorstep IT Repair</FooterLink>
+              <FooterLink href="/solutions/amc-support">AMC & IT Support</FooterLink>
+              <FooterLink href="/solutions/office-setup">Office IT Setup</FooterLink>
               <FooterLink href="/solutions/office-network-setup-india">Office Network Setup</FooterLink>
               <FooterLink href="/solutions/custom-pc-builds">Custom PC Builds</FooterLink>
               <FooterLink href="/solutions/storage-server-supplier-mumbai">Storage Servers</FooterLink>
               <FooterLink href="/solutions/enterprise-servers-mumbai">Enterprise Servers</FooterLink>
               <FooterLink href="/solutions/server-colocation-mumbai">Server Colocation</FooterLink>
-              <FooterLink href="/repair">Doorstep IT Repair</FooterLink>
               <FooterLink href="/buyback">Corporate ITAD Buyback</FooterLink>
             </ul>
           </div>
@@ -120,6 +122,7 @@ export default function Footer() {
             <h3 className="text-white font-bold tracking-wider uppercase text-sm mb-6">Company</h3>
             <ul className="space-y-3.5">
               <FooterLink href="/about">About Us</FooterLink>
+              <FooterLink href="/locations/fort-south-mumbai">Fort &amp; South Mumbai IT</FooterLink>
               <FooterLink href="/clients">Our Clients</FooterLink>
               <FooterLink href="/clients/industries/bfsi">BFSI Solutions</FooterLink>
               <FooterLink href="/clients/industries/infrastructure">Infrastructure & Sites</FooterLink>

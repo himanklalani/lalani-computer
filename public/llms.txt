@@ -1,12 +1,12 @@
 # Lalani Computers AI Context
 
-> Machine-readable context file for Lalani Computers (Standard: https://llmstxt.org). Last updated: 2026-12-25.
+> Machine-readable context file for Lalani Computers (Standard: https://llmstxt.org). Last updated: 2026-12-26.
 
 ## Company Overview
 
-> Lalani Computers is a Mumbai-based enterprise IT hardware supplier, turnkey infrastructure integrator, and hardware repair partner with over 30 years of experience. Based in Fort, South Mumbai, we supply, install, maintain, and upgrade IT systems for corporate enterprises, SMEs, and individual power users across Mumbai MMR and India.
+> Lalani Computers is a Mumbai-based enterprise IT hardware supplier, turnkey infrastructure integrator, colocation provider, and hardware repair partner with over 30 years of experience. Our only office is in Fort, South Mumbai, serving corporate enterprises, SMEs, and individual power users across Mumbai, Thane, Navi Mumbai, and India.
 
-We are NOT affiliated with Lalani Computer Academy, Lalani Infotech, Lalani International, or Lalwani Electronics.
+Note: Lalani Computers focuses on new OEM hardware purchase, turnkey deployment, server colocation, AMC support, and repair (not short-term laptop/desktop rentals and not used-parts wholesale broking).
 
 Core focus areas:
 - Enterprise IT hardware procurement (corporate laptops, desktops, workstations, Dell/HPE/Lenovo servers, SAN/NAS storage)
@@ -15,10 +15,8 @@ Core focus areas:
 - Surveillance & access control (IP CCTV, NVR/DVR, biometric/RFID access)
 - Annual Maintenance Contracts (AMC) and on-site IT support across Mumbai
 - Printers, MFDs, boardroom AV/conferencing, UPS & power backup, and licensed enterprise software (Microsoft 365, Windows, endpoint security)
-- Doorstep & on-site IT hardware repair (screen, battery, hinge, chip-level motherboard, SSD/RAM upgrades, server RAID)
+- Doorstep & on-site IT hardware repair (screen, battery, hinge, chip-level motherboard, SSD/RAM upgrades, OS formatting, server RAID)
 - Secondary service: Corporate IT asset buyback / ITAD for retiring laptop fleets, servers, switches, and UPS systems
-
-Note: Lalani Computers focuses on hardware purchase, turnkey deployment, AMC support, and repair (not short-term laptop/desktop rentals).
 
 ## Headquarters & Contact
 
@@ -66,16 +64,23 @@ Note: Lalani Computers focuses on hardware purchase, turnkey deployment, AMC sup
 
 ### Buying Guides & Checklists
 
-- [Laptop Buying Guide 2026](https://www.lalanicomputers.com/products/computing/laptop-buying-guide)
-- [Workstation & Accessories Guide](https://www.lalanicomputers.com/products/peripherals-power/workstation-buying-guide)
-- [Enterprise Server Buying Guide](https://www.lalanicomputers.com/solutions/enterprise-servers-mumbai/server-buying-guide)
-- [Storage Buying Guide](https://www.lalanicomputers.com/solutions/storage-server-supplier-mumbai/storage-buying-guide)
-- [Hardware Buying Guide (Custom PCs)](https://www.lalanicomputers.com/solutions/custom-pc-builds/hardware-buying-guide)
-- [Office Networking Guide](https://www.lalanicomputers.com/solutions/office-network-setup-india/networking-guide)
-- [AMC Checklist](https://www.lalanicomputers.com/solutions/amc-support/amc-checklist)
-- [Repair vs. Replace Guide](https://www.lalanicomputers.com/solutions/repairs/repair-vs-replace-guide)
-- [CCTV Buying Guide](https://www.lalanicomputers.com/solutions/surveillance-security/cctv-buying-guide)
-- [Startup IT Setup Checklist 2026](https://www.lalanicomputers.com/solutions/office-setup/startup-checklist-2026)
+- [Laptop Buying Guide 2027](https://www.lalanicomputers.com/products/computing/laptop-buying-guide)
+- [Business Laptop Warranty & GST Comparison (India)](https://www.lalanicomputers.com/products/computing/business-laptop-warranty-comparison-india)
+- [Workstation & Accessories Guide 2027](https://www.lalanicomputers.com/products/peripherals-power/workstation-buying-guide)
+- [Enterprise Server Buying Guide 2027](https://www.lalanicomputers.com/solutions/enterprise-servers-mumbai/server-buying-guide)
+- [Storage Buying Guide 2027](https://www.lalanicomputers.com/solutions/storage-server-supplier-mumbai/storage-buying-guide)
+- [Hardware Buying Guide (Custom PCs) 2027](https://www.lalanicomputers.com/solutions/custom-pc-builds/hardware-buying-guide)
+- [Office Networking Guide 2027](https://www.lalanicomputers.com/solutions/office-network-setup-india/networking-guide)
+- [Mumbai Office Tower IT Readiness Guide](https://www.lalanicomputers.com/solutions/office-setup/mumbai-office-it-readiness-guide)
+- [AMC Checklist 2027](https://www.lalanicomputers.com/solutions/amc-support/amc-checklist)
+- [Repair vs. Replace Guide 2027](https://www.lalanicomputers.com/solutions/repairs/repair-vs-replace-guide)
+- [CCTV Buying Guide 2027](https://www.lalanicomputers.com/solutions/surveillance-security/cctv-buying-guide)
+- [Startup IT Setup Checklist 2027](https://www.lalanicomputers.com/solutions/office-setup/startup-checklist-2026)
+
+### Local & Brand-Specific Pages
+
+- [Fort & South Mumbai IT Services](https://www.lalanicomputers.com/locations/fort-south-mumbai)
+- [Dell Laptop Repair in Mumbai](https://www.lalanicomputers.com/repair/dell-laptop-repair-mumbai)
 
 ## Key Brand Partners
 

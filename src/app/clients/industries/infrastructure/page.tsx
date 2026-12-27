@@ -51,7 +51,7 @@ const siteKits = [
     name: "Sales Gallery / Experience Center Kit",
     icon: <HardHat className="w-6 h-6" />,
     contents: ["65\" 4K Interactive Display", "Media Player / Mini PC", "Ceiling-Mount Projector + Screen", "Structured Cabling (Floor + Ceiling)", "Wi-Fi 6 Access Point", "Visitor Management Tablet"],
-    useCase: "A polished, tech-forward experience for walk-in buyers. Digital walkthroughs, project videos, and seamless Wi-Fi for client presentations.",
+    useCase: "A polished, tech-forward experience for walk-in buyers. Digital walkthroughs, project videos, and reliable Wi-Fi for client presentations.",
   },
   {
     name: "Biometric & Access Control Kit",

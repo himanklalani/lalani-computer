@@ -44,23 +44,27 @@ export function GTMScript() {
         strategy="beforeInteractive"
         dangerouslySetInnerHTML={{
           __html: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            
-            // Set default consent to denied (Consent Mode V2 standard)
-            gtag('consent', 'default', {
-              'analytics_storage': 'denied',
-              'ad_storage': 'denied',
-              'ad_user_data': 'denied',
-              'ad_personalization': 'denied',
-              'wait_for_update': 500
-            });
-            
-            // Initialize GTM
-            dataLayer.push({
-              'gtm.start': new Date().getTime(), 
-              event: 'gtm.js'
-            });
+            (function () {
+              if (window.location.pathname.indexOf('/admin') === 0) return;
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){window.dataLayer.push(arguments);}
+              window.gtag = gtag;
+
+              // Set default consent to denied (Consent Mode V2 standard)
+              gtag('consent', 'default', {
+                'analytics_storage': 'denied',
+                'ad_storage': 'denied',
+                'ad_user_data': 'denied',
+                'ad_personalization': 'denied',
+                'wait_for_update': 500
+              });
+
+              // Initialize GTM
+              window.dataLayer.push({
+                'gtm.start': new Date().getTime(),
+                event: 'gtm.js'
+              });
+            })();
           `,
         }}
       />

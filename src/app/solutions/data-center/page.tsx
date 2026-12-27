@@ -38,6 +38,26 @@ const deliverables = [
 ];
 
 export default function DataCenterPage() {
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Data Center & Server Room Refresh in Mumbai",
+    "serviceType": "On-Premise Server Room Design, Rack/Tower Server Deployment, Cooling & UPS Integration",
+    "provider": { "@id": "https://www.lalanicomputers.com/#localbusiness" },
+    "areaServed": ["Mumbai", "Navi Mumbai", "Thane", "India"],
+    "url": "https://www.lalanicomputers.com/solutions/data-center",
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+      { "@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://www.lalanicomputers.com/solutions" },
+      { "@type": "ListItem", "position": 3, "name": "Data Center Refresh", "item": "https://www.lalanicomputers.com/solutions/data-center" },
+    ],
+  };
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -55,7 +75,7 @@ export default function DataCenterPage() {
         "name": "What brands of server racks and power systems do you supply?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "We deploy enterprise-grade infrastructure from APC by Schneider Electric and Vertiv to guarantee robust UPS power backup and smart rack management."
+          "text": "We deploy enterprise-grade infrastructure from APC by Schneider Electric and Vertiv for dependable UPS power backup and smart rack management."
         }
       },
       {
@@ -76,7 +96,7 @@ export default function DataCenterPage() {
     },
     {
       question: "What brands of server racks and power systems do you supply?",
-      answer: "We deploy enterprise-grade infrastructure from APC by Schneider Electric and Vertiv to guarantee robust UPS power backup and smart rack management."
+      answer: "We deploy enterprise-grade infrastructure from APC by Schneider Electric and Vertiv for dependable UPS power backup and smart rack management."
     },
     {
       question: "How much does it cost to build a small corporate server room?",
@@ -86,6 +106,14 @@ export default function DataCenterPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -167,17 +195,23 @@ export default function DataCenterPage() {
         </div>
       </Section>
 
-      {/* Internal Linking - Buyback */}
+      {/* Internal Linking: Maintenance, AMC & Guides */}
       <Section variant="light" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto text-center bg-white p-8 rounded-3xl border border-primary/10 shadow-sm">
           <FadeIn>
-            <Typography variant="h3" className="mb-4">Retiring Legacy Servers?</Typography>
+            <Typography variant="h3" className="mb-4">Keep Your Server Room Reliable After Handover</Typography>
             <Typography variant="lead" className="mb-6">
-              As part of your data center refresh, we offer fair-market IT Asset Buyback for your old servers and storage arrays, complete with NIST 800-88 compliant data wiping.
+              Combine new rack deployments with on-site server maintenance, structured AMC visits, and properly sized online UPS backup.
             </Typography>
-            <Link href="/buyback">
-              <Button variant="secondary" className="hover:bg-primary hover:text-white transition-colors">Explore IT Asset Buyback</Button>
-            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link href="/repair/servers"><Button>Server Maintenance &amp; Repair</Button></Link>
+              <Link href="/solutions/amc-support"><Button variant="secondary">Explore Corporate AMC</Button></Link>
+              <Link href="/products/peripherals-power"><Button variant="secondary">UPS &amp; Power Backup</Button></Link>
+            </div>
+            <p className="text-xs text-text-dark/65 mt-5">
+              Planning a full refresh and retiring older racks? See our{" "}
+              <Link href="/buyback/enterprise-servers-storage" className="text-primary font-medium hover:underline">corporate server buyback program</Link>.
+            </p>
           </FadeIn>
         </div>
       </Section>
@@ -200,7 +234,7 @@ export default function DataCenterPage() {
             <div className="p-8 md:p-12 bg-white border border-primary/10 shadow-lg rounded-2xl flex flex-col items-center text-center max-w-3xl mx-auto">
               <Typography variant="h2" className="mb-4">Ready for a Data Center Refresh?</Typography>
               <Typography variant="body" className="text-text-dark/80 mb-8 max-w-xl">
-                Share your requirements, and our engineers will design a robust server layout and provide a detailed BOM.
+                Share your requirements, and our engineers will plan your server room layout and provide an itemized BOM.
               </Typography>
               <a 
                 href={`https://wa.me/919323332850?text=${encodeURIComponent(`Hi, I am looking for a data center / server room setup. Can we discuss a quote?`)}`} 
@@ -228,6 +262,7 @@ export default function DataCenterPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {[
               { title: "How to Build an SME Server Room", url: "/solutions/data-center/sme-server-room-guide" },
+              { title: "Mumbai Office Tower IT Readiness Guide", url: "/solutions/office-setup/mumbai-office-it-readiness-guide" },
             ].map((guide, i) => (
               <FadeIn key={i} delay={i * 0.1}>
                 <Link href={guide.url} className="block group bg-white rounded-xl p-6 border border-primary/10 hover:shadow-md hover:border-primary/30 transition-all">

@@ -38,6 +38,26 @@ const deliverables = [
 ];
 
 export default function OfficeSetupPage() {
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Complete Office IT Setup in Mumbai",
+    "serviceType": "Turnkey Office IT Hardware Procurement, Structured Cabling & Deployment",
+    "provider": { "@id": "https://www.lalanicomputers.com/#localbusiness" },
+    "areaServed": ["Mumbai", "Navi Mumbai", "Thane", "India"],
+    "url": "https://www.lalanicomputers.com/solutions/office-setup"
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+      { "@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://www.lalanicomputers.com/solutions" },
+      { "@type": "ListItem", "position": 3, "name": "Office IT Setup", "item": "https://www.lalanicomputers.com/solutions/office-setup" }
+    ]
+  };
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -86,6 +106,14 @@ export default function OfficeSetupPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -167,17 +195,25 @@ export default function OfficeSetupPage() {
         </div>
       </Section>
 
-      {/* Internal Linking - Buyback */}
+      {/* Internal Linking: Network, Computing & AMC */}
       <Section variant="light" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto text-center bg-white p-8 rounded-3xl border border-primary/10 shadow-sm">
           <FadeIn>
-            <Typography variant="h3" className="mb-4">Closing an Old Branch?</Typography>
+            <Typography variant="h3" className="mb-4">Plan Cabling, Laptops &amp; Ongoing Support Together</Typography>
             <Typography variant="lead" className="mb-6">
-              Moving to a new office means retiring old hardware. We buy back your aging servers, laptops, and networking gear with secure data wiping.
+              Pair your new office rollout with structured Cat6/Wi-Fi design, bulk corporate laptops, and a preventative IT AMC contract after handover.
             </Typography>
-            <Link href="/solutions/it-asset-buyback">
-              <Button variant="secondary" className="hover:bg-primary hover:text-white transition-colors">Explore IT Asset Buyback</Button>
-            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link href="/solutions/office-network-setup-india">
+                <Button>Office Network Setup &amp; BOM</Button>
+              </Link>
+              <Link href="/products/computing">
+                <Button variant="secondary">Corporate Laptops</Button>
+              </Link>
+              <Link href="/solutions/amc-support">
+                <Button variant="secondary">Explore IT AMC</Button>
+              </Link>
+            </div>
           </FadeIn>
         </div>
       </Section>
@@ -200,7 +236,7 @@ export default function OfficeSetupPage() {
             <div className="p-8 md:p-12 bg-white border border-primary/10 shadow-lg rounded-2xl flex flex-col items-center text-center max-w-3xl mx-auto">
               <Typography variant="h2" className="mb-4">Ready for a New IT Setup?</Typography>
               <Typography variant="body" className="text-text-dark/80 mb-8 max-w-xl">
-                Share your requirements, and our team will design a robust layout and provide a detailed BOM.
+                Share your requirements, and our team will map out your office IT layout and provide an itemized BOM.
               </Typography>
               <a 
                 href={`https://wa.me/919323332850?text=${encodeURIComponent(`Hi, I am looking for a new office IT setup. Can we discuss a quote?`)}`} 
@@ -227,7 +263,10 @@ export default function OfficeSetupPage() {
           </FadeIn>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {[
-              { title: "2026 Startup IT Checklist", url: "/solutions/office-setup/startup-checklist-2026" },
+              { title: "Mumbai Office Tower IT Readiness Guide", url: "/solutions/office-setup/mumbai-office-it-readiness-guide" },
+              { title: "2027 Startup IT Checklist", url: "/solutions/office-setup/startup-checklist-2026" },
+              { title: "Office Networking Guide 2027", url: "/solutions/office-network-setup-india/networking-guide" },
+              { title: "Corporate Workstation & Dock Guide 2027", url: "/products/peripherals-power/workstation-buying-guide" },
             ].map((guide, i) => (
               <FadeIn key={i} delay={i * 0.1}>
                 <Link href={guide.url} className="block group bg-white rounded-xl p-6 border border-primary/10 hover:shadow-md hover:border-primary/30 transition-all">

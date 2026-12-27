@@ -7,46 +7,65 @@ import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import Image from "next/image";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/products/computing/best-laptops-under-50000' },
-  title: 'Best Laptops Under ₹50,000 (2026 Guide) | Lalani Computers',
-  description: 'Looking for a reliable work laptop on a budget? Expert review of the best corporate laptops under ₹50,000 including HP 255 G10, Lenovo V14, and Dell Inspiron.',
-  openGraph: {
-    title: 'Best Laptops Under ₹50,000 (2026 Guide) | Lalani Computers',
-    description: 'Looking for a reliable work laptop on a budget? Expert review of the best corporate laptops under ₹50,000 including HP 255 G10, Lenovo V14, and Dell Inspiron.',
-    url: 'https://www.lalanicomputers.com/products/computing/best-laptops-under-50000',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Best Laptops Under ₹50,000 (2026 Guide) | Lalani Computers',
-    description: 'Looking for a reliable work laptop on a budget? Expert review of the best corporate laptops under ₹50,000 including HP 255 G10, Lenovo V14, and Dell Inspiron.',
-    images: ["https://www.lalanicomputers.com/logo.png"],
-  },
-};
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/products/computing/best-laptops-under-50000",
+  title: "Best Business Laptops Under ₹50,000 (2027 Guide)",
+  description:
+    "Compare reliable office laptops under ₹50,000 from HP, Lenovo & Dell. See specs, RAM/SSD upgradeability, warranty notes & GST bulk quotes in Mumbai.",
+  type: "article",
+});
+
+const comparisonRows = [
+  { model: "HP 255 G10", bestFor: "Admin, sales & spreadsheet teams", highlights: "Anti-glare display, NVMe SSD boot speed, sturdy daily chassis" },
+  { model: "Lenovo V14 (Ryzen 3)", bestFor: "Budget field & startup teams", highlights: "Spill-resistant keyboard, built-in TPM security, compact 14-inch body" },
+  { model: "Dell DC15250", bestFor: "Accounting, Tally & finance desks", highlights: "15.6-inch screen, numeric keypad, ExpressCharge battery support" },
+];
 
 export default function BestLaptopsUnder50kPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Best Laptops Under ₹50,000 in India (2026 Guide)",
-    "description": metadata.description,
-    "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
-    "author": {
-      "@type": "Organization",
-      "name": "Lalani Computers IT Team"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Lalani Computers",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.lalanicomputers.com/icon.png"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Best Business Laptops Under ₹50,000 in India (2027 Guide)",
+        "description": "Compare reliable office laptops under ₹50,000 from HP, Lenovo & Dell. See specs, RAM/SSD upgradeability, warranty notes & GST bulk quotes in Mumbai.",
+        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        "author": { "@id": "https://www.lalanicomputers.com/#organization" },
+        "publisher": { "@id": "https://www.lalanicomputers.com/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+          { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.lalanicomputers.com/products" },
+          { "@type": "ListItem", "position": 3, "name": "Computing", "item": "https://www.lalanicomputers.com/products/computing" },
+          { "@type": "ListItem", "position": 4, "name": "Best Laptops Under ₹50,000", "item": "https://www.lalanicomputers.com/products/computing/best-laptops-under-50000" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I order 5 to 50 laptops under ₹50,000 with GST invoicing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Lalani Computers supplies single units and bulk office orders with GST tax invoices from our Fort, Mumbai office, subject to live model availability."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can RAM or SSD be upgraded before delivery?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. On models with open upgrade slots, we can expand RAM or NVMe SSD capacity before dispatch so teams receive ready-to-use machines."
+            }
+          }
+        ]
       }
-    }
+    ]
   };
 
   return (
@@ -73,10 +92,10 @@ export default function BestLaptopsUnder50kPage() {
           <FadeIn>
             <div className="mb-8">
               <Typography variant="h1" className="mb-6 leading-tight text-3xl md:text-4xl lg:text-5xl">
-                Best Laptops Under ₹50,000 in India (2026 Guide)
+                Best Business Laptops Under ₹50,000 in India (2027 Guide)
               </Typography>
               <Typography variant="lead" className="text-text-dark/80 text-xl">
-                Finding a fast, durable, and reliable laptop under ₹50,000 can be challenging. We test hundreds of machines for our corporate clients. Here are our top three picks that offer the best value for money.
+                For office teams under ₹50,000 per seat, prioritize anti-glare displays, fast NVMe SSD boot drives, TPM security, and easy RAM/SSD upgradeability over flashy consumer builds. Here are three practical HP, Lenovo, and Dell models we regularly supply for daily accounting, sales, and startup work.
               </Typography>
             </div>
           </FadeIn>
@@ -98,10 +117,35 @@ export default function BestLaptopsUnder50kPage() {
 
         <div className="max-w-3xl mx-auto px-4 md:px-6">
           <FadeIn delay={0.2}>
+            <div className="overflow-x-auto bg-white rounded-2xl border border-primary/10 shadow-sm mb-10">
+              <table className="w-full text-left border-collapse min-w-[600px]">
+                <thead>
+                  <tr className="bg-primary text-white text-sm">
+                    <th className="py-3.5 px-4 font-semibold">Model</th>
+                    <th className="py-3.5 px-4 font-semibold">Best For</th>
+                    <th className="py-3.5 px-4 font-semibold">Business Highlights</th>
+                    <th className="py-3.5 px-4 font-semibold">Quote</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-primary/10 text-sm text-text-dark/85">
+                  {comparisonRows.map((row) => (
+                    <tr key={row.model} className="hover:bg-warm-bg1/50 transition-colors">
+                      <td className="py-3.5 px-4 font-semibold text-primary whitespace-nowrap">{row.model}</td>
+                      <td className="py-3.5 px-4">{row.bestFor}</td>
+                      <td className="py-3.5 px-4">{row.highlights}</td>
+                      <td className="py-3.5 px-4 whitespace-nowrap">
+                        <Link href="/contact" className="text-primary font-semibold hover:underline">Get GST Quote</Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
             <div className="prose prose-lg prose-headings:text-text-dark prose-headings:font-heading prose-headings:font-bold prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:text-primary prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-p:text-text-dark/80 prose-p:leading-relaxed prose-p:mb-6 prose-strong:text-text-dark prose-ul:list-disc prose-ul:pl-6 prose-li:mb-2 prose-li:text-text-dark/80 max-w-none">
               
               <h2>1. HP 255 G10</h2>
-              <p>The <strong>HP 255 G10</strong> is a fantastic entry-level corporate machine. It features a robust chassis designed for everyday bumps and an anti-glare display that is perfect for long working hours. With ample RAM and fast NVMe storage, it boots up in seconds and handles massive Excel sheets without breaking a sweat.</p>
+              <p>The <strong>HP 255 G10</strong> is a practical entry-level corporate machine. It features a sturdy chassis designed for daily office bumps and an anti-glare display that helps during long working hours. With NVMe storage and expandable RAM, it boots quickly and handles heavy Excel sheets reliably.</p>
 
               <h2>2. Lenovo V14 (Ryzen 3)</h2>
               <p>Lenovo's V-series is legendary for business durability. The <strong>Lenovo V14 powered by AMD Ryzen 3</strong> brings incredible multi-tasking performance at this price point. The spill-resistant keyboard and built-in TPM (Trusted Platform Module) make it a secure choice for businesses looking to outfit their sales teams on a budget.</p>
@@ -129,6 +173,22 @@ export default function BestLaptopsUnder50kPage() {
                   Get Corporate Quote
                 </Button>
               </a>
+            </div>
+            <div className="mt-10 pt-8 border-t border-primary/10">
+              <Typography variant="h3" className="text-lg mb-4">Related Laptop Guides &amp; Services</Typography>
+              <div className="flex flex-wrap gap-3 text-sm font-medium">
+                <Link href="/products/computing" className="text-primary hover:underline">Corporate Laptops &amp; Desktops</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/best-laptops-under-60000" className="text-primary hover:underline">Under ₹60,000 Picks</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/best-laptops-under-75000" className="text-primary hover:underline">Under ₹75,000 Picks</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/laptop-buying-guide" className="text-primary hover:underline">Top 10 Buying Guide 2027</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/repair" className="text-primary hover:underline">SSD/RAM Upgrades &amp; Repair</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/solutions/amc-support" className="text-primary hover:underline">Corporate IT AMC</Link>
+              </div>
             </div>
           </FadeIn>
         </div>

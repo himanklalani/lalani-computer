@@ -2,42 +2,31 @@ import React from "react";
 import { Metadata } from "next";
 import { GuideLayout } from "@/components/ui/GuideLayout";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/solutions/custom-pc-builds/hardware-buying-guide' },
-  title: '2026 IT Hardware Buying Guide | Lalani Computers',
-  description: 'The ultimate hardware buying guide for workstations, gaming rigs, and high-performance desktops in 2026.',
-  openGraph: {
-    title: '2026 IT Hardware Buying Guide | Lalani Computers',
-    description: 'The ultimate hardware buying guide for workstations, gaming rigs, and high-performance desktops in 2026.',
-    url: 'https://www.lalanicomputers.com/solutions/custom-pc-builds/hardware-buying-guide',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: '2026 IT Hardware Buying Guide | Lalani Computers',
-    description: 'The ultimate hardware buying guide for workstations, gaming rigs, and high-performance desktops in 2026.',
-    images: ["https://www.lalanicomputers.com/logo.png"],
-  },
-};
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/custom-pc-builds/hardware-buying-guide",
+  title: "Workstation & PC Buying Guide India 2027 | Lalani",
+  description:
+    "Plan workstation & desktop specs for CAD, rendering, AI & office teams in 2027. CPU, GPU, RAM, NVMe, PSU & thermal checks without overpaying.",
+  type: "article",
+});
 
 export default function GuidePage() {
   return (
     <GuideLayout
       breadcrumbTopic="Hardware Buying Guide"
-      title="2026 IT Hardware Buying Guide"
-      description="Stop overpaying for pre-built bottlenecks. Here is how to select the right components for extreme performance workstations and gaming rigs."
-      introTitle="The Pre-Built Illusion"
+      title="2027 IT Hardware Buying Guide"
+      description="Select balanced CPUs, GPUs, memory, storage, and power supplies for workstations, office desktops, and gaming rigs."
+      introTitle="Why Component Balance Matters"
       introParagraphs={[
-        "Buying a branded pre-built desktop often means paying a premium for a logo while getting cheap motherboards, bare-minimum power supplies, and proprietary cases that make future upgrades impossible.",
-        "If you are doing 3D rendering, video editing, or heavy data modeling, you need a custom-built workstation."
+        "Many branded pre-built desktops pair a headline processor with limited power supplies, compact cooling, or proprietary motherboards that restrict future upgrades.",
+        "For CAD, 3D rendering, local AI workloads, or video editing, a properly sized custom workstation gives more usable performance and easier servicing."
       ]}
       sections={[
         {
           title: "The Processor (CPU) Battle",
-          intro: "The CPU is the brain. In 2026, the lines between consumer and workstation CPUs are blurred, but the rules remain the same:",
+          intro: "In 2027, consumer and workstation processors overlap more than before, but workload selection rules stay simple:",
           bullets: [
             {
               title: "For Gamers & Streamers",
@@ -69,7 +58,7 @@ export default function GuidePage() {
           bullets: [
             {
               title: "PCIe Gen 4.0/5.0 NVMe",
-              desc: "Ensure your OS and active project files are on blazing-fast NVMe drives with read speeds exceeding 7000 MB/s. This drastically reduces software load times and makes scrubbing through 4K timeline footage buttery smooth."
+              desc: "Keep your OS and active project files on PCIe Gen 4.0/5.0 NVMe drives rated up to 7,000 MB/s read speed. That cuts application load times and keeps 4K timeline scrubbing responsive."
             },
             {
               title: "Mass Storage",

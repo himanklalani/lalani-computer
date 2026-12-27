@@ -1,34 +1,23 @@
 import React from "react";
 import { Metadata } from "next";
+import Link from "next/link";
 import { GuideLayout } from "@/components/ui/GuideLayout";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/solutions/networking-wifi/wifi-setup-guide' },
-  title: 'Enterprise Wi-Fi Setup Guide | Lalani Computers',
-  description: 'Step-by-step guide to deploying secure, seamless, and high-density wireless networks using enterprise access points.',
-  openGraph: {
-    title: 'Enterprise Wi-Fi Setup Guide | Lalani Computers',
-    description: 'Step-by-step guide to deploying secure, seamless, and high-density wireless networks using enterprise access points.',
-    url: 'https://www.lalanicomputers.com/solutions/networking-wifi/wifi-setup-guide',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Enterprise Wi-Fi Setup Guide | Lalani Computers',
-    description: 'Step-by-step guide to deploying secure, seamless, and high-density wireless networks using enterprise access points.',
-    images: ["https://www.lalanicomputers.com/logo.png"],
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/networking-wifi/wifi-setup-guide",
+  title: "Enterprise Wi-Fi Setup Guide | Lalani Computers",
+  description:
+    "Plan high-density Wi-Fi 6/6E networks with RF heatmapping, PoE+ ceiling APs, guest VLAN isolation & smooth floor roaming across Mumbai offices.",
+  type: "article",
+});
 
 export default function GuidePage() {
   return (
     <GuideLayout
       breadcrumbTopic="Wi-Fi Setup Guide"
       title="Enterprise Wi-Fi Setup Guide"
-      description="Dead zones, dropped connections, and employees constantly asking for the Wi-Fi password. Here is how to engineer a flawless, invisible wireless network."
+      description="Fix dead zones, dropped calls, and unmanaged guest passwords with properly mapped enterprise Wi-Fi 6/6E access points."
       introTitle="The Consumer Router Myth"
       introParagraphs={[
         "Buying the most expensive 'gaming router' from a retail store and dropping it in the middle of a 5,000 sq ft office is a recipe for disaster. Consumer routers are designed to connect 10-15 devices in a house. When 50 employees walk in with laptops, smartphones, and smartwatches, the router gets overwhelmed, overheats, and drops packets."
@@ -43,8 +32,8 @@ export default function GuidePage() {
               desc: "Deploy PoE-powered APs (like Ubiquiti UniFi, Aruba, or Ruckus) on the ceiling. This provides a clear line of sight to devices, eliminating interference from desks and filing cabinets."
             },
             {
-              title: "Seamless Roaming",
-              desc: "With a managed controller, employees can walk from the conference room to the cafeteria while on a VoIP call, and their device will seamlessly hand off to the closest AP without a microsecond of disconnection."
+              title: "Controller-Managed Roaming",
+              desc: "With a managed controller, employees can walk from the conference room to the cafeteria on a VoIP call while their device hands off to the nearest AP without dropping the call."
             }
           ]
         },
@@ -77,11 +66,23 @@ export default function GuidePage() {
           ]
         }
       ]}
-      conclusionTitle="Unleash Your Workforce"
+      conclusionTitle="Build Reliable Office Wi-Fi"
       conclusionParagraphs={[
-        "A properly engineered Wi-Fi network feels like magic. It's fast, everywhere, and completely secure."
+        "A properly mapped Wi-Fi deployment stays fast, quiet, and separated by VLAN for staff and guests.",
+        (
+          <span key="wifi-hub-links">
+            Explore our{" "}
+            <Link href="/solutions/networking-wifi" className="text-primary font-semibold underline underline-offset-2 hover:opacity-80">
+              Enterprise Wi-Fi &amp; Managed WLAN service
+            </Link>{" "}
+            or draft access-point and PoE+ switch quantities in the{" "}
+            <Link href="/solutions/office-network-setup-india#bom-estimator" className="text-primary font-semibold underline underline-offset-2 hover:opacity-80">
+              Office Network BOM Estimator
+            </Link>.
+          </span>
+        )
       ]}
-      ctaTitle="Ready for Flawless Wi-Fi?"
+      ctaTitle="Need a Wi-Fi Site Survey?"
       ctaDescription="Send us your floor plan. Our wireless architects will run a predictive heatmap and provide a customized AP layout and quotation."
       ctaButtonText="Request a Heatmap Survey"
       ctaWhatsAppMessage="Hi Lalani Computers, we need to upgrade our office Wi-Fi. Can we arrange a heatmapping and consultation?"

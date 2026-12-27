@@ -37,7 +37,7 @@ export default function AboutPage() {
         "name": "Lalani Computers",
         "alternateName": "Lalani Computers Fort Mumbai",
         "url": "https://www.lalanicomputers.com",
-        "disambiguatingDescription": "Independent B2B and retail IT hardware supplier and systems integrator located at 59, Janmabhoomi Marg, Janmabhoomi Bhavan, Kala Ghoda, Fort, Mumbai 400001. Not affiliated with Lalani Computer Academy, Lalani Infotech, Lalani International, or Lalwani Electronics.",
+        "disambiguatingDescription": "Independent B2B and retail IT hardware supplier, systems integrator, repair specialist, and AMC provider located at 59, Janmabhoomi Marg, Janmabhoomi Bhavan, Kala Ghoda, Fort, Mumbai 400001. Our only office is in Fort, Mumbai. Not affiliated with Lalani Computer Academy, Lalani Infotech Ltd, Lalani Infotech Chandni Chowk (Kolkata), Lalani International, Lalani E Tech City, Lalani Innovations Pvt Ltd, or Lalwani Electronics.",
         "founder": {
           "@type": "Person",
           "name": "Khemchand Lalani"
@@ -210,7 +210,7 @@ export default function AboutPage() {
                 <strong>Lalani Computers</strong> is an independent B2B and retail IT hardware supplier and systems integrator headquartered at <strong>59, Janmabhoomi Marg, Janmabhoomi Bhavan, Kala Ghoda, Fort, Mumbai, Maharashtra 400001</strong>. Our official website is <Link href="/" className="text-primary hover:underline font-medium">www.lalanicomputers.com</Link>.
               </Typography>
               <Typography variant="small" className="text-text-dark/70 leading-relaxed">
-                For clarity: Lalani Computers (Fort, Mumbai) is <strong>not affiliated with</strong> Lalani Computer Academy, Lalani Infotech, Lalani International, or Lalwani Electronics. For verified inquiries, quotes, or service requests, please reach us directly via our <Link href="/contact" className="text-primary hover:underline font-medium">Contact page</Link> or +91 93233 32850.
+                For clarity: our only office is in <Link href="/locations/fort-south-mumbai" className="text-primary hover:underline font-medium">Fort, South Mumbai</Link>. Lalani Computers is <strong>not affiliated with</strong> Lalani Computer Academy, Lalani Infotech Ltd, Lalani Infotech Chandni Chowk (Kolkata), Lalani International, Lalani E Tech City, Lalani Innovations Pvt Ltd, or Lalwani Electronics. For verified inquiries, quotes, or service requests, please reach us directly via our <Link href="/contact" className="text-primary hover:underline font-medium">Contact page</Link> or +91 93233 32850.
               </Typography>
             </div>
           </FadeIn>

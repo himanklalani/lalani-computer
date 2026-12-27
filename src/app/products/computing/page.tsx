@@ -8,26 +8,14 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/products/computing' },
-  title: 'Corporate Laptops & Desktops | IT Hardware Supplier Mumbai',
-  description: 'Bulk procurement of corporate laptops, business desktops, and heavy-duty workstations from HP, Dell, Lenovo, and Apple in Mumbai.',
-  openGraph: {
-    title: 'Corporate Laptops & Desktops | IT Hardware Supplier Mumbai',
-    description: 'Bulk procurement of corporate laptops, business desktops, and heavy-duty workstations from HP, Dell, Lenovo, and Apple in Mumbai.',
-    url: 'https://www.lalanicomputers.com/products/computing',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Corporate Laptops & Desktops | IT Hardware Supplier Mumbai',
-    description: 'Bulk procurement of corporate laptops, business desktops, and heavy-duty workstations from HP, Dell, Lenovo, and Apple in Mumbai.',
-    images: ["https://www.lalanicomputers.com/logo.png"],
-  },
-};
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/products/computing",
+  title: "Corporate Laptop Dealer India | Bulk Laptops Mumbai",
+  description:
+    "Bulk corporate laptops & desktops from Dell, HP, Lenovo & Apple in Mumbai and across India. GST invoicing, OS pre-imaging, ready stock & AMC support.",
+});
 
 const computingTypes = [
   {
@@ -62,6 +50,13 @@ const computingTypes = [
   },
 ];
 
+
+const roleSizingRows = [
+  { role: "Sales, Admin & Operations", series: "Dell Latitude / HP ProBook / Lenovo V or ThinkBook", profile: "Core i5 or Ryzen 5, 16GB RAM, 512GB NVMe SSD", dispatch: "Ready-stock Mumbai dispatch" },
+  { role: "Finance, Legal & Analytics", series: "Lenovo ThinkPad E/L / HP EliteBook / Dell Latitude", profile: "Core i5/i7, 16GB to 32GB RAM, numeric keypad option", dispatch: "Bulk PO & GST invoice" },
+  { role: "Software Dev & Product", series: "ThinkPad T/P / MacBook Pro / Dell Latitude 7000", profile: "Core i7 / Ryzen 7 / Apple M-series, 16GB to 32GB+ RAM", dispatch: "OS pre-imaging available" },
+  { role: "CAD, 3D Rendering & AI", series: "Dell Precision / HP ZBook / Lenovo ThinkStation", profile: "ISV-certified RTX GPU, 32GB to 128GB RAM, dual NVMe", dispatch: "Custom BTO or tower build" },
+];
 
 const fleetCapabilities = [
   {
@@ -167,6 +162,30 @@ export default function ComputingPage() {
       },
       {
         "@type": "Question",
+        "name": "Where can a small business buy laptops in bulk with GST invoicing in India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Lalani Computers supplies single units and bulk corporate laptop batches from Fort, Mumbai with compliant 18% GST tax invoices, HSN 8471 billing, and PO procurement support for startups, SMEs, and enterprise teams across India."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which business laptop brands offer strong corporate service networks in India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dell (ProSupport), Lenovo (ThinkPad Premier Support), and HP (Care Pack) offer wide commercial on-site service networks across Indian metros and Tier-2 cities, while Apple provides AppleCare coverage for MacBook fleets."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How fast can you dispatch 20 to 50 laptops versus custom BTO configurations?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Standard stocked commercial configurations from Dell, HP, and Lenovo can typically dispatch from Fort, Mumbai within 24 to 48 hours for urgent 20 to 50 unit rollouts. Custom build-to-order (BTO) specs such as high-memory workstations or factory pre-configured models follow OEM lead times, which we confirm in your GST quotation."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Can I buy a single laptop for personal or home-office use?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -188,6 +207,18 @@ export default function ComputingPage() {
     {
       question: "What is the cost of buying corporate laptops in bulk?",
       answer: <>Volume pricing depends entirely on processor specifications, RAM, and total quantity. As authorized OEM partners, we offer deep discounts over retail pricing. <Link href="/contact" className="text-primary hover:underline font-medium">Request a custom bulk quotation.</Link></>
+    },
+    {
+      question: "Where can a small business buy laptops in bulk with GST invoicing in India?",
+      answer: "Lalani Computers supplies single units and bulk corporate laptop batches from Fort, Mumbai with compliant 18% GST tax invoices, HSN 8471 billing, and PO procurement support for startups, SMEs, and enterprise teams across India."
+    },
+    {
+      question: "Which business laptop brands offer strong corporate service networks in India?",
+      answer: "Dell (ProSupport), Lenovo (ThinkPad Premier Support), and HP (Care Pack) offer wide commercial on-site service networks across Indian metros and Tier-2 cities, while Apple provides AppleCare coverage for MacBook fleets."
+    },
+    {
+      question: "How fast can you dispatch 20 to 50 laptops versus custom BTO configurations?",
+      answer: "Standard stocked commercial configurations from Dell, HP, and Lenovo can typically dispatch from Fort, Mumbai within 24 to 48 hours for urgent 20 to 50 unit rollouts. Custom build-to-order (BTO) specs such as high-memory workstations or factory pre-configured models follow OEM lead times, which we confirm in your GST quotation."
     },
     {
       question: "Can I buy a single laptop for personal or home-office use?",
@@ -224,7 +255,7 @@ export default function ComputingPage() {
           <FadeIn>
             <Typography variant="h1" className="mb-6">Corporate & Professional Computing Solutions</Typography>
             <Typography variant="lead">
-              Empower your workforce with reliable, business-grade computing. Whether you are an individual professional buying a single workstation or an IT manager planning a massive BPO desktop rollout, Lalani Computers is Mumbai's premier procurement partner.
+              Source business laptops, desktops, and workstations built for daily office reliability. Whether you need a single system or a staged corporate rollout, Lalani Computers supplies Dell, HP, Lenovo, and Apple hardware from Fort, Mumbai with GST invoicing across India.
             </Typography>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/contact"><Button size="lg">Request Bulk Pricing</Button></Link>
@@ -312,10 +343,34 @@ export default function ComputingPage() {
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <div className="text-center max-w-3xl mx-auto mb-10">
-              <Typography variant="h2" className="mb-4">Corporate Fleet Procurement Capabilities</Typography>
-              <Typography variant="lead">
-                Structured laptop and desktop rollouts built for IT managers, procurement heads, and finance teams across Mumbai and India.
+              <Typography variant="h2" className="mb-4">Bulk GST Billing &amp; Role-Based Laptop Sizing</Typography>
+              <Typography variant="body" className="text-text-dark/85 leading-relaxed mb-4">
+                Companies ordering corporate laptops from Lalani Computers receive compliant 18% GST tax invoices billed under HSN 8471, itemized serial sheets for asset registers, and optional Windows Pro pre-imaging before dispatch. Dell ProSupport, Lenovo Premier Support, HP Care Pack, and AppleCare coverage are matched to each role before purchase orders are raised.
               </Typography>
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.05}>
+            <div className="overflow-x-auto bg-white rounded-2xl border border-primary/10 shadow-sm mb-12">
+              <table className="w-full text-left border-collapse min-w-[700px]">
+                <thead>
+                  <tr className="bg-primary text-white text-sm">
+                    <th className="py-4 px-5 font-semibold">Team Role</th>
+                    <th className="py-4 px-5 font-semibold">Typical Commercial Series</th>
+                    <th className="py-4 px-5 font-semibold">Recommended Spec Profile</th>
+                    <th className="py-4 px-5 font-semibold">Fulfillment</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-primary/10 text-sm text-text-dark/85">
+                  {roleSizingRows.map((row) => (
+                    <tr key={row.role} className="hover:bg-warm-bg1/60 transition-colors">
+                      <td className="py-4 px-5 font-semibold text-primary whitespace-nowrap">{row.role}</td>
+                      <td className="py-4 px-5">{row.series}</td>
+                      <td className="py-4 px-5">{row.profile}</td>
+                      <td className="py-4 px-5 font-medium whitespace-nowrap">{row.dispatch}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </FadeIn>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -333,9 +388,12 @@ export default function ComputingPage() {
               </FadeIn>
             ))}
           </div>
-          <div className="text-center mt-8">
-            <Link href="/contact" className="text-sm font-semibold text-primary hover:underline">
+          <div className="text-center mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold">
+            <Link href="/contact" className="text-primary hover:underline">
               Share your model list or headcount for a GST bulk quote
+            </Link>
+            <Link href="/products/computing/business-laptop-warranty-comparison-india" className="text-primary hover:underline">
+              Compare OEM Commercial Warranties &amp; GST ITC
             </Link>
           </div>
         </div>
@@ -455,28 +513,31 @@ export default function ComputingPage() {
               </div>
             </div>
 
-            {/* Card 2: Corporate IT Fleet Buyback */}
+            {/* Card 2: Corporate IT AMC */}
             <div className="bg-white p-8 rounded-2xl border border-primary/10 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4 border border-emerald-100">
-                  <RefreshCw className="w-6 h-6" />
+                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+                  <ShieldCheck className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-heading font-bold text-text-dark mb-2">
-                  Corporate Laptop Fleet Buyback
+                  Annual Maintenance Contracts (AMC)
                 </h3>
                 <p className="text-sm text-text-dark/80 leading-relaxed mb-6">
-                  Upgrading your company workforce? Convert retired batches of 10 to 500+ Dell, HP, Lenovo, or Apple laptops into working capital with <strong>instant RTGS payment</strong> and compliant data wiping.
+                  Keep corporate laptops, desktops, servers, and office LAN running reliably with scheduled preventative maintenance and on-site Mumbai support under one contract.
                 </p>
               </div>
               <div>
-                <Link href="/buyback/corporate-it-fleets">
+                <Link href="/solutions/amc-support">
                   <Button className="w-full sm:w-auto bg-primary text-white hover:bg-primary-dark">
-                    Get Buyback Valuation
+                    Explore Corporate AMC
                   </Button>
                 </Link>
               </div>
             </div>
           </div>
+          <p className="text-xs text-text-dark/65 text-center mt-6">
+            Need custom GPU towers instead of branded laptops? Explore <Link href="/solutions/custom-pc-builds" className="text-primary font-medium hover:underline">Custom PC &amp; Workstation Builds in Mumbai</Link>. Running Dell Latitude or Precision fleets? See <Link href="/repair/dell-laptop-repair-mumbai" className="text-primary font-medium hover:underline">Dell laptop repair in Mumbai</Link>. Retiring older fleets? See <Link href="/buyback/corporate-it-fleets" className="text-primary font-medium hover:underline">corporate laptop buyback</Link>.
+          </p>
         </div>
       </Section>
 
@@ -497,7 +558,7 @@ export default function ComputingPage() {
           <FadeIn>
             <Typography variant="h2" className="text-center mb-4">Latest Buying Guides</Typography>
             <Typography variant="lead" className="text-center mb-12 max-w-2xl mx-auto">
-              Not sure which machines fit your budget? Check out our latest expert recommendations for 2026.
+              Not sure which machines fit your budget? Check out our latest recommendations for 2027.
             </Typography>
           </FadeIn>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -507,6 +568,7 @@ export default function ComputingPage() {
               { title: "Best Laptops Under ₹75,000", url: "/products/computing/best-laptops-under-75000" },
               { title: "Top 10 Laptop Buying Guide", url: "/products/computing/laptop-buying-guide" },
               { title: "Leasing vs. Buying Laptops", url: "/products/computing/leasing-vs-buying-corporate-laptops" },
+              { title: "OEM Laptop Warranty & GST Guide", url: "/products/computing/business-laptop-warranty-comparison-india" },
             ].map((guide, i) => (
               <FadeIn key={i} delay={i * 0.1}>
                 <Link href={guide.url} className="block group bg-white rounded-xl p-6 border border-primary/10 hover:shadow-md hover:border-primary/30 transition-all">

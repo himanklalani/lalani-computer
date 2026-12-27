@@ -6,46 +6,65 @@ import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import Image from "next/image";
 import { CheckCircle2, XCircle } from "lucide-react";
+import { FAQAccordion } from "@/components/ui/FAQAccordion";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/products/computing/leasing-vs-buying-corporate-laptops' },
-  title: 'Leasing vs Buying Corporate Laptops | Lalani Computers',
-  description: 'Should your business buy corporate laptops outright or lease them? We break down TCO, tax benefits, and maintenance factors for Indian enterprises.',
-  openGraph: {
-    title: 'Leasing vs Buying Corporate Laptops | Lalani Computers',
-    description: 'Should your business buy corporate laptops outright or lease them? We break down TCO, tax benefits, and maintenance factors for Indian enterprises.',
-    url: 'https://www.lalanicomputers.com/products/computing/leasing-vs-buying-corporate-laptops',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Leasing vs Buying Corporate Laptops | Lalani Computers',
-    description: 'Should your business buy corporate laptops outright or lease them? We break down TCO, tax benefits, and maintenance factors for Indian enterprises.',
-    images: ["https://www.lalanicomputers.com/logo.png"],
-  },
-};
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/products/computing/leasing-vs-buying-corporate-laptops",
+  title: "Leasing vs Buying Corporate Laptops India (2027)",
+  description:
+    "Compare buying corporate laptops outright vs leasing in India: TCO, depreciation, GST input credit, ownership & AMC flexibility for growing teams.",
+  type: "article",
+});
 
 export default function LeasingVsBuyingPage() {
+  const faqs = [
+    {
+      question: "Does Lalani Computers offer short-term laptop leasing or rentals?",
+      answer: "No. Lalani Computers focuses on outright new hardware sales with GST invoicing so companies own their devices outright and avoid recurring rental markups or return penalties."
+    },
+    {
+      question: "How does GST input credit work when buying corporate laptops outright?",
+      answer: "Eligible GST-registered Indian businesses can generally claim 18% GST Input Tax Credit against a compliant HSN 8471 tax invoice carrying their company GSTIN, alongside balance-sheet depreciation per accounting rules."
+    },
+    {
+      question: "When does buying outright beat leasing over a 3 to 4 year cycle?",
+      answer: "Once a company keeps business laptops for 3 to 4 years, outright purchase usually costs less overall than cumulative monthly lease payments and preserves freedom to upgrade RAM/SSD, reassign machines, or recover resale value at refresh time."
+    }
+  ];
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": metadata.title,
-    "description": metadata.description,
-    "author": {
-      "@type": "Organization",
-      "name": "Lalani Computers"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Lalani Computers",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.lalanicomputers.com/icon.png"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Leasing vs. Buying Corporate Laptops in India: 2027 Cost Comparison",
+        "description": "Compare buying corporate laptops outright vs leasing in India: TCO, depreciation, GST input credit, ownership & AMC flexibility for growing teams.",
+        "author": { "@id": "https://www.lalanicomputers.com/#organization" },
+        "publisher": { "@id": "https://www.lalanicomputers.com/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+          { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.lalanicomputers.com/products" },
+          { "@type": "ListItem", "position": 3, "name": "Computing", "item": "https://www.lalanicomputers.com/products/computing" },
+          { "@type": "ListItem", "position": 4, "name": "Leasing vs Buying", "item": "https://www.lalanicomputers.com/products/computing/leasing-vs-buying-corporate-laptops" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqs.map((f) => ({
+          "@type": "Question",
+          "name": f.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": f.answer
+          }
+        }))
       }
-    }
+    ]
   };
 
   return (
@@ -72,7 +91,7 @@ export default function LeasingVsBuyingPage() {
           <FadeIn>
             <div className="mb-8">
               <Typography variant="h1" className="mb-6 leading-tight text-3xl md:text-4xl lg:text-5xl">
-                Leasing vs. Buying Corporate Laptops in India: A 2026 Cost Comparison
+                Leasing vs. Buying Corporate Laptops in India: A 2027 Cost Comparison
               </Typography>
               <Typography variant="lead" className="text-text-dark/80 text-xl">
                 When deploying a fleet of laptops for a growing workforce, should your business buy outright or lease? We break down the true Total Cost of Ownership (TCO), tax benefits, and maintenance factors so your procurement team can make the most profitable decision.
@@ -140,8 +159,8 @@ export default function LeasingVsBuyingPage() {
               </div>
 
               <h2>Why Buying Outright from Lalani Computers Wins</h2>
-              <p>At Lalani Computers, we do not lock our clients into restrictive, high-interest leasing contracts. Whether you are purchasing a single premium laptop for retail use, or buying in bulk for your enterprise (Capex), we provide unmatched outright purchase pricing. This allows you to claim maximum depreciation benefits while maintaining 100% ownership of your hardware assets.</p>
-              <p>When you buy your devices from us, there are no hidden end-of-term return fees. For corporate clients, we handle the heavy lifting: custom OS imaging, precise asset tagging, physical deployment, and comprehensive Annual Maintenance Contracts (AMC) across Mumbai.</p>
+              <p>At Lalani Computers, we do not lock our clients into restrictive, high-interest leasing contracts. Whether you are purchasing a single laptop for personal work or buying in bulk for an enterprise rollout, outright purchase keeps full asset ownership on your balance sheet so your finance team can claim depreciation and 18% GST input credit.</p>
+              <p>There are no end-of-term return fees or condition penalties. For corporate teams, we handle custom OS imaging, serial-number asset tagging, physical deployment, and annual maintenance contracts (AMC) from our Fort, Mumbai office.</p>
               
             </div>
             
@@ -160,6 +179,23 @@ export default function LeasingVsBuyingPage() {
                   Get Pricing on WhatsApp
                 </Button>
               </a>
+            </div>
+            <div className="mt-12 pt-8 border-t border-primary/10">
+              <Typography variant="h2" className="text-2xl mb-6 text-center">Frequently Asked Questions</Typography>
+              <FAQAccordion items={faqs} />
+            </div>
+
+            <div className="mt-10 pt-8 border-t border-primary/10">
+              <Typography variant="h3" className="text-lg mb-4">Related Procurement Guides</Typography>
+              <div className="flex flex-wrap gap-3 text-sm font-medium">
+                <Link href="/products/computing" className="text-primary hover:underline">Corporate Laptops &amp; Desktops</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/business-laptop-warranty-comparison-india" className="text-primary hover:underline">OEM Warranty &amp; GST ITC Guide</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/solutions/amc-support" className="text-primary hover:underline">Corporate IT AMC</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/solutions/repairs/repair-vs-replace-guide" className="text-primary hover:underline">Repair vs. Replace Guide</Link>
+              </div>
             </div>
           </FadeIn>
         </div>

@@ -174,7 +174,7 @@ export default function SoftwarePage() {
         <FadeIn>
           <Typography variant="h2" className="text-center mb-4">Our Software Portfolio</Typography>
           <Typography variant="lead" className="text-center mb-12 max-w-2xl mx-auto">
-            Navigate the complexities of enterprise licensing with our authorized procurement specialists.
+            Handle enterprise software licensing and renewals cleanly with authorized procurement support.
           </Typography>
         </FadeIn>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
@@ -264,7 +264,7 @@ export default function SoftwarePage() {
                 </div>
                 <div>
                   <Typography variant="h3" className="text-white text-lg mb-1">Migration Assistance</Typography>
-                  <Typography variant="small" className="text-beige/75">Seamless deployment assistance and secure data migration for platforms like Microsoft 365.</Typography>
+                  <Typography variant="small" className="text-beige/75">Guided deployment assistance and secure data migration for platforms like Microsoft 365.</Typography>
                 </div>
               </div>
             </FadeIn>

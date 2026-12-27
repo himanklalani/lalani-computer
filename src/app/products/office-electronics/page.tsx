@@ -11,9 +11,9 @@ import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/products/office-electronics",
-  title: "Office Electronics & Printers Mumbai | Lalani Computers",
+  title: "Office Electronics Supplier Mumbai | Printers & AV",
   description:
-    "Enterprise laser printers, MFDs, projectors, EPABX telecom, and boardroom video conferencing systems supplied and supported in Mumbai.",
+    "Commercial laser printers, MFDs, projectors, EPABX telecom & boardroom video conferencing supplied, installed & supported under AMC in Mumbai.",
 });
 
 const electronicTypes = [
@@ -54,7 +54,7 @@ const faqs = [
   },
   {
     question: "Can you integrate IP-PBX telecom systems with our existing IT network?",
-    answer: "Yes, we specialize in deploying scalable IP-PBX and VoIP telephony systems from Matrix, Panasonic, and Grandstream that seamlessly integrate into your current network infrastructure."
+    answer: "Yes, we deploy scalable IP-PBX and VoIP telephony systems from Matrix, Panasonic, and Grandstream that integrate directly into your current office LAN infrastructure."
   },
   {
     question: "Do you arrange on-site demonstrations for high-end projectors?",
@@ -80,7 +80,7 @@ export default function OfficeElectronicsPage() {
       },
       {
         "@type": "OfferCatalog",
-        "name": "Office Electronics & Printers Mumbai",
+        "name": "Office Electronics Supplier Mumbai",
         "itemListElement": electronicTypes.map((e) => ({
           "@type": "Offer",
           "itemOffered": {
@@ -89,6 +89,14 @@ export default function OfficeElectronicsPage() {
             "brand": { "@type": "Brand", "name": e.brands },
           },
         })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+          { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.lalanicomputers.com/products" },
+          { "@type": "ListItem", "position": 3, "name": "Office Electronics", "item": "https://www.lalanicomputers.com/products/office-electronics" },
+        ],
       },
     ],
   };
@@ -226,7 +234,7 @@ export default function OfficeElectronicsPage() {
                 </div>
                 <div>
                   <Typography variant="h3" className="text-white text-lg mb-1">Network Integration</Typography>
-                  <Typography variant="small" className="text-beige/75">Seamless integration of smart electronics and IP phones with your existing IT network.</Typography>
+                  <Typography variant="small" className="text-beige/75">Direct integration of office electronics and IP phones with your existing IT network.</Typography>
                 </div>
               </div>
             </FadeIn>
@@ -245,17 +253,23 @@ export default function OfficeElectronicsPage() {
         </div>
       </Section>
 
-      {/* Internal Linking - Buyback */}
+      {/* Internal Linking: Office Setup, AMC, Computing & Subtle Buyback */}
       <Section variant="light" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto text-center bg-white p-8 rounded-3xl border border-primary/10 shadow-sm">
           <FadeIn>
-            <Typography variant="h3" className="mb-4">Retiring Old IT Equipment?</Typography>
+            <Typography variant="h3" className="mb-4">Outfit &amp; Maintain Your Workspace Together</Typography>
             <Typography variant="lead" className="mb-6">
-              When upgrading your office electronics, don't let old IT assets become a liability. We offer secure buyback and responsible e-waste disposal.
+              Pair commercial printers, MFDs, projectors, and EPABX systems with complete office IT planning, corporate laptops, and annual maintenance coverage.
             </Typography>
-            <Link href="/solutions/it-asset-buyback">
-              <Button variant="secondary" className="hover:bg-primary hover:text-white transition-colors">Explore IT Asset Buyback</Button>
-            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link href="/solutions/office-setup"><Button>Complete Office IT Setup</Button></Link>
+              <Link href="/solutions/amc-support"><Button variant="secondary">Printer &amp; Office AMC</Button></Link>
+              <Link href="/products/computing"><Button variant="secondary">Corporate Laptops</Button></Link>
+            </div>
+            <p className="text-xs text-text-dark/65 mt-5">
+              Replacing retired office IT equipment? See our{" "}
+              <Link href="/solutions/it-asset-buyback" className="text-primary font-medium hover:underline">corporate IT asset buyback page</Link>.
+            </p>
           </FadeIn>
         </div>
       </Section>

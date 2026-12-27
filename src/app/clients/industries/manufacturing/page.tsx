@@ -10,10 +10,10 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   alternates: { canonical: 'https://www.lalanicomputers.com/clients/industries/manufacturing' },
   title: 'Factory IT Hardware & Networking Mumbai | Lalani Computers',
-  description: 'Industrial PCs, factory-floor Wi-Fi networking, and robust IT setups designed for manufacturing plants and warehouses across India.',
+  description: 'Industrial PCs, factory-floor Wi-Fi networking, and dependable IT setups designed for manufacturing plants and warehouses across India.',
   openGraph: {
     title: 'Factory IT Hardware & Networking Mumbai | Lalani Computers',
-    description: 'Industrial PCs, factory-floor Wi-Fi networking, and robust IT setups designed for manufacturing plants and warehouses across India.',
+    description: 'Industrial PCs, factory-floor Wi-Fi networking, and dependable IT setups designed for manufacturing plants and warehouses across India.',
     url: 'https://www.lalanicomputers.com/clients/industries/manufacturing',
     siteName: 'Lalani Computers',
     locale: 'en_IN',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Factory IT Hardware & Networking Mumbai | Lalani Computers',
-    description: 'Industrial PCs, factory-floor Wi-Fi networking, and robust IT setups designed for manufacturing plants and warehouses across India.',
+    description: 'Industrial PCs, factory-floor Wi-Fi networking, and dependable IT setups designed for manufacturing plants and warehouses across India.',
     images: ["https://www.lalanicomputers.com/logo.png"],
   },
 };
@@ -85,7 +85,7 @@ export default function ManufacturingPage() {
               "@type": "City",
               "name": "Mumbai"
             },
-            "description": "Industrial PCs, factory-floor Wi-Fi networking, and robust IT setups designed for manufacturing plants and warehouses across India."
+            "description": "Industrial PCs, factory-floor Wi-Fi networking, and dependable IT setups designed for manufacturing plants and warehouses across India."
           })
         }}
       />

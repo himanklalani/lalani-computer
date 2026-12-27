@@ -3,7 +3,7 @@ import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { Button } from "@/components/ui/Button";
-import { CheckCircle2, Server, Database, Activity, HardDrive, ShieldCheck, LineChart, Truck, Wrench, Settings, Briefcase, RefreshCw } from "lucide-react";
+import { CheckCircle2, Server, Database, Activity, HardDrive, ShieldCheck, LineChart, Truck, Wrench, Settings, Briefcase } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
@@ -32,7 +32,7 @@ const serverTypes = [
   {
     name: "Enterprise Storage (NAS/SAN)",
     icon: <Database className="w-6 h-6" />,
-    features: ["Centralized data management & backup", "High IOPS for database workloads", "RAID configuration for redundancy", "Seamless cloud integration"],
+    features: ["Centralized data management & backup", "High IOPS for database workloads", "RAID configuration for redundancy", "Cloud-sync backup integration"],
     brands: "Synology, QNAP, Dell PowerVault",
   },
   {
@@ -214,7 +214,7 @@ export default function ServersPage() {
           <FadeIn>
             <Typography variant="h1" className="mb-6">Enterprise Server Dealer & Storage Solutions in Mumbai</Typography>
             <Typography variant="lead">
-              Power your mission-critical applications with robust server architecture. From 1U rack servers for tight data centers to massive NAS storage arrays, we supply, configure, and maintain the backbone of your IT infrastructure.
+              Run business-critical workloads on reliable server hardware. From 1U rack servers for compact server rooms to high-capacity NAS storage arrays, we supply, configure, and maintain core IT infrastructure.
             </Typography>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/contact"><Button size="lg">Request a Server Quote</Button></Link>
@@ -427,28 +427,31 @@ export default function ServersPage() {
               </div>
             </div>
 
-            {/* Card 2: Server & Storage Buyback */}
+            {/* Card 2: Corporate Server AMC */}
             <div className="bg-white p-8 rounded-2xl border border-primary/10 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4 border border-emerald-100">
-                  <RefreshCw className="w-6 h-6" />
+                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+                  <ShieldCheck className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-heading font-bold text-text-dark mb-2">
-                  Decommissioned Server & Storage Buyback
+                  Proactive Server &amp; Network AMC
                 </h3>
                 <p className="text-sm text-text-dark/80 leading-relaxed mb-6">
-                  Consolidating server rooms or upgrading clusters? We liquidate 1U–4U rack servers, SAN/NAS storage arrays, and enterprise online UPS units with <strong>instant RTGS payment</strong> and NIST 800-88 compliant drive sanitization.
+                  Cover production rack servers, SAN/NAS storage, switches, and firewalls under one annual contract with preventative audits, patch checks, and on-site Mumbai support.
                 </p>
               </div>
               <div>
-                <Link href="/buyback/enterprise-servers-storage">
+                <Link href="/solutions/amc-support">
                   <Button className="w-full sm:w-auto bg-primary text-white hover:bg-primary-dark">
-                    Liquidate Server Infrastructure
+                    Explore Server AMC
                   </Button>
                 </Link>
               </div>
             </div>
           </div>
+          <p className="text-xs text-text-dark/65 text-center mt-6">
+            Also explore our <Link href="/solutions/enterprise-servers-mumbai/server-buying-guide" className="text-primary font-medium hover:underline">Enterprise Server Buying Guide 2027</Link>, <Link href="/solutions/data-center" className="text-primary font-medium hover:underline">Data Center &amp; Server Room setup</Link>, or <Link href="/solutions/server-colocation-mumbai" className="text-primary font-medium hover:underline">Mumbai Server Colocation</Link>. Retiring legacy racks? See <Link href="/buyback/enterprise-servers-storage" className="text-primary font-medium hover:underline">corporate server buyback</Link>.
+          </p>
         </div>
       </Section>
 

@@ -31,6 +31,7 @@ import {
   type EnquiryTypeKey,
 } from "@/lib/data/enquiryFlow";
 import { trackEvent } from "@/lib/analytics";
+import Link from "next/link";
 
 const jsonLd = [
   {
@@ -479,6 +480,9 @@ export default function ContactPage() {
                       >
                         59, Janmabhoomi Marg, Janmabhoomi Bhavan,<br />Kala Ghoda, Fort, Mumbai, Maharashtra 400001
                       </a>
+                      <Link href="/locations/fort-south-mumbai" className="text-xs font-semibold text-primary hover:underline inline-block mt-1">
+                        View Fort &amp; South Mumbai Service Details →
+                      </Link>
                     </div>
                   </div>
 

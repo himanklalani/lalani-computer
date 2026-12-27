@@ -1,38 +1,28 @@
 import React from "react";
 import { Metadata } from "next";
+import Link from "next/link";
 import { GuideLayout } from "@/components/ui/GuideLayout";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/solutions/amc-support/amc-checklist' },
-  title: 'Definitive AMC Checklist for 2026 | Lalani Computers',
-  description: 'What to look for in a corporate IT Annual Maintenance Contract (AMC) to ensure zero downtime.',
-  openGraph: {
-    title: 'Definitive AMC Checklist for 2026 | Lalani Computers',
-    description: 'What to look for in a corporate IT Annual Maintenance Contract (AMC) to ensure zero downtime.',
-    url: 'https://www.lalanicomputers.com/solutions/amc-support/amc-checklist',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Definitive AMC Checklist for 2026 | Lalani Computers',
-    description: 'What to look for in a corporate IT Annual Maintenance Contract (AMC) to ensure zero downtime.',
-    images: ["https://www.lalanicomputers.com/logo.png"],
-  },
-};
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/amc-support/amc-checklist",
+  title: "Definitive IT AMC Checklist 2027 | Lalani Computers",
+  description:
+    "Evaluate corporate IT AMC contracts in India: SLA response targets, spare-parts coverage, preventative checks, escalation paths & asset registers.",
+  type: "article",
+});
 
 export default function GuidePage() {
   return (
     <GuideLayout
       breadcrumbTopic="AMC Checklist"
-      title="Definitive AMC Checklist for 2026"
-      description="Stop paying for IT support that only fixes things *after* they break. Here is what a modern, proactive Annual Maintenance Contract (AMC) should look like."
+      title="Definitive AMC Checklist for 2027"
+      description="Compare proactive Annual Maintenance Contracts (AMCs) before signing so your team avoids reactive break-fix downtime."
       introTitle="The Problem with 'Break-Fix' IT"
       introParagraphs={[
-        "For decades, the standard IT support model has been 'break-fix.' You wait until a server crashes, a network goes down, or a laptop dies, and then you call a technician. By the time the engineer arrives, your team has already lost hours of productivity, and you are bleeding money.",
-        "A true corporate AMC in 2026 is about proactive prevention, not just reactive repairs."
+        "Under a reactive break-fix model, you wait until a server crashes, a network drops, or a laptop stops booting before calling a technician. By the time help arrives, your team has already lost hours of billable work.",
+        "A practical corporate AMC in 2027 pairs scheduled preventative maintenance with clear on-site response expectations across Mumbai."
       ]}
       sections={[
         {
@@ -80,7 +70,19 @@ export default function GuidePage() {
       ]}
       conclusionTitle="Shift from Reactive to Proactive"
       conclusionParagraphs={[
-        "IT shouldn't be a source of stress. The right AMC acts as an invisible safety net, ensuring your technology works so seamlessly that you forget it's even there."
+        "A clear AMC keeps office systems maintained on schedule so staff do not lose hours waiting for ad-hoc repairs.",
+        (
+          <span key="amc-checklist-links">
+            Map your laptops, servers, switches, and Mumbai response zone inside our{" "}
+            <Link href="/solutions/amc-support#amc-planner" className="text-primary font-semibold underline underline-offset-2 hover:opacity-80">
+              IT AMC Scope &amp; SLA Planner
+            </Link>
+            , or book a one-off fix via{" "}
+            <Link href="/repair" className="text-primary font-semibold underline underline-offset-2 hover:opacity-80">
+              Doorstep IT Hardware Repair
+            </Link>.
+          </span>
+        )
       ]}
       ctaTitle="Upgrade Your IT Support"
       ctaDescription="Tired of waiting hours for IT help? Share your team size and hardware count, and we'll provide a transparent AMC proposal today."

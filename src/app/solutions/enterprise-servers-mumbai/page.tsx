@@ -38,6 +38,26 @@ const deliverables = [
 ];
 
 export default function EnterpriseServersMumbaiPage() {
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Enterprise Servers in Mumbai",
+    "serviceType": "New OEM Rack, Tower & Blade Server Supply and On-Site Deployment",
+    "provider": { "@id": "https://www.lalanicomputers.com/#localbusiness" },
+    "areaServed": ["Mumbai", "Navi Mumbai", "Thane", "India"],
+    "url": "https://www.lalanicomputers.com/solutions/enterprise-servers-mumbai"
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+      { "@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://www.lalanicomputers.com/solutions" },
+      { "@type": "ListItem", "position": 3, "name": "Enterprise Servers Mumbai", "item": "https://www.lalanicomputers.com/solutions/enterprise-servers-mumbai" }
+    ]
+  };
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -47,7 +67,7 @@ export default function EnterpriseServersMumbaiPage() {
         "name": "Do you supply enterprise servers from top brands like Dell, HP, and Lenovo?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, we source and supply genuine hardware from major enterprise brands including Dell EMC, HPE, Lenovo, and Cisco. We supply both brand new and quality-tested refurbished enterprise servers based on your budget requirements."
+          "text": "Yes. We supply genuine new enterprise servers from Dell PowerEdge, HPE ProLiant, Lenovo ThinkSystem, and Cisco with official OEM warranties tailored to your workload and budget."
         }
       },
       {
@@ -72,7 +92,7 @@ export default function EnterpriseServersMumbaiPage() {
   const faqItems = [
     {
       question: "Do you supply enterprise servers from top brands like Dell, HP, and Lenovo?",
-      answer: "Yes, we source and supply genuine hardware from major enterprise brands including Dell EMC, HPE, Lenovo, and Cisco. We supply both brand new and quality-tested refurbished enterprise servers based on your budget requirements."
+      answer: "Yes. We supply genuine new enterprise servers from Dell PowerEdge, HPE ProLiant, Lenovo ThinkSystem, and Cisco with official OEM warranties tailored to your workload and budget."
     },
     {
       question: "Do you help with server installation and OS configuration in Mumbai?",
@@ -86,6 +106,14 @@ export default function EnterpriseServersMumbaiPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -167,17 +195,19 @@ export default function EnterpriseServersMumbaiPage() {
         </div>
       </Section>
 
-      {/* Internal Linking - Buyback */}
+      {/* Internal Linking: Servers, Repair & AMC */}
       <Section variant="light" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto text-center bg-white p-8 rounded-3xl border border-primary/10 shadow-sm">
           <FadeIn>
-            <Typography variant="h3" className="mb-4">Retiring Legacy Servers?</Typography>
+            <Typography variant="h3" className="mb-4">Server Procurement, Maintenance &amp; AMC</Typography>
             <Typography variant="lead" className="mb-6">
-              We offer fair-market IT Asset Buyback for your old servers and storage arrays, complete with secure data wiping and responsible recycling.
+              Pair new Dell, HPE, and Lenovo server deployments with on-site RAID maintenance, proactive AMC coverage, or enterprise colocation planning in Mumbai.
             </Typography>
-            <Link href="/solutions/it-asset-buyback">
-              <Button variant="secondary" className="hover:bg-primary hover:text-white transition-colors">Explore IT Asset Buyback</Button>
-            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link href="/products/servers"><Button>Compare Server Platforms</Button></Link>
+              <Link href="/repair/servers"><Button variant="secondary">Server Maintenance &amp; Repair</Button></Link>
+              <Link href="/solutions/amc-support"><Button variant="secondary">Explore IT AMC</Button></Link>
+            </div>
           </FadeIn>
         </div>
       </Section>
@@ -226,7 +256,9 @@ export default function EnterpriseServersMumbaiPage() {
           </FadeIn>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {[
-              { title: "Enterprise Server Buying Guide 2026", url: "/solutions/enterprise-servers-mumbai/server-buying-guide" },
+              { title: "Enterprise Server Buying Guide 2027", url: "/solutions/enterprise-servers-mumbai/server-buying-guide" },
+              { title: "Storage & NAS Setup Guide 2027", url: "/solutions/storage-server-supplier-mumbai/storage-buying-guide" },
+              { title: "How to Build an SME Server Room", url: "/solutions/data-center/sme-server-room-guide" },
             ].map((guide, i) => (
               <FadeIn key={i} delay={i * 0.1}>
                 <Link href={guide.url} className="block group bg-white rounded-xl p-6 border border-primary/10 hover:shadow-md hover:border-primary/30 transition-all">

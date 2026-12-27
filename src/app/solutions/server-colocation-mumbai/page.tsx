@@ -72,7 +72,7 @@ export default function ColocationPage() {
           <FadeIn>
             <Typography variant="h1" className="text-white mb-6">Enterprise Server Colocation Services in Mumbai</Typography>
             <Typography variant="lead" className="text-beige/70 mb-8">
-              House your mission-critical hardware in our state-of-the-art colocation facilities. Benefit from Tier III infrastructure, 99.99% uptime guarantees, and 24/7 physical security without the massive capital expenditure of building your own data center.
+              House your hardware in Tier III colocation facilities in Mumbai with redundant power, cooling, and 24/7 physical security without building your own data center room.
             </Typography>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/contact">

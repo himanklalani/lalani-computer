@@ -4,7 +4,7 @@ import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { Button } from "@/components/ui/Button";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
-import { CheckCircle2, Wifi, Shield, Lock, Router, Network, Cable, ShieldAlert, ShieldCheck, ClipboardCheck, Truck, Wrench, RefreshCw } from "lucide-react";
+import { CheckCircle2, Wifi, Shield, Lock, Router, Network, Cable, ShieldAlert, ShieldCheck, ClipboardCheck, Truck, Wrench } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
@@ -32,7 +32,7 @@ const networkTypes = [
   {
     name: "Corporate Wi-Fi Setup",
     icon: <Wifi className="w-6 h-6" />,
-    features: ["High-density Access Points (Wi-Fi 6/6E)", "Seamless roaming across office floors", "Guest network isolation", "Cloud-managed network controllers"],
+    features: ["High-density Access Points (Wi-Fi 6/6E)", "Managed roaming across office floors", "Guest network isolation", "Cloud-managed network controllers"],
     brands: "Ubiquiti UniFi, Cisco Meraki, Aruba",
   },
   {
@@ -50,11 +50,11 @@ const faqs = [
   },
   {
     question: "What brands do you supply for enterprise firewalls and switches?",
-    answer: "We partner with top-tier brands including Cisco, Fortinet, SonicWall, Sophos, Aruba, and Juniper to provide robust and scalable network infrastructure."
+    answer: "We partner with top-tier brands including Cisco, Fortinet, SonicWall, Sophos, Aruba, and Juniper to build reliable and scalable network infrastructure."
   },
   {
     question: "Can you help with Wi-Fi dead zones in a large corporate office?",
-    answer: "Absolutely. We conduct comprehensive wireless site surveys and deploy high-density access points (like Ubiquiti UniFi or Cisco Meraki) to ensure seamless roaming and eliminate dead zones."
+    answer: "Yes. We run wireless site surveys and deploy high-density access points (like Ubiquiti UniFi or Cisco Meraki) to maintain smooth floor-to-floor roaming and eliminate dead zones."
   },
   {
     question: "Are your CCTV and surveillance systems compliant with corporate audit standards?",
@@ -89,6 +89,14 @@ export default function NetworkingSecurityPage() {
             "brand": { "@type": "Brand", "name": n.brands },
           },
         })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+          { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.lalanicomputers.com/products" },
+          { "@type": "ListItem", "position": 3, "name": "Networking & Security", "item": "https://www.lalanicomputers.com/products/networking-security" },
+        ],
       },
     ],
   };
@@ -280,28 +288,31 @@ export default function NetworkingSecurityPage() {
               </div>
             </div>
 
-            {/* Card 2: Surplus Network Equipment Buyback */}
+            {/* Card 2: Network & Security AMC */}
             <div className="bg-white p-8 rounded-2xl border border-primary/10 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4 border border-emerald-100">
-                  <RefreshCw className="w-6 h-6" />
+                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+                  <ShieldCheck className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-heading font-bold text-text-dark mb-2">
-                  Surplus Network Gear Buyback
+                  Office Network &amp; Firewall AMC
                 </h3>
                 <p className="text-sm text-text-dark/80 leading-relaxed mb-6">
-                  Upgrading your campus backbone or consolidating offices? We buy back surplus managed Gigabit/10G switches, commercial Wi-Fi APs, and firewalls with <strong>instant RTGS payment</strong> and prompt pickup.
+                  Keep managed switches, Wi-Fi 6 controllers, Fortinet/Sophos firewalls, and IP CCTV systems monitored and maintained under one Mumbai corporate AMC.
                 </p>
               </div>
               <div>
-                <Link href="/buyback/networking-switches-infrastructure">
+                <Link href="/solutions/amc-support">
                   <Button className="w-full sm:w-auto bg-primary text-white hover:bg-primary-dark">
-                    Sell Surplus Networking
+                    Explore Network AMC
                   </Button>
                 </Link>
               </div>
             </div>
           </div>
+          <p className="text-xs text-text-dark/65 text-center mt-6">
+            Planning structured cabling or CCTV? See <Link href="/solutions/office-network-setup-india" className="text-primary font-medium hover:underline">Office Network Setup India</Link>, <Link href="/solutions/networking-wifi" className="text-primary font-medium hover:underline">Enterprise Wi-Fi &amp; WLAN</Link>, <Link href="/solutions/surveillance-security/cctv-buying-guide" className="text-primary font-medium hover:underline">CCTV &amp; Biometric Guide</Link>, or <Link href="/buyback/networking-switches-infrastructure" className="text-primary font-medium hover:underline">surplus switch buyback</Link>.
+          </p>
         </div>
       </Section>
 

@@ -728,9 +728,92 @@ CHANGE 29: /contact PAGE UPGRADE & SHARED ENQUIRY FLOW COMPONENTS
   - Verified HTTP 200 responses on /contact and /solutions/custom-pc-builds.
 
 ================================================================================
-OVERALL STATUS -- DEC 22, 2026
+SESSION 13 -- DEC 27, 2026: MASTER PLAN V2 (PHASES 1-4) & PHASE 5B GTM GUARD
 ================================================================================
 
-LIVE ON: https://www.lalanicomputers.com
+CHANGE 30: BROKER-NOISE REMOVAL, IDENTITY DISAMBIGUATION & COLOCATION KEPT
+--------------------------------------------------------------------------
+- What changed:
+  - src/app/layout.tsx: Added positive #organization description; changed
+    OfferCatalog L158 from "Used Storage Server Supplier and Colocation" to
+    "Enterprise Storage Server Supply and Colocation". Removed en-dash from
+    OG image alt text.
+  - src/app/about/page.tsx: Expanded /about-only disambiguatingDescription
+    and visible identity note listing unrelated entities and stating Fort,
+    Mumbai is the only office. Zero unrelated entity names placed in
+    Footer.tsx or layout.tsx.
+  - src/app/solutions/it-asset-buyback/page.tsx: Stripped wholesale/used-parts
+    wording, SuperMicro RAID claims, and AggregateOffer schema; replaced with
+    Service + FAQPage + BreadcrumbList while keeping /buyback live untouched.
+  - src/app/solutions/page.tsx, enterprise-servers-mumbai/page.tsx: Removed
+    "refurbished" / pre-owned server phrasing; kept server colocation active.
+  - src/components/layout/Footer.tsx, HeroSection.tsx,
+    SolutionsOverviewSection.tsx, BuybackCTASection.tsx: Rebalanced homepage
+    and footer visibility toward Repairs, AMC & IT Support, Office IT Setup,
+    and Fort & South Mumbai IT while preserving Server Colocation.
+
+CHANGE 31: REPAIR FIXES, 2027 METADATA, SCHEMA & HUMANIZED COPY CLEANUP
+-----------------------------------------------------------------------
+- What changed:
+  - src/app/repair/[slug]/page.tsx & src/app/repair/page.tsx: Switched
+    generateMetadata() to buildPageMetadata() (restoring og:image and
+    twitter:image, making /repair/laptop-desktop-repairs self-canonical and
+    adding it to sitemap.ts), moved #service-booking above secondary buyback
+    links, added answer-first AEO copy, and updated src/lib/data/repairData.ts
+    with OS formatting, short-circuit, BIOS, LAN port, and DC jack rows.
+  - Refreshed 2027 titles/descriptions (preserving existing URL slugs such as
+    startup-checklist-2026) and added answer-first blocks, comparison tables,
+    or BreadcrumbList/Service/FAQPage schema across computing, laptop guides,
+    leasing-vs-buying (FAQPage added), office-electronics, custom-pc-builds,
+    networking-wifi, wifi-setup-guide, amc-support (vertical-fit offices),
+    office-network-setup-india (anti-CCA / Fluke checklist), networking-security
+    (BreadcrumbList), data-center (Service + BreadcrumbList), and
+    repair-vs-replace-guide (5-row decision matrix via GuideLayout afterIntro).
+  - Cleared banned buzzwords and prose dashes across non-buyback pages.
+  - Updated public/llms.txt to 2027 labels and added new routes.
+  - src/app/sitemap.ts: Replaced all new Date() calls; applied selective
+    lastModified (2026-12-26) only to changed/new routes.
+
+CHANGE 32: TWO SPEC-SHEET TOOLS, TWO GUIDES & TWO PILOT PAGES
+-------------------------------------------------------------
+- New interactive client tools (spec-sheet only, zero guessed INR prices):
+  - src/components/tools/NetworkBomEstimator.tsx embedded on
+    /solutions/office-network-setup-india#bom-estimator (scroll-mt-24): seats,
+    floors, area, partitions, CCTV, IP phones, ISP failover, Cat6/Cat6A grade;
+    outputs drops, cable boxes, APs, switches, inter-floor fiber note,
+    firewall class, rack layout, and rack UPS kVA sizing with Copy, WhatsApp,
+    and /contact handoffs (bom_estimator_used fires on handoffs only).
+  - src/components/tools/AmcEstimator.tsx embedded on
+    /solutions/amc-support#amc-planner (scroll-mt-24): Mumbai zone SLA,
+    asset counts, contract type, and PM cadence with Copy, WhatsApp, and
+    /contact handoffs (amc_estimator_used fires on handoffs only).
+- New information-gain guides:
+  - /solutions/office-setup/mumbai-office-it-readiness-guide
+  - /products/computing/business-laptop-warranty-comparison-india
+- New lean pilot pages:
+  - /locations/fort-south-mumbai (strictly 2-level breadcrumb, Fort as only
+    physical office, no /locations index link)
+  - /repair/dell-laptop-repair-mumbai (independent out-of-warranty Dell
+    servicing with embedded RepairServiceBooking)
+- Added deep-link anchor references from networking-guide, wifi-setup-guide,
+  and amc-checklist back to #bom-estimator / #amc-planner.
+
+CHANGE 33: PHASE 5B /admin GTM GUARD & REPORT FILE GIT HYGIENE
+--------------------------------------------------------------
+- src/components/analytics/GTMScript.tsx: Added inline pathname guard
+  (window.location.pathname.indexOf('/admin') === 0) inside beforeInteractive
+  GTM init alongside the existing isAdminRoute early return.
+- .gitignore: Added report.md and gsc_seo_ai_visibility_report.md, untracked
+  both via git rm --cached (keeping local copies on disk), and amended
+  unpushed checkpoint commit to 4ea0687.
+
+================================================================================
+OVERALL STATUS -- DEC 27, 2026
+================================================================================
+
+LOCAL:   Phases 1-4 + Phase 5B GTM guard ready for user browser QA & push
+REMAIN:  Phase 5A browser QA/push/GSC, 5B ADMIN_SECRET_KEY + GTM blocking
+         trigger + email cutover (pending mailbox verification), 5C real Fort
+         photos, 5D GBP & citations, and data-gated Phases 6-8
 ADMIN:   https://www.lalanicomputers.com/admin/leads/<ADMIN_SECRET_KEY>
 HANDOFF: PROJECT_HANDOFF_CONTEXT.md + SEO_AEO_GEO_CONTEXT.md

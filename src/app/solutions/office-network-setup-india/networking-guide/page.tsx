@@ -1,34 +1,24 @@
 import React from "react";
 import { Metadata } from "next";
+import Link from "next/link";
 import { GuideLayout } from "@/components/ui/GuideLayout";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/solutions/office-network-setup-india/networking-guide' },
-  title: 'Office Networking Guide 2026 | Lalani Computers',
-  description: 'Best practices for setting up secure, high-speed wired and wireless networks for modern Indian offices.',
-  openGraph: {
-    title: 'Office Networking Guide 2026 | Lalani Computers',
-    description: 'Best practices for setting up secure, high-speed wired and wireless networks for modern Indian offices.',
-    url: 'https://www.lalanicomputers.com/solutions/office-network-setup-india/networking-guide',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Office Networking Guide 2026 | Lalani Computers',
-    description: 'Best practices for setting up secure, high-speed wired and wireless networks for modern Indian offices.',
-    images: ["https://www.lalanicomputers.com/logo.png"],
-  },
-};
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/office-network-setup-india/networking-guide",
+  title: "Office Networking Guide 2027 | Cabling & Wi-Fi",
+  description:
+    "Practical guide to Cat6 vs Cat6A cabling, PoE switching, Wi-Fi 6 planning, VLAN segmentation & firewall setup for Indian offices and startups.",
+  type: "article",
+});
 
 export default function GuidePage() {
   return (
     <GuideLayout
       breadcrumbTopic="Networking Guide"
-      title="Office Networking Guide 2026"
-      description="Dropped VoIP calls and laggy video conferences are destroying your team's productivity. Here is how to build an enterprise-grade network that never flinches."
+      title="Office Networking Guide 2027"
+      description="Stop dropped VoIP calls and Wi-Fi dead zones by planning structured cabling, switching, and firewalls correctly before moving in."
       introTitle="The Hidden Cost of Bad Cabling"
       introParagraphs={[
         "Most network issues don't stem from the internet provider; they stem from the physical layer inside your office. Cheap, uncertified ethernet cables crammed behind drywall or run parallel to electrical lines suffer from severe electromagnetic interference (EMI). The result? Packet loss, dropped Teams calls, and agonizingly slow file transfers.",
@@ -80,7 +70,19 @@ export default function GuidePage() {
       ]}
       conclusionTitle="Build a Network You Don't Have to Think About"
       conclusionParagraphs={[
-        "A properly engineered network should be invisible. It should just work, rapidly and securely, 24/7."
+        "A properly built office network stays fast, labeled, and predictable across everyday workloads.",
+        (
+          <span key="net-guide-links">
+            Size your cabling drops, PoE+ switches, APs, and rack UPS using the{" "}
+            <Link href="/solutions/office-network-setup-india#bom-estimator" className="text-primary font-semibold underline underline-offset-2 hover:opacity-80">
+              Office Network BOM Estimator
+            </Link>
+            , or plan wireless coverage via{" "}
+            <Link href="/solutions/networking-wifi" className="text-primary font-semibold underline underline-offset-2 hover:opacity-80">
+              Enterprise Wi-Fi &amp; Managed WLAN
+            </Link>.
+          </span>
+        )
       ]}
       ctaTitle="Tired of Network Drops?"
       ctaDescription="Whether you need fresh structured cabling for a new office or an upgrade to your existing switches and firewalls, we can help."

@@ -1,38 +1,28 @@
 import React from "react";
 import { Metadata } from "next";
+import Link from "next/link";
 import { GuideLayout } from "@/components/ui/GuideLayout";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/solutions/office-setup/startup-checklist-2026' },
-  title: '2026 Startup IT Checklist | Lalani Computers',
-  description: 'A comprehensive IT checklist for new offices and startups in Mumbai, covering networking, laptops, and basic security.',
-  openGraph: {
-    title: '2026 Startup IT Checklist | Lalani Computers',
-    description: 'A comprehensive IT checklist for new offices and startups in Mumbai, covering networking, laptops, and basic security.',
-    url: 'https://www.lalanicomputers.com/solutions/office-setup/startup-checklist-2026',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: '2026 Startup IT Checklist | Lalani Computers',
-    description: 'A comprehensive IT checklist for new offices and startups in Mumbai, covering networking, laptops, and basic security.',
-    images: ["https://www.lalanicomputers.com/logo.png"],
-  },
-};
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/office-setup/startup-checklist-2026",
+  title: "Startup Office IT Setup Checklist (2027) | Lalani",
+  description:
+    "Step-by-step IT setup checklist for new Indian startups and branch offices: laptops, Cat6 cabling, Wi-Fi 6, firewalls, UPS backup & AMC planning.",
+  type: "article",
+});
 
 export default function GuidePage() {
   return (
     <GuideLayout
       breadcrumbTopic="Startup Checklist"
-      title="2026 Startup IT Checklist"
-      description="Don't let tech bottlenecks ruin your launch. Here is the ultimate IT blueprint for modern Indian startups and new office setups."
+      title="2027 Startup IT Checklist"
+      description="Plan networking, business laptops, UPS backup, and security before move-in day so your team works smoothly from Day 1."
       introTitle="The 90-Day Trap for New Offices"
       introParagraphs={[
-        "Most startups try to save money by purchasing consumer-grade Wi-Fi routers and basic laptops from retail stores. Within 90 days, the cracks start to show: Wi-Fi drops during crucial investor calls, network printers refuse to connect, and unmanaged laptops become security liabilities.",
-        "Setting up your corporate IT infrastructure correctly from Day 1 isn't just about speed; it's about removing friction so your team can actually work."
+        "Many startups save upfront by installing consumer Wi-Fi routers and mismatched retail laptops. Within 90 days, video calls drop during client meetings, network printers disappear, and unmanaged laptops create security gaps.",
+        "Setting up commercial-grade cabling, PoE switching, business laptops, and firewall rules during interiors prevents expensive rework later."
       ]}
       sections={[
         {
@@ -88,10 +78,26 @@ export default function GuidePage() {
       ]}
       conclusionTitle="Stop Guessing. Start Building."
       conclusionParagraphs={[
-        "You have a business to build. Don't waste time figuring out subnet masks and RAM compatibility. Let the experts handle the tech while you focus on growth."
+        "You have a business to build. Do not waste move-in week troubleshooting subnet masks, missing patch panels, or mismatched laptop chargers.",
+        (
+          <span key="office-readiness-links">
+            Moving into a commercial building in Mumbai? Read our{" "}
+            <Link href="/solutions/office-setup/mumbai-office-it-readiness-guide" className="text-primary font-semibold underline underline-offset-2 hover:opacity-80">
+              Mumbai Office Tower IT Readiness Guide
+            </Link>{" "}
+            for pre-ceiling cabling and night-work rules, size your hardware using our{" "}
+            <Link href="/solutions/office-network-setup-india" className="text-primary font-semibold underline underline-offset-2 hover:opacity-80">
+              Office Network BOM Estimator
+            </Link>
+            , or lock in post-handover{" "}
+            <Link href="/solutions/amc-support" className="text-primary font-semibold underline underline-offset-2 hover:opacity-80">
+              corporate IT AMC support
+            </Link>.
+          </span>
+        )
       ]}
       ctaTitle="Launch Without the Tech Headaches"
-      ctaDescription="Tell us your headcount and floor plan. We'll design a bulletproof IT setup and deliver a transparent Bill of Materials (BOM) within hours."
+      ctaDescription="Tell us your headcount and floor plan. We will map out your office IT setup and share an itemized Bill of Materials (BOM)."
       ctaButtonText="Get Your Free Setup Plan"
       ctaWhatsAppMessage="Hi Lalani Computers, we are setting up a new office/startup. Can you help us with an IT infrastructure quote?"
     />

@@ -184,7 +184,7 @@ export default function SurveillanceSecurityPage() {
             <div className="p-8 md:p-12 bg-white border border-primary/10 shadow-lg rounded-2xl flex flex-col items-center text-center max-w-3xl mx-auto">
               <Typography variant="h2" className="mb-4">Need a Security Audit?</Typography>
               <Typography variant="body" className="text-text-dark/80 mb-8 max-w-xl">
-                Share your requirements, and our security architects will design a robust topology and provide a detailed BOM.
+                Share your requirements, and our security team will map camera placement and share an itemized BOM.
               </Typography>
               <a 
                 href={`https://wa.me/919323332850?text=${encodeURIComponent(`Hi, I am looking for a CCTV and security setup. Can we schedule a site survey?`)}`} 

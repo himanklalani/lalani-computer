@@ -122,7 +122,7 @@ export default function ProductsPage() {
                     </tr>
                     <tr className="border-b border-primary/10 transition-colors hover:bg-white">
                       <td className="p-6 font-medium">Corporate Billing & GST</td>
-                      <td className="p-6 border-l border-primary/10 bg-success/5 font-medium flex items-center gap-2"><CheckCircle2 className="text-success w-5 h-5"/> Seamless credit & GST</td>
+                      <td className="p-6 border-l border-primary/10 bg-success/5 font-medium flex items-center gap-2"><CheckCircle2 className="text-success w-5 h-5"/> Corporate credit &amp; GST</td>
                       <td className="p-6 border-l border-primary/10 text-text-dark/70">Often complex for B2B</td>
                     </tr>
                     <tr className="transition-colors hover:bg-white">

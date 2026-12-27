@@ -2,33 +2,22 @@ import React from "react";
 import { Metadata } from "next";
 import { GuideLayout } from "@/components/ui/GuideLayout";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/solutions/storage-server-supplier-mumbai/storage-buying-guide' },
-  title: 'Storage & NAS Setup Guide 2026 | Lalani Computers',
-  description: 'A complete overview of NAS, SAN, and DAS storage arrays for enterprise data backup and disaster recovery.',
-  openGraph: {
-    title: 'Storage & NAS Setup Guide 2026 | Lalani Computers',
-    description: 'A complete overview of NAS, SAN, and DAS storage arrays for enterprise data backup and disaster recovery.',
-    url: 'https://www.lalanicomputers.com/solutions/storage-server-supplier-mumbai/storage-buying-guide',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Storage & NAS Setup Guide 2026 | Lalani Computers',
-    description: 'A complete overview of NAS, SAN, and DAS storage arrays for enterprise data backup and disaster recovery.',
-    images: ["https://www.lalanicomputers.com/logo.png"],
-  },
-};
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/storage-server-supplier-mumbai/storage-buying-guide",
+  title: "Storage & NAS Setup Guide 2027 | Synology & SAN",
+  description:
+    "Compare NAS, SAN, DAS & all-flash storage for office file sharing, VM backups & CCTV retention, plus RAID planning and migration basics.",
+  type: "article",
+});
 
 export default function GuidePage() {
   return (
     <GuideLayout
       breadcrumbTopic="Storage Setup Guide"
-      title="Storage & NAS Setup Guide 2026"
-      description="Ransomware attacks are soaring, and traditional hard drives fail every 4 years. If your data isn't centralized and redundant, you are already at risk."
+      title="Storage & NAS Setup Guide 2027"
+      description="Replace scattered external drives with centralized, RAID-protected NAS, SAN, or all-flash storage built for backups and multi-user access."
       introTitle="The USB Drive Nightmare"
       introParagraphs={[
         "Countless businesses still rely on external USB hard drives passed around the office, or disjointed Google Drive folders. This creates data silos, version control nightmares, and a catastrophic single point of failure. If an employee loses a drive or clicks a ransomware link, your intellectual property vanishes.",
@@ -84,7 +73,7 @@ export default function GuidePage() {
       ]}
       conclusionTitle="Protect Your Most Valuable Asset"
       conclusionParagraphs={[
-        "Hardware can be replaced in a day. Data loss can bankrupt a company. Build a bulletproof storage architecture today."
+        "Hardware can be replaced in a day. Data loss takes far longer to recover from. Plan redundant storage and off-site backups before failure hits."
       ]}
       ctaTitle="Need to Secure Your Data?"
       ctaDescription="Whether you need a 4-bay Synology NAS for a creative studio or a massive Dell SAN for a data center, we can architect the perfect solution."

@@ -8,26 +8,14 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/solutions/networking-wifi' },
-  title: 'Enterprise Networking & Wi-Fi Mumbai | Lalani Computers',
-  description: 'Corporate routing, switching, seamless Wi-Fi coverage, and secure hardware firewall installations for large facilities.',
-  openGraph: {
-    title: 'Enterprise Networking & Wi-Fi Mumbai | Lalani Computers',
-    description: 'Corporate routing, switching, seamless Wi-Fi coverage, and secure hardware firewall installations for large facilities.',
-    url: 'https://www.lalanicomputers.com/solutions/networking-wifi',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Enterprise Networking & Wi-Fi Mumbai | Lalani Computers',
-    description: 'Corporate routing, switching, seamless Wi-Fi coverage, and secure hardware firewall installations for large facilities.',
-    images: ["https://www.lalanicomputers.com/logo.png"],
-  },
-};
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/networking-wifi",
+  title: "Enterprise Wi-Fi & Managed WLAN India | Site Survey",
+  description:
+    "High-density Wi-Fi 6/6E, heatmapping, guest VLAN isolation & managed wireless LAN for offices, warehouses & campuses in Mumbai and India.",
+});
 
 const deliverables = [
   "High-density Enterprise Access Points (Wi-Fi 6/6E)",
@@ -38,6 +26,29 @@ const deliverables = [
 ];
 
 export default function NetworkingWifiPage() {
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Enterprise Wi-Fi 6/6E & Managed WLAN in Mumbai & India",
+    "serviceType": "Predictive RF Heatmapping, Enterprise Access Point Deployment & Guest VLAN Isolation",
+    "provider": {
+      "@id": "https://www.lalanicomputers.com/#localbusiness"
+    },
+    "areaServed": ["Mumbai", "Navi Mumbai", "Thane", "India"],
+    "url": "https://www.lalanicomputers.com/solutions/networking-wifi",
+    "description": "High-density Wi-Fi 6/6E deployments, RF heatmapping, guest VLAN isolation, and managed wireless LAN support for offices, warehouses, and campuses."
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+      { "@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://www.lalanicomputers.com/solutions" },
+      { "@type": "ListItem", "position": 3, "name": "Enterprise Wi-Fi & WLAN", "item": "https://www.lalanicomputers.com/solutions/networking-wifi" }
+    ]
+  };
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -88,6 +99,14 @@ export default function NetworkingWifiPage() {
     <>
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <div className="bg-warm-bg1 border-b border-primary/10">
@@ -103,24 +122,33 @@ export default function NetworkingWifiPage() {
       <Section variant="light" className="pt-16 pb-12">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <Typography variant="h1" className="mb-6">Enterprise Networking & Wi-Fi</Typography>
+            <Typography variant="h1" className="mb-6">Enterprise Wi-Fi 6/6E &amp; Managed WLAN</Typography>
             <Typography variant="lead">
-              Eliminate dead zones and bottlenecks. We design and install high-performance, secure networks for multi-floor offices, manufacturing plants, and campuses.
+              Fix dead zones and unstable conference-room calls. We survey, mount, and manage high-density wireless LAN infrastructure for offices, warehouses, and multi-floor sites across Mumbai and India.
             </Typography>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/contact"><Button size="lg">Request Network Audit</Button></Link>
+              <Link href="/contact"><Button size="lg">Request a Wi-Fi Site Survey</Button></Link>
+              <Link href="/solutions/office-network-setup-india"><Button variant="secondary" size="lg">Full Office Network BOM</Button></Link>
             </div>
           </FadeIn>
         </div>
       </Section>
 
+      <section className="bg-warm-bg1/60 py-8 border-t border-primary/10">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <p className="text-sm md:text-base text-text-dark/90 leading-relaxed font-medium">
+            Enterprise Wi-Fi deployments from Lalani Computers start with floor-plan heatmapping to account for glass partitions, concrete walls, and meeting-room density. We install ceiling-mounted PoE+ Wi-Fi 6/6E access points from Aruba, Ubiquiti UniFi, Cisco, and TP-Link Omada with isolated guest VLANs and ongoing network AMC support.
+          </p>
+        </div>
+      </section>
+
       <Section variant="white" className="border-t border-primary/10">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-12 items-center">
           <div className="flex-1">
             <FadeIn direction="left">
-              <Typography variant="h2" className="mb-6">Network Architecture</Typography>
+              <Typography variant="h2" className="mb-6">Managed Wireless Architecture</Typography>
               <Typography variant="body" className="mb-8 text-text-dark/80">
-                A robust business relies on a network that never drops. We use industry-leading hardware to build backbones that scale with your team.
+                Consumer routers drop packets as soon as 20 phones and laptops join a meeting room. We deploy controller-managed access points backed by PoE+ switching and clear VLAN separation.
               </Typography>
               <ul className="space-y-4">
                 {deliverables.map((item, i) => (
@@ -184,7 +212,7 @@ export default function NetworkingWifiPage() {
             <div className="p-8 md:p-12 bg-white border border-primary/10 shadow-lg rounded-2xl flex flex-col items-center text-center max-w-3xl mx-auto">
               <Typography variant="h2" className="mb-4">Need a Network Audit?</Typography>
               <Typography variant="body" className="text-text-dark/80 mb-8 max-w-xl">
-                Share your requirements, and our network architects will design a robust topology and provide a detailed BOM.
+                Share your floor plan and seat count, and our network engineers will map access-point placement and prepare a detailed hardware BOM.
               </Typography>
               <a 
                 href={`https://wa.me/919323332850?text=${encodeURIComponent(`Hi, I am looking for an enterprise network and Wi-Fi setup. Can we discuss a quote?`)}`} 
@@ -209,9 +237,11 @@ export default function NetworkingWifiPage() {
               Read our expert advice on IT infrastructure.
             </Typography>
           </FadeIn>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { title: "Enterprise Wi-Fi Setup Guide", url: "/solutions/networking-wifi/wifi-setup-guide" },
+              { title: "Turnkey Office Network Setup & BOM", url: "/solutions/office-network-setup-india" },
+              { title: "Network & Server AMC Support", url: "/solutions/amc-support" },
             ].map((guide, i) => (
               <FadeIn key={i} delay={i * 0.1}>
                 <Link href={guide.url} className="block group bg-white rounded-xl p-6 border border-primary/10 hover:shadow-md hover:border-primary/30 transition-all">

@@ -3,37 +3,26 @@ import { Metadata } from "next";
 import { GuideLayout } from "@/components/ui/GuideLayout";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/solutions/enterprise-servers-mumbai/server-buying-guide' },
-  title: 'Enterprise Server Buying Guide 2026 | Lalani Computers',
-  description: 'A detailed guide on selecting the right tower, rack, and blade servers for your corporate data center.',
-  openGraph: {
-    title: 'Enterprise Server Buying Guide 2026 | Lalani Computers',
-    description: 'A detailed guide on selecting the right tower, rack, and blade servers for your corporate data center.',
-    url: 'https://www.lalanicomputers.com/solutions/enterprise-servers-mumbai/server-buying-guide',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Enterprise Server Buying Guide 2026 | Lalani Computers',
-    description: 'A detailed guide on selecting the right tower, rack, and blade servers for your corporate data center.',
-    images: ["https://www.lalanicomputers.com/logo.png"],
-  },
-};
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/enterprise-servers-mumbai/server-buying-guide",
+  title: "Enterprise Server Buying Guide 2027 | Dell & HPE",
+  description:
+    "Choose rack, tower or blade servers for virtualization, ERP & databases. Compare Dell PowerEdge, HPE ProLiant & Lenovo ThinkSystem specs & warranties.",
+  type: "article",
+});
 
 export default function GuidePage() {
   return (
     <GuideLayout
       breadcrumbTopic="Server Buying Guide"
-      title="Enterprise Server Buying Guide 2026"
-      description="Are you buying too much compute power, or not enough? Here is how to navigate the complex world of enterprise servers without wasting your IT budget."
+      title="Enterprise Server Buying Guide 2027"
+      description="Compare tower, rack, and blade server architectures so you size compute, RAM, and RAID storage properly for business workloads."
       introTitle="The Cloud vs. On-Premise Reality"
       introParagraphs={[
-        "For the last decade, everyone was told to 'move everything to the cloud.' But in 2026, companies are realizing the truth: monthly cloud subscription fees for heavy, constant workloads are exorbitant. For predictable, heavy data lifting, like ERP systems, large databases, or video archiving, an on-premise enterprise server pays for itself in less than 18 months.",
-        "But choosing the wrong server architecture can leave you with massive bottlenecks."
+        "In 2027, many Indian businesses run predictable workloads such as ERP, SQL databases, file sharing, and Tally on-premise because continuous cloud billing adds up quickly over a 3 to 5 year cycle.",
+        "Matching the right chassis, RAID controller, memory headroom, and OEM warranty prevents costly hardware bottlenecks."
       ]}
       sections={[
         {

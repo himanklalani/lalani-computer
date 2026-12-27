@@ -53,7 +53,7 @@ const solutions = [
     audience: "Large facilities & multi-floor offices",
     features: [
       "Enterprise routing & switching",
-      "Seamless Wi-Fi coverage",
+      "High-density Wi-Fi coverage",
       "Secure firewall configuration",
     ],
     yOffset: "60px",
@@ -65,7 +65,7 @@ const solutions = [
     audience: "SMEs, Startups & Corporates",
     features: [
       "Enterprise routing & switching",
-      "Seamless Wi-Fi coverage",
+      "High-density Wi-Fi coverage",
       "Secure firewall configuration",
     ],
     yOffset: "0px",
@@ -88,21 +88,21 @@ const solutions = [
     title: "Storage & Colocation",
     audience: "Growing Enterprises",
     features: [
-      "New & refurbished SAN/NAS systems",
-      "High-capacity object storage",
-      "Secure colocation spaces",
+      "Enterprise SAN/NAS & backup arrays",
+      "High-capacity storage expansion",
+      "Tier III/IV colocation spaces",
     ],
     yOffset: "20px",
     href: "/solutions/storage-server-supplier-mumbai"
   },
   {
     num: "08",
-    title: "IT Asset Buyback & Wholesale",
-    audience: "Enterprises & Local IT Shops",
+    title: "IT Asset Buyback",
+    audience: "Enterprises & Corporate Teams",
     features: [
-      "Fair-market procurement",
-      "Secure data wiping",
-      "Refurbished server wholesale",
+      "Fair-market asset valuation",
+      "Secure NIST 800-88 data wiping",
+      "Corporate fleet decommissioning",
     ],
     yOffset: "60px",
     href: "/solutions/it-asset-buyback"
@@ -204,7 +204,7 @@ export function SolutionsOverviewSection() {
             Turnkey Solutions &amp; Services
           </h2>
           <p className="mt-6 text-text-dark/80 text-lg leading-relaxed">
-            Beyond individual product sales, we design and deploy robust IT infrastructures.
+            Beyond individual product sales, we design, cable, and maintain complete office IT infrastructures.
           </p>
         </div>
 

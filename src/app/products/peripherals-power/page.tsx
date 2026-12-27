@@ -172,7 +172,7 @@ export default function PeripheralsPowerPage() {
           <FadeIn>
             <Typography variant="h1" className="mb-6">IT Accessories, Peripherals & Power Backup</Typography>
             <Typography variant="lead">
-              The crucial components that keep your operations running. From ergonomic desk accessories and premium monitors for home offices, to robust enterprise UPS systems that protect corporate servers from power fluctuations.
+              Essential peripherals and backup power that keep daily work moving. From ergonomic desk kits and commercial monitors to online UPS systems that protect office servers from voltage dips.
             </Typography>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/contact"><Button size="lg">Request a Quote</Button></Link>
@@ -285,8 +285,8 @@ export default function PeripheralsPowerPage() {
                   <Plug className="w-6 h-6" />
                 </div>
                 <div>
-                  <Typography variant="h3" className="text-white text-lg mb-1">Seamless Integration</Typography>
-                  <Typography variant="small" className="text-beige/75">Peripherals tested and validated to integrate flawlessly with your existing workstation rollouts.</Typography>
+                  <Typography variant="h3" className="text-white text-lg mb-1">Tested Compatibility</Typography>
+                  <Typography variant="small" className="text-beige/75">Peripherals checked and matched to work cleanly with your existing workstation rollouts.</Typography>
                 </div>
               </div>
             </FadeIn>

@@ -8,12 +8,13 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
+import { NetworkBomEstimator } from "@/components/tools/NetworkBomEstimator";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/solutions/office-network-setup-india",
-  title: "Office Network Setup Company India | Cabling & Wi-Fi",
+  title: "Office Network Setup Company India | Survey & BOM",
   description:
-    "Turnkey corporate LAN/WAN, Cat6 & fiber cabling, high-density Wi-Fi 6, and Fortinet/Sophos firewalls. Free site survey & BOM quote across Mumbai and India.",
+    "Turnkey office LAN, Cat6/fiber cabling, Wi-Fi 6 & Fortinet/Sophos firewalls across Mumbai & India. Get a floor-plan network design & BOM quote.",
 });
 
 const deliverables = [
@@ -83,6 +84,24 @@ export default function OfficeNetworkSetupPage() {
     ]
   };
 
+  const estimatorSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Office Network BOM Estimator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://www.lalanicomputers.com/solutions/office-network-setup-india#bom-estimator",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "provider": {
+      "@id": "https://www.lalanicomputers.com/#organization"
+    },
+    "description": "Free interactive estimator to draft Cat6/Cat6A drop counts, PoE+ switches, Wi-Fi 6 access points, firewall class, and rack sizing for Indian offices."
+  };
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -92,7 +111,7 @@ export default function OfficeNetworkSetupPage() {
         "name": "What does your end-to-end office network setup include?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Our turnkey service includes network topology design, structured CAT6/Fiber cabling, hardware procurement (switches, routers, firewalls, access points), physical installation, and final configuration for seamless LAN and Wi-Fi coverage."
+          "text": "Our turnkey service includes network topology design, structured CAT6/Fiber cabling, hardware procurement (switches, routers, firewalls, access points), physical installation, and final configuration for reliable LAN and Wi-Fi coverage."
         }
       },
       {
@@ -101,6 +120,14 @@ export default function OfficeNetworkSetupPage() {
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "We partner with leading networking giants to provide enterprise-grade reliability. This includes Cisco, Aruba, Fortinet, Ubiquiti (UniFi), TP-Link Omada, and Sophos for firewall security."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you design and cable a budget-friendly office network for startups or small offices in India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. For 10 to 50 seat startups and small offices, we size pure-copper Cat6 drops, PoE+ managed switches, ceiling Wi-Fi 6 access points, and an entry UTM firewall so you avoid consumer-router dropouts and rework during expansion."
         }
       },
       {
@@ -117,11 +144,15 @@ export default function OfficeNetworkSetupPage() {
   const faqItems = [
     {
       question: "What does your end-to-end office network setup include?",
-      answer: "Our turnkey service includes network topology design, structured CAT6/Fiber cabling, hardware procurement (switches, routers, firewalls, access points), physical installation, and final configuration for seamless LAN and Wi-Fi coverage."
+      answer: "Our turnkey service includes network topology design, structured CAT6/Fiber cabling, hardware procurement (switches, routers, firewalls, access points), physical installation, and final configuration for reliable LAN and Wi-Fi coverage."
     },
     {
       question: "Which brands of networking equipment do you use?",
       answer: "We partner with leading networking giants to provide enterprise-grade reliability. This includes Cisco, Aruba, Fortinet, Ubiquiti (UniFi), TP-Link Omada, and Sophos for firewall security."
+    },
+    {
+      question: "Can you design and cable a budget-friendly office network for startups or small offices in India?",
+      answer: "Yes. For 10 to 50 seat startups and small offices, we size pure-copper Cat6 drops, PoE+ managed switches, ceiling Wi-Fi 6 access points, and an entry UTM firewall so you avoid consumer-router dropouts and rework during expansion."
     },
     {
       question: "Can you manage multi-floor structured cabling for large corporate offices?",
@@ -138,6 +169,10 @@ export default function OfficeNetworkSetupPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(estimatorSchema) }}
       />
       <script
         type="application/ld+json"
@@ -158,14 +193,23 @@ export default function OfficeNetworkSetupPage() {
           <FadeIn>
             <Typography variant="h1" className="mb-6">Office Network Setup Company India</Typography>
             <Typography variant="lead">
-              We design, install, and manage corporate LAN/WAN networking and seamless, high-density Wi-Fi infrastructure for modern workplaces across India.
+              We design, cable, and configure corporate LAN/WAN networks, high-density Wi-Fi 6, and hardware firewalls for new offices and branch expansions across Mumbai and India.
             </Typography>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/contact"><Button size="lg">Get a Network Design Quote</Button></Link>
+              <a href="#bom-estimator"><Button size="lg">Draft Your Network BOM</Button></a>
+              <Link href="/contact"><Button variant="secondary" size="lg">Request a Site Survey</Button></Link>
             </div>
           </FadeIn>
         </div>
       </Section>
+
+      <section className="bg-warm-bg1/60 py-8 border-t border-primary/10">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <p className="text-sm md:text-base text-text-dark/90 leading-relaxed font-medium">
+            Lalani Computers handles end-to-end office network setups from Fort, Mumbai for 10 to 250+ seat workplaces across India. We pull 100% solid pure copper Cat6 or Cat6A drops (zero CCA), terminate labeled patch panels, configure managed PoE+ switches with guest VLANs, deploy ceiling Wi-Fi 6 access points, and verify links with Fluke testing before handover.
+          </p>
+        </div>
+      </section>
 
       <Section variant="white" className="border-t border-primary/10">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-12 items-center">
@@ -258,11 +302,39 @@ export default function OfficeNetworkSetupPage() {
               </table>
             </div>
             <p className="text-xs text-text-dark/60 mt-4 text-center">
-              All deployments can be bundled with <Link href="/products/networking-security" className="text-primary hover:underline font-medium">enterprise switches, access points, and firewalls</Link> plus post-handover <Link href="/solutions/amc-support" className="text-primary hover:underline font-medium">network LAN AMC support</Link>.
+              All deployments can be bundled with <Link href="/products/networking-security" className="text-primary hover:underline font-medium">enterprise switches, access points, and firewalls</Link>, <Link href="/solutions/networking-wifi" className="text-primary hover:underline font-medium">managed Wi-Fi 6/6E heatmapping</Link>, and post-handover <Link href="/solutions/amc-support" className="text-primary hover:underline font-medium">network LAN AMC support</Link>.
             </p>
           </FadeIn>
         </div>
       </Section>
+
+      <section id="bom-estimator" className="scroll-mt-24 py-16 bg-white border-t border-primary/10">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 space-y-10">
+          <div className="text-center max-w-3xl mx-auto">
+            <Typography variant="h2" className="mb-3">Interactive Office Network BOM Estimator</Typography>
+            <Typography variant="lead">
+              Adjust seat count, floor area, and partitions to draft switch, AP, cabling, and firewall quantities before requesting a formal GST quotation.
+            </Typography>
+          </div>
+          <NetworkBomEstimator />
+          <div className="bg-warm-bg1/50 rounded-2xl p-6 md:p-8 border border-primary/10">
+            <Typography variant="h3" className="text-lg mb-4 text-primary">Structured Cabling Quality Checklist (Zero CCA)</Typography>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-text-dark/85">
+              {[
+                "100% solid bare copper Cat6 or Cat6A only; no Copper-Clad Aluminum (CCA) reels",
+                "Separate pathways from heavy AC and electrical trays to limit interference",
+                "Numbered patch panels and rack dressing with color-coded uplink patch cords",
+                "Fluke continuity and link certification report submitted before false ceilings close",
+              ].map((check) => (
+                <div key={check} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-success flex-shrink-0 mt-0.5" />
+                  <span>{check}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       <Section variant="white" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto mb-12 text-center">
@@ -282,7 +354,7 @@ export default function OfficeNetworkSetupPage() {
             <div className="p-8 md:p-12 bg-white border border-primary/10 shadow-lg rounded-2xl flex flex-col items-center text-center max-w-3xl mx-auto">
               <Typography variant="h2" className="mb-4">Need a Network Design & Quote?</Typography>
               <Typography variant="body" className="text-text-dark/80 mb-8 max-w-xl">
-                Share your office floor plan or headcount with us, and our network architects will design a robust topology and provide a detailed BOM within hours.
+                Share your office floor plan or headcount with us, and our network engineers will prepare a clean topology and itemized BOM.
               </Typography>
               <a 
                 href={`https://wa.me/919323332850?text=${encodeURIComponent(`Hi, I am looking for office network setup and Wi-Fi installation. Can we schedule a site survey or discuss a quote?`)}`} 
@@ -306,9 +378,12 @@ export default function OfficeNetworkSetupPage() {
               Read our expert advice on IT infrastructure.
             </Typography>
           </FadeIn>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { title: "Office Networking Guide 2026", url: "/solutions/office-network-setup-india/networking-guide" },
+              { title: "Office Networking Guide 2027", url: "/solutions/office-network-setup-india/networking-guide" },
+              { title: "Enterprise Wi-Fi Setup Guide", url: "/solutions/networking-wifi/wifi-setup-guide" },
+              { title: "Mumbai Office Tower IT Readiness Guide", url: "/solutions/office-setup/mumbai-office-it-readiness-guide" },
+              { title: "2027 Startup IT Checklist", url: "/solutions/office-setup/startup-checklist-2026" },
             ].map((guide, i) => (
               <FadeIn key={i} delay={i * 0.1}>
                 <Link href={guide.url} className="block group bg-white rounded-xl p-6 border border-primary/10 hover:shadow-md hover:border-primary/30 transition-all">

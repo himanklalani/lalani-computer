@@ -5,19 +5,20 @@ const BASE = process.env.NODE_ENV === 'production'
   : (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.lalanicomputers.com')
 
 const lastMod = new Date('2025-05-01')
+const updatedDec2026 = new Date('2026-12-26')
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    // ── Core pages ──────────────────────────────────────────────────────────
+    // Core pages
     {
       url: BASE,
-      lastModified: lastMod,
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 1.0,
     },
     {
       url: `${BASE}/contact`,
-      lastModified: lastMod,
+      lastModified: updatedDec2026,
       changeFrequency: 'yearly',
       priority: 0.9,
     },
@@ -29,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/solutions`,
-      lastModified: lastMod,
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
@@ -41,35 +42,41 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/about`,
-      lastModified: lastMod,
+      lastModified: updatedDec2026,
       changeFrequency: 'yearly',
       priority: 0.6,
     },
+    {
+      url: `${BASE}/locations/fort-south-mumbai`,
+      lastModified: updatedDec2026,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
 
-    // ── Product category pages ───────────────────────────────────────────────
+    // Product category pages
     {
       url: `${BASE}/products/computing`,
-      lastModified: lastMod,
+      lastModified: updatedDec2026,
       changeFrequency: 'weekly',
-      priority: 0.75,
+      priority: 0.85,
     },
     {
       url: `${BASE}/products/servers`,
-      lastModified: lastMod,
+      lastModified: updatedDec2026,
       changeFrequency: 'weekly',
       priority: 0.75,
     },
     {
       url: `${BASE}/products/networking-security`,
-      lastModified: lastMod,
+      lastModified: updatedDec2026,
       changeFrequency: 'weekly',
       priority: 0.75,
     },
     {
       url: `${BASE}/products/office-electronics`,
-      lastModified: lastMod,
+      lastModified: updatedDec2026,
       changeFrequency: 'weekly',
-      priority: 0.7,
+      priority: 0.75,
     },
     {
       url: `${BASE}/products/software`,
@@ -84,18 +91,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.75,
     },
 
-    // ── Turnkey Solutions pages ──────────────────────────────────────────────
+    // Turnkey Solutions pages
     {
       url: `${BASE}/solutions/office-setup`,
-      lastModified: lastMod,
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
-      priority: 0.75,
+      priority: 0.8,
     },
     {
       url: `${BASE}/solutions/networking-wifi`,
-      lastModified: lastMod,
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
-      priority: 0.75,
+      priority: 0.8,
     },
     {
       url: `${BASE}/solutions/surveillance-security`,
@@ -105,73 +112,85 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/solutions/data-center`,
-      lastModified: lastMod,
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.75,
     },
     {
       url: `${BASE}/solutions/amc-support`,
-      lastModified: lastMod,
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
-      priority: 0.7,
+      priority: 0.85,
     },
 
-    // ── Dedicated Repair & Maintenance Platform ──────────────────────────────
+    // Dedicated Repair & Maintenance Platform
     {
       url: `${BASE}/repair`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
+      url: `${BASE}/repair/laptop-desktop-repairs`,
+      lastModified: updatedDec2026,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
       url: `${BASE}/repair/motherboard-component-repair`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${BASE}/repair/servers`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${BASE}/repair/networking-infrastructure`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${BASE}/repair/dell-laptop-repair-mumbai`,
+      lastModified: updatedDec2026,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
 
-    // ── Dedicated IT Asset Disposition (ITAD) & Buyback Platform ─────────────
+    // Dedicated IT Asset Disposition (ITAD) & Buyback Platform (untouched)
     {
       url: `${BASE}/buyback`,
-      lastModified: new Date(),
+      lastModified: lastMod,
       changeFrequency: 'weekly',
-      priority: 0.9,
+      priority: 0.8,
     },
     {
       url: `${BASE}/buyback/corporate-it-fleets`,
-      lastModified: new Date(),
+      lastModified: lastMod,
       changeFrequency: 'weekly',
-      priority: 0.85,
+      priority: 0.75,
     },
     {
       url: `${BASE}/buyback/enterprise-servers-storage`,
-      lastModified: new Date(),
+      lastModified: lastMod,
       changeFrequency: 'weekly',
-      priority: 0.85,
+      priority: 0.75,
     },
     {
       url: `${BASE}/buyback/networking-switches-infrastructure`,
-      lastModified: new Date(),
+      lastModified: lastMod,
       changeFrequency: 'weekly',
-      priority: 0.85,
+      priority: 0.75,
     },
 
-    // ── Industry expertise pages ────────────────────────────────────────────
+    // Industry expertise pages
     {
       url: `${BASE}/clients/industries/bfsi`,
-      lastModified: lastMod,
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
@@ -205,142 +224,155 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.7,
     },
-    
-    // ── Nested Landing Pages ────────────────────────────────────────────────
+
+    // Nested Landing Pages
     {
       url: `${BASE}/products/computing/best-laptops-under-50000`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/products/computing/best-laptops-under-60000`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/products/computing/best-laptops-under-75000`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/products/computing/laptop-buying-guide`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.8,
+    },
+    {
+      url: `${BASE}/products/computing/business-laptop-warranty-comparison-india`,
+      lastModified: updatedDec2026,
+      changeFrequency: 'monthly',
+      priority: 0.82,
     },
     {
       url: `${BASE}/solutions/custom-pc-builds`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+
+    // B2B Content Assets
+    {
+      url: `${BASE}/solutions/office-setup/startup-checklist-2026`,
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
-    // ── B2B Content Assets ──────────────────────────────────────────────────
     {
-      url: `${BASE}/solutions/office-setup/startup-checklist-2026`,
-      lastModified: new Date(),
+      url: `${BASE}/solutions/office-setup/mumbai-office-it-readiness-guide`,
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
-      priority: 0.8,
+      priority: 0.82,
     },
     {
       url: `${BASE}/products/computing/leasing-vs-buying-corporate-laptops`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/solutions/data-center/sme-server-room-guide`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/solutions/custom-pc-builds/hardware-buying-guide`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/solutions/amc-support/amc-checklist`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/solutions/enterprise-servers-mumbai/server-buying-guide`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/solutions/office-network-setup-india/networking-guide`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/solutions/storage-server-supplier-mumbai/storage-buying-guide`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/solutions/surveillance-security/cctv-buying-guide`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/solutions/networking-wifi/wifi-setup-guide`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
 
-    // ── Solution landing pages missing from sitemap ─────────────────────────
+    // Solution landing pages
     {
       url: `${BASE}/solutions/enterprise-servers-mumbai`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.78,
     },
     {
       url: `${BASE}/solutions/office-network-setup-india`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
-      priority: 0.75,
+      priority: 0.85,
     },
     {
       url: `${BASE}/solutions/storage-server-supplier-mumbai`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.75,
     },
     {
       url: `${BASE}/solutions/server-colocation-mumbai`,
-      lastModified: new Date(),
+      lastModified: lastMod,
       changeFrequency: 'monthly',
       priority: 0.72,
     },
     {
       url: `${BASE}/solutions/it-asset-buyback`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.72,
     },
     {
       url: `${BASE}/solutions/repairs/repair-vs-replace-guide`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
-      priority: 0.75,
+      priority: 0.78,
     },
 
-    // ── Product sub-pages missing from sitemap ──────────────────────────────
+    // Product sub-pages
     {
       url: `${BASE}/products/peripherals-power/workstation-buying-guide`,
-      lastModified: new Date(),
+      lastModified: updatedDec2026,
       changeFrequency: 'monthly',
       priority: 0.75,
     },

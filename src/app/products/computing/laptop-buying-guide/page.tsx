@@ -10,31 +10,34 @@ import Image from "next/image";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/products/computing/laptop-buying-guide",
-  title: "Top 10 Laptops to Buy in 2026 | Lalani Computers",
+  title: "Top 10 Business Laptops to Buy in 2027 | Lalani",
   description:
-    "Do not overpay for the wrong specs. Compare the top 10 business and power-user laptops for 2026 tested by Mumbai hardware specialists.",
+    "Choose business and power-user laptops for 2027 without overpaying for the wrong specs. Compare CPU, RAM, warranty & Mumbai corporate GST supply.",
   type: "article",
 });
 
 export default function LaptopBuyingGuidePage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Top 10 Laptops to Buy in 2026: Ultimate Buying Guide",
-    "description": metadata.description,
-    "image": "https://images.unsplash.com/photo-1531297172864-45d270420792?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
-    "author": {
-      "@type": "Organization",
-      "name": "Lalani Computers IT Team"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Lalani Computers",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.lalanicomputers.com/icon.png"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Top 10 Business Laptops to Buy in 2027: Buying Guide",
+        "description": "Choose business and power-user laptops for 2027 without overpaying for the wrong specs. Compare CPU, RAM, warranty & Mumbai corporate GST supply.",
+        "image": "https://images.unsplash.com/photo-1531297172864-45d270420792?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        "author": { "@id": "https://www.lalanicomputers.com/#organization" },
+        "publisher": { "@id": "https://www.lalanicomputers.com/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
+          { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.lalanicomputers.com/products" },
+          { "@type": "ListItem", "position": 3, "name": "Computing", "item": "https://www.lalanicomputers.com/products/computing" },
+          { "@type": "ListItem", "position": 4, "name": "Laptop Buying Guide 2027", "item": "https://www.lalanicomputers.com/products/computing/laptop-buying-guide" }
+        ]
       }
-    }
+    ]
   };
 
   return (
@@ -52,7 +55,7 @@ export default function LaptopBuyingGuidePage() {
           <span>/</span>
           <Link href="/products/computing" className="hover:text-primary transition-colors">Computing</Link>
           <span>/</span>
-          <span className="text-primary truncate max-w-[200px] md:max-w-none">Laptop Buying Guide 2026</span>
+          <span className="text-primary truncate max-w-[200px] md:max-w-none">Laptop Buying Guide 2027</span>
         </div>
       </div>
 
@@ -61,7 +64,7 @@ export default function LaptopBuyingGuidePage() {
           <FadeIn>
             <div className="mb-8">
               <Typography variant="h1" className="mb-6 leading-tight text-3xl md:text-4xl lg:text-5xl">
-                Top 10 Laptops to Buy in 2026
+                Top 10 Laptops to Buy in 2027
               </Typography>
               <Typography variant="lead" className="text-text-dark/80 text-xl">
                 With hundreds of models on the market, choosing the right laptop can be overwhelming. As Mumbai's leading IT hardware supplier, we've broken down the best laptops based on specific corporate use-cases.
@@ -75,7 +78,7 @@ export default function LaptopBuyingGuidePage() {
             <div className="relative w-full aspect-[21/9] md:aspect-[2.5/1] rounded-3xl overflow-hidden shadow-xl border border-primary/10">
               <Image 
                 src="https://images.unsplash.com/photo-1531297172864-45d270420792?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
-                alt="Laptop Buying Guide 2026"
+                alt="Laptop Buying Guide 2027"
                 fill
                 priority
                 className="object-cover"
@@ -120,6 +123,22 @@ export default function LaptopBuyingGuidePage() {
                   Get Expert Advice
                 </Button>
               </a>
+            </div>
+            <div className="mt-10 pt-8 border-t border-primary/10">
+              <Typography variant="h3" className="text-lg mb-4">Related Laptop Guides &amp; Services</Typography>
+              <div className="flex flex-wrap gap-3 text-sm font-medium">
+                <Link href="/products/computing" className="text-primary hover:underline">Corporate Laptops &amp; Desktops</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/best-laptops-under-50000" className="text-primary hover:underline">Under ₹50,000 Picks</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/best-laptops-under-60000" className="text-primary hover:underline">Under ₹60,000 Picks</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/best-laptops-under-75000" className="text-primary hover:underline">Under ₹75,000 Picks</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/leasing-vs-buying-corporate-laptops" className="text-primary hover:underline">Leasing vs. Buying</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/business-laptop-warranty-comparison-india" className="text-primary hover:underline">Warranty &amp; GST Guide</Link>
+              </div>
             </div>
           </FadeIn>
         </div>

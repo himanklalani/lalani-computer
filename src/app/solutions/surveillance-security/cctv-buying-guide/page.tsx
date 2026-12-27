@@ -2,41 +2,30 @@ import React from "react";
 import { Metadata } from "next";
 import { GuideLayout } from "@/components/ui/GuideLayout";
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://www.lalanicomputers.com/solutions/surveillance-security/cctv-buying-guide' },
-  title: 'CCTV & Security Buying Guide | Lalani Computers',
-  description: 'How to design a robust IP camera and biometric access control topology for corporate buildings.',
-  openGraph: {
-    title: 'CCTV & Security Buying Guide | Lalani Computers',
-    description: 'How to design a robust IP camera and biometric access control topology for corporate buildings.',
-    url: 'https://www.lalanicomputers.com/solutions/surveillance-security/cctv-buying-guide',
-    siteName: 'Lalani Computers',
-    locale: 'en_IN',
-    type: 'website',
-    images: [{ url: "https://www.lalanicomputers.com/logo.png", width: 1200, height: 630, alt: "Lalani Computers" }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'CCTV & Security Buying Guide | Lalani Computers',
-    description: 'How to design a robust IP camera and biometric access control topology for corporate buildings.',
-    images: ["https://www.lalanicomputers.com/logo.png"],
-  },
-};
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/surveillance-security/cctv-buying-guide",
+  title: "CCTV & Biometric Security Guide | Office Setup",
+  description:
+    "Plan IP CCTV cameras, NVR retention, PoE switch budgets & biometric access control for offices, warehouses & multi-floor buildings in Mumbai.",
+  type: "article",
+});
 
 export default function GuidePage() {
   return (
     <GuideLayout
       breadcrumbTopic="CCTV & Security Guide"
       title="CCTV & Security Buying Guide"
-      description="Grainy analog footage is useless when you actually need it. Here is how to build a high-resolution, smart IP surveillance network for your corporate facility."
+      description="Design an IP camera and access-control layout with clear night footage, PoE power budgeting, and adequate NVR retention."
       introTitle="The End of Analog DVRs"
       introParagraphs={[
-        "Traditional coaxial-based CCTV systems are dead. They offer poor resolution, zero analytics, and require messy, dedicated cabling. Modern security demands IP (Internet Protocol) cameras that run over standard Ethernet network cables, offering crystal-clear 4K resolution and intelligent AI tracking."
+        "Coaxial analog CCTV systems limit image clarity and require separate power runs for each camera. IP cameras run over standard Cat6 Ethernet cabling, support PoE power from a managed switch, and store indexed HD or 4K footage on a centralized NVR."
       ]}
       sections={[
         {
           title: "IP Cameras & NVRs",
-          intro: "Switching to IP cameras revolutionizes your security posture.",
+          intro: "IP surveillance simplifies cabling and retention planning across multi-floor offices.",
           bullets: [
             {
               title: "PoE Simplification",
@@ -44,7 +33,7 @@ export default function GuidePage() {
             },
             {
               title: "Network Video Recorders (NVR)",
-              desc: "Instead of a fragile DVR, IP systems use robust NVRs (like those from Hikvision or CP Plus) equipped with specialized surveillance hard drives designed for 24/7 continuous write operations."
+              desc: "Instead of older analog DVRs, IP systems record to dedicated NVRs (like Hikvision or CP Plus) fitted with surveillance hard drives built for 24/7 continuous writes."
             },
             {
               title: "Edge AI",
@@ -82,7 +71,7 @@ export default function GuidePage() {
         "A modern surveillance system is a proactive deterrent, not just a reactive recording tool. Secure your premises with enterprise-grade optics and access control."
       ]}
       ctaTitle="Ready to Secure Your Facility?"
-      ctaDescription="From a 4-camera office setup to a 200-camera warehouse topology, our architects can design and deploy a flawless security network."
+      ctaDescription="From a 4-camera office setup to a 200-camera warehouse layout, our engineers plan and install clean IP CCTV and access control systems."
       ctaButtonText="Book a Security Audit"
       ctaWhatsAppMessage="Hi Lalani Computers, I need to discuss a CCTV and Biometric access control setup. Can we schedule a site visit?"
     />
