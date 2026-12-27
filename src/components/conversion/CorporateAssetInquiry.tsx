@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { getLeadAttribution } from "@/lib/attribution";
 import { 
   Building, 
   Laptop, 
@@ -82,7 +83,8 @@ export function CorporateAssetInquiry({ className = "" }: { className?: string }
           city,
           requirementType: "Corporate IT Asset Buyback & ITAD",
           timeline,
-          message: details
+          message: details,
+          attribution: getLeadAttribution(),
         })
       });
 

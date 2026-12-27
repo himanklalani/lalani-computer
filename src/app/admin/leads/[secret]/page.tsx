@@ -7,6 +7,7 @@ import { RefreshButton } from "@/components/admin/RefreshButton";
 import { LeadActions } from "@/components/admin/LeadActions";
 import { LeadRowActions } from "@/components/admin/LeadRowActions";
 import { LeadManifestViewer } from "@/components/admin/LeadManifestViewer";
+import { formatAttributionHost } from "@/lib/attribution";
 import type { LeadStatus } from "@/models/Lead";
 
 // Prevent static generation so this page always fetches fresh data
@@ -54,6 +55,11 @@ interface LeadItem {
   voiceSize?: string;
   voiceType?: string;
   voiceUrl?: string;
+  referrer?: string;
+  landingPage?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
   status?: LeadStatus;
   createdAt: string | Date;
 }
@@ -208,6 +214,30 @@ export default async function LeadsDashboardPage({ params }: PageProps) {
                           <p className="text-xs text-text-dark/70 whitespace-pre-wrap line-clamp-3">{lead.message}</p>
                         ) : (
                           <span className="text-xs text-text-dark/30 italic">No message.</span>
+                        )}
+
+                        {/* Source / First-Touch Attribution */}
+                        {(lead.referrer || lead.landingPage || lead.utmSource || lead.utmMedium || lead.utmCampaign) && (
+                          <div className="mt-2 pt-2 border-t border-primary/10 text-[11px] text-text-dark/60 space-y-0.5 break-all">
+                            {lead.referrer && (
+                              <div><span className="font-semibold text-text-dark/75">Source:</span> {formatAttributionHost(lead.referrer)}</div>
+                            )}
+                            {lead.landingPage && (
+                              <div><span className="font-semibold text-text-dark/75">Landed:</span> {lead.landingPage}</div>
+                            )}
+                            {(lead.utmSource || lead.utmMedium || lead.utmCampaign) && (
+                              <div>
+                                <span className="font-semibold text-text-dark/75">UTM:</span>{" "}
+                                {[
+                                  lead.utmSource && `src=${lead.utmSource}`,
+                                  lead.utmMedium && `med=${lead.utmMedium}`,
+                                  lead.utmCampaign && `cmp=${lead.utmCampaign}`,
+                                ]
+                                  .filter(Boolean)
+                                  .join(", ")}
+                              </div>
+                            )}
+                          </div>
                         )}
 
                         {/* Manifest / PO / Voice Attachment (Download & Audio Playback) */}

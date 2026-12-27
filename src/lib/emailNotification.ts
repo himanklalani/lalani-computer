@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { Resend } from "resend";
+import { formatAttributionHost } from "@/lib/attribution";
 
 export interface LeadNotificationPayload {
   name: string;
@@ -18,6 +19,20 @@ export interface LeadNotificationPayload {
   voiceSize?: string;
   voiceUrl?: string;
   voiceData?: string;
+  referrer?: string;
+  landingPage?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 export function buildEmailHTML(data: LeadNotificationPayload) {
@@ -84,6 +99,9 @@ export function buildEmailHTML(data: LeadNotificationPayload) {
               ${field("City / Location", data.city || "Mumbai")}
               ${field("Requirement", data.requirementType || "General Hardware Enquiry")}
               ${field("Timeline", data.timeline || "Immediate / Not Specified")}
+              ${data.referrer ? field("Referrer Source", escapeHtml(formatAttributionHost(data.referrer) || data.referrer)) : ""}
+              ${data.landingPage ? field("Landing Page", escapeHtml(data.landingPage)) : ""}
+              ${(data.utmSource || data.utmMedium || data.utmCampaign) ? field("Campaign (UTM)", escapeHtml([data.utmSource && `source=${data.utmSource}`, data.utmMedium && `medium=${data.utmMedium}`, data.utmCampaign && `campaign=${data.utmCampaign}`].filter(Boolean).join(", "))) : ""}
               ${data.fileName ? field("Attached File", `${data.fileName} (${data.fileSize || ""})${data.fileUrl ? ` &bull; <a href="${data.fileUrl}" style="color:#1925AA;font-weight:bold;">Download File</a>` : " (File attached to email)"}`) : ""}
               ${data.voiceName ? field("Voice Note", `${data.voiceName} (${data.voiceSize || ""})${data.voiceUrl ? ` &bull; <a href="${data.voiceUrl}" style="color:#1925AA;font-weight:bold;">Listen / Download</a>` : " (Audio attached to email)"}`) : ""}
             </table>

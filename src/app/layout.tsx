@@ -10,6 +10,7 @@ import { FloatingContactButtons } from "@/components/ui/FloatingContactButtons";
 import { CookieConsentProvider } from "@/components/providers/CookieConsentProvider";
 import { CookieConsentBanner } from "@/components/ui/CookieConsentBanner";
 import { GTMScript } from "@/components/analytics/GTMScript";
+import { LeadAttributionTracker } from "@/components/analytics/LeadAttributionTracker";
 import { StickyConversionBar } from "@/components/conversion/StickyConversionBar";
 
 const manrope = Manrope({
@@ -171,6 +172,7 @@ export default function RootLayout({
       <body suppressHydrationWarning className="min-h-full flex flex-col relative overflow-x-clip">
         <CookieConsentProvider>
           <GTMScript />
+          <LeadAttributionTracker />
           <CookieConsentBanner />
           <PageTransition />
           <ScrollProgressBar />

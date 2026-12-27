@@ -4,6 +4,7 @@ import path from "path";
 import dbConnect from "@/lib/mongodb";
 import Lead from "@/models/Lead";
 import { sendLeadNotification } from "@/lib/emailNotification";
+import { sanitizeAttribution } from "@/lib/attribution";
 
 // ─── Rate Limiter ──────────────────────────────────────────────────────────────
 const rateLimitMap = new Map<string, { count: number; startTime: number }>();
@@ -99,7 +100,8 @@ export async function POST(req: Request) {
 
     // 2. Parse & Validate
     const body = await req.json();
-    const { name, company, email, phone, city, requirementType, message, timeline, file, voiceFile } = body;
+    const { name, company, email, phone, city, requirementType, message, timeline, file, voiceFile, attribution } = body;
+    const cleanAttr = sanitizeAttribution(attribution);
 
     if (!name || typeof name !== "string" || name.trim().length < 2)
       return NextResponse.json({ success: false, error: "Please enter a valid name." }, { status: 400 });
@@ -129,6 +131,11 @@ export async function POST(req: Request) {
       voiceType?: string;
       voiceData?: string;
       voiceUrl?: string;
+      referrer?: string;
+      landingPage?: string;
+      utmSource?: string;
+      utmMedium?: string;
+      utmCampaign?: string;
     }
 
     const leadData: LeadPayload = { 
@@ -139,7 +146,8 @@ export async function POST(req: Request) {
       city, 
       requirementType, 
       timeline, 
-      message 
+      message,
+      ...cleanAttr,
     };
 
     if (file && typeof file === "object" && file.name) {

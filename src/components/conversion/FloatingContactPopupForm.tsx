@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { getLeadAttribution } from "@/lib/attribution";
 import {
   X,
   ArrowLeft,
@@ -140,6 +141,7 @@ export function FloatingContactPopupForm({
           timeline,
           requirementType: enquiryType || "Product Enquiry",
           message: messageParts.join("\n"),
+          attribution: getLeadAttribution(),
           ...(attachedFile ? { file: attachedFile } : {}),
           ...(voiceFile ? { voiceFile } : {}),
         }),

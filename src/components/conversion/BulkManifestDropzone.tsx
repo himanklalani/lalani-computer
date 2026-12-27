@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { getLeadAttribution } from "@/lib/attribution";
 import { 
   UploadCloud, 
   FileText, 
@@ -222,6 +223,7 @@ export function BulkManifestDropzone({ className = "" }: { className?: string })
           requirementType: "Bulk Corporate Asset Manifest (ITAD)",
           timeline: "Within 24 Hours",
           message: `${summaryText}\nClient requested direct corporate evaluation and reverse logistics pickup.`,
+          attribution: getLeadAttribution(),
           file: filePayload,
         })
       });

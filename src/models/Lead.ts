@@ -21,6 +21,11 @@ const LeadSchema = new mongoose.Schema({
   voiceType: { type: String },
   voiceData: { type: String },
   voiceUrl: { type: String },
+  referrer: { type: String },
+  landingPage: { type: String },
+  utmSource: { type: String },
+  utmMedium: { type: String },
+  utmCampaign: { type: String },
   status: {
     type: String,
     enum: ['new', 'contacted', 'not_contacted', 'followed_up', 'deal_done', 'not_interested'],
@@ -30,7 +35,7 @@ const LeadSchema = new mongoose.Schema({
 });
 
 // Ensure schema has new paths if cached in Next.js dev runtime
-if (mongoose.models.Lead && !mongoose.models.Lead.schema.paths['voiceData']) {
+if (mongoose.models.Lead && !mongoose.models.Lead.schema.paths['referrer']) {
   mongoose.models.Lead.schema.add({
     fileName: { type: String },
     fileSize: { type: String },
@@ -42,6 +47,11 @@ if (mongoose.models.Lead && !mongoose.models.Lead.schema.paths['voiceData']) {
     voiceType: { type: String },
     voiceData: { type: String },
     voiceUrl: { type: String },
+    referrer: { type: String },
+    landingPage: { type: String },
+    utmSource: { type: String },
+    utmMedium: { type: String },
+    utmCampaign: { type: String },
   });
 }
 

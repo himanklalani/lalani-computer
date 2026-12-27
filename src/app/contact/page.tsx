@@ -5,6 +5,7 @@ import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { getLeadAttribution } from "@/lib/attribution";
 import {
   MapPin,
   Phone,
@@ -165,6 +166,7 @@ export default function ContactPage() {
           timeline,
           requirementType: enquiryType,
           message: messageParts.join("\n"),
+          attribution: getLeadAttribution(),
           ...(attachedFile ? { file: attachedFile } : {}),
           ...(voiceFile ? { voiceFile } : {}),
         }),

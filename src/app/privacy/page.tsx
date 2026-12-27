@@ -36,7 +36,7 @@ export default function PrivacyPage() {
           </p>
           {/* <!-- TODO: Human Copywriting - Expand on GDPR/DPDP Act compliance if applicable --> */}
           <h2>1. Information We Collect</h2>
-          <p>We collect information you provide via contact forms, including name, email, and phone number.</p>
+          <p>We collect information you provide via contact forms, including name, email, and phone number. When you submit an enquiry form, we also attach temporary first-touch referral source, landing page path, and campaign (UTM) parameters stored in your browser tab session storage (cleared when the tab closes) solely to understand which channel referred your enquiry.</p>
           <h2>2. How We Use Your Information</h2>
           <p>Your information is used strictly to respond to inquiries and provide IT services.</p>
           <h2>3. Cookies</h2>

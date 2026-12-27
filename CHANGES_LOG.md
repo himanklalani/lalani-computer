@@ -922,14 +922,36 @@ CHANGE 37: SEO AUTHORITY EXPANSION -- DO NOW BATCH (+7 ROUTES & TOOL #5)
 - Added SEO_AUTHORITY_EXPANSION_PLAN.md to repo root capturing the executed
   DO NOW scope, permanently dropped routes, and 30-day deferred backlog.
 
+--------------------------------------------------------------------------------
+CHANGE 38: REFERRER-POLICY HEADER & FIRST-TOUCH LEAD ATTRIBUTION
+--------------------------------------------------------------------------------
+- next.config.ts: Added headers() returning
+  Referrer-Policy: strict-origin-when-cross-origin on /:path* so internal
+  paths (including /admin/leads/<secret>) never leak on outbound HTTPS links.
+- Added src/lib/attribution.ts (sanitized first-touch referrer, landingPage,
+  utmSource, utmMedium, utmCampaign stored in tab-scoped sessionStorage; skips
+  /admin paths, strips query strings from external referrers, server-side
+  sanitization and HTML escaping for email notifications).
+- Added src/components/analytics/LeadAttributionTracker.tsx and mounted it in
+  src/app/layout.tsx alongside GTMScript.
+- Wired attribution into all 5 enquiry forms posting to /api/contact
+  (contact/page.tsx, FloatingContactPopupForm, BulkManifestDropzone,
+  CorporateAssetInquiry, RepairServiceBooking), src/models/Lead.ts,
+  src/app/api/contact/route.ts, src/lib/emailNotification.ts, and
+  src/app/admin/leads/[secret]/page.tsx.
+- Updated /privacy to disclose temporary tab-scoped sessionStorage attribution
+  attached strictly when submitting an enquiry form.
+- Verified live Vercel redirect: https://lalanicomputers.com/ -> 308 Permanent
+  Redirect -> https://www.lalanicomputers.com/.
+
 ================================================================================
 OVERALL STATUS -- DEC 27, 2026
 ================================================================================
 
 STATUS:  Pushed to origin main & client main (Dec 27, 2026) -- includes
-         44e5b6e (UI overflow fixes, 60/60 Chrome renders clean), 85ac3dd
-         (CHANGE 37: 88/88 static pages, 58/58 SSR OK, 100/100 Chrome renders
-         clean, 0 active orphans), and SEO_AUTHORITY_EXPANSION_PLAN.md.
+         44e5b6e (UI overflow fixes), 85ac3dd (CHANGE 37: 88/88 static pages),
+         0ce0105 (SEO_AUTHORITY_EXPANSION_PLAN.md), and CHANGE 38
+         (Referrer-Policy header + first-touch lead attribution).
 DEFER:   30-day backlog in SEO_AUTHORITY_EXPANSION_PLAN.md (review late Jan
          2027 after GSC indexing & click movement).
 POST:    Append |workstation_builder_used to GTM CE - Lalani Key Events regex,

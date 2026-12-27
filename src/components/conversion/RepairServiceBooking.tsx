@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { getLeadAttribution } from "@/lib/attribution";
 import { 
   Wrench, 
   Laptop, 
@@ -131,7 +132,8 @@ export function RepairServiceBooking({ className = "" }: { className?: string })
           city: "Mumbai / MMR",
           requirementType: "Hardware Repair & Maintenance Booking",
           timeline: "Urgent",
-          message: details
+          message: details,
+          attribution: getLeadAttribution(),
         })
       });
 
