@@ -225,6 +225,7 @@ export default function FortSouthMumbaiPage() {
             <Link href="/locations/andheri-powai" className={buttonClasses({ variant: "secondary" })}>Andheri &amp; Powai</Link>
             <Link href="/locations/thane-navi-mumbai" className={buttonClasses({ variant: "secondary" })}>Thane &amp; Navi Mumbai</Link>
             <Link href="/repair/dell-laptop-repair-mumbai" className={buttonClasses({ variant: "secondary" })}>Dell Repair Mumbai</Link>
+            <Link href="/solutions/custom-pc-builds/trading-desk-pcs" className={buttonClasses({ variant: "secondary" })}>Trading Desk PCs</Link>
           </div>
         </div>
       </Section>

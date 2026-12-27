@@ -883,20 +883,55 @@ CHANGE 36: SITE-WIDE UI OVERFLOW, BUTTON SYSTEM & CONSISTENCY FIXES
   scroll-mt-24 anchors across 5 pages, and softened remaining uppercase
   micro-labels on location, industry, repair, and buyback pages.
 
+CHANGE 37: SEO AUTHORITY EXPANSION -- DO NOW BATCH (+7 ROUTES & TOOL #5)
+-------------------------------------------------------------------------
+- Scoped cleanly from 81 to 88 static pages (deferring extra guides,
+  blueprints, and PDFs for 30 days until GSC indexes current releases).
+- Permanently dropped per owner: fortinet-vs-sophos-firewall-india and
+  synology-vs-qnap-nas.
+- Phase 1 (E-E-A-T Byline & Dates + Missing BreadcrumbList):
+  - NEW src/components/ui/ArticleByline.tsx.
+  - Upgraded GuideLayout.tsx (datePublished, dateModified, reviewedLabel,
+    canonicalPath, breadcrumbParent, #organization @id refs).
+  - Applied <ArticleByline /> and datePublished/dateModified across all 19
+    existing guides (10 GuideLayout + 9 standalone Article pages).
+  - Added missing BreadcrumbList JSON-LD on /clients,
+    /clients/industries/healthcare, and /solutions/surveillance-security.
+- Phase 2 (Workstation Verticals & Tool #5):
+  - NEW src/components/tools/WorkstationSpecBuilder.tsx (spec-sheet only,
+    zero guessed INR, workstation_builder_used handoff-only event).
+  - Embedded #workstation-builder on /solutions/custom-pc-builds with
+    SoftwareApplication schema, 40-60 word answer-first summary, and cleaned
+    hyphen ranges.
+  - NEW /solutions/custom-pc-builds/cad-3d-rendering-workstations
+  - NEW /solutions/custom-pc-builds/ai-ml-gpu-workstations
+  - NEW /solutions/custom-pc-builds/trading-desk-pcs
+  - NEW /solutions/custom-pc-builds/video-editing-workstations (NAS link
+    points to storage-buying-guide).
+- Phase 3 (2 High-ROI Comparison Guides):
+  - NEW /solutions/office-network-setup-india/cat6-vs-cat6a-vs-fiber
+  - NEW /products/computing/commercial-vs-consumer-laptops
+- Phase 4 (Repair Policy Hub -- Exact Owner Wording):
+  - NEW /repair/repair-warranty-and-sla-policy (Mumbai MMR only, exact
+    diagnostic fee & loaner terms, 30-day labor vs OEM part warranty, no
+    unauthorized wiping, zero Tally/software claims).
+- Updated sitemap.ts (7 new routes + selective Dec 27 lastModified on edited
+  pages) and public/llms.txt. Kept Footer unchanged (no /resources or
+  /clients/case-studies links yet), lalanics@yahoo.co.in untouched, and
+  report.md / gsc_seo_ai_visibility_report.md ignored.
+
 ================================================================================
 OVERALL STATUS -- DEC 27, 2026
 ================================================================================
 
-STATUS:  Pushed to origin main & client main (Dec 27, 2026) -- includes
-         checkpoint 4ea0687, Phases 1-4 & 5B GTM guard (342c859), Phases 6-8
-         hubs/brand repairs/tools/AV guide (2f50ccd), and final audit polish
-         (aaa9601). Build verified: 81/81 static pages, 51/51 SSR checks OK,
-         0 active orphans.
-SKIPPED: Phase 5C warehouse photos (per owner).
-REMAIN:  External/dashboard ops only -- Vercel deploy verification, GSC sitemap
-         resubmit & URL indexing requests, Phase 5B ops (ADMIN_SECRET_KEY
-         rotation, GTM /admin blocking trigger, GA4 Key Events, GSC regex
-         bookmark, email cutover once sales@lalanicomputers.com DNS is live),
-         and Phase 5D GBP / off-page citations.
+LOCAL:   44e5b6e (UI overflow fixes) + CHANGE 37 (88/88 static pages) ready
+         locally -- NOT pushed yet (owner-controlled push).
+DEFER:   30-day backlog: managed-vs-unmanaged-switches, 4 troubleshooting
+         guides (hardware-focused), /solutions/deployment-blueprints (once real
+         anonymized facts exist), and /resources + 3 printable PDFs (with
+         X-Robots-Tag: noindex on /downloads/*.pdf).
+POST:    After pushing, append |workstation_builder_used to GTM CE - Lalani Key
+         Events regex, resubmit sitemap.xml, and manually inspect the top 7-8
+         new/updated URLs in GSC.
 ADMIN:   https://www.lalanicomputers.com/admin/leads/<ADMIN_SECRET_KEY>
 HANDOFF: PROJECT_HANDOFF_CONTEXT.md + SEO_AEO_GEO_CONTEXT.md

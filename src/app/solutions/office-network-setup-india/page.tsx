@@ -378,6 +378,7 @@ export default function OfficeNetworkSetupPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { title: "Office Networking Guide 2027", url: "/solutions/office-network-setup-india/networking-guide" },
+              { title: "Cat6 vs Cat6A vs Fiber Guide (2027)", url: "/solutions/office-network-setup-india/cat6-vs-cat6a-vs-fiber" },
               { title: "Enterprise Wi-Fi Setup Guide", url: "/solutions/networking-wifi/wifi-setup-guide" },
               { title: "Mumbai Office Tower IT Readiness Guide", url: "/solutions/office-setup/mumbai-office-it-readiness-guide" },
               { title: "2027 Startup IT Checklist", url: "/solutions/office-setup/startup-checklist-2026" },

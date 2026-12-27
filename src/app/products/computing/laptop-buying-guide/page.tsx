@@ -6,6 +6,7 @@ import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { buttonClasses } from "@/components/ui/Button";
 import Link from "next/link";
+import { ArticleByline } from "@/components/ui/ArticleByline";
 import Image from "next/image";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -22,6 +23,8 @@ export default function LaptopBuyingGuidePage() {
     "@graph": [
       {
         "@type": "Article",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-27",
         "headline": "Top 10 Business Laptops to Buy in 2027: Buying Guide",
         "description": "Choose business and power-user laptops for 2027 without overpaying for the wrong specs. Compare CPU, RAM, warranty & Mumbai corporate GST supply.",
         "image": "https://images.unsplash.com/photo-1531297172864-45d270420792?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
@@ -69,6 +72,7 @@ export default function LaptopBuyingGuidePage() {
               <Typography variant="lead" className="text-text-dark/80 text-xl">
                 With hundreds of models on the market, choosing the right laptop can be overwhelming. As Mumbai's leading IT hardware supplier, we've broken down the best laptops based on specific corporate use-cases.
               </Typography>
+            <ArticleByline reviewedDate="27 Dec 2026" className="mt-4" />
             </div>
           </FadeIn>
         </div>

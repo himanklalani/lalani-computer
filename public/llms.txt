@@ -52,7 +52,11 @@ Core focus areas:
 
 - [Office Network Setup Company India](https://www.lalanicomputers.com/solutions/office-network-setup-india): Corporate LAN/WAN, structured Cat6/Fiber cabling, high-density Wi-Fi, firewall setup.
 - [Enterprise Networking & Wi-Fi](https://www.lalanicomputers.com/solutions/networking-wifi): Multi-floor corporate networking and UTM firewall deployments.
-- [Custom PC Builds Mumbai](https://www.lalanicomputers.com/solutions/custom-pc-builds): Workstations for CAD/3D/AI, office PCs, and gaming rigs with stress testing.
+- [Custom PC Builds Mumbai](https://www.lalanicomputers.com/solutions/custom-pc-builds): Workstations for CAD/3D/AI, stock trading desks, video editing, office PCs, and gaming rigs with 24-hour stress testing and interactive Workstation Spec-Sheet Builder.
+- [CAD & 3D Rendering Workstations](https://www.lalanicomputers.com/solutions/custom-pc-builds/cad-3d-rendering-workstations): AutoCAD, Revit, SolidWorks, and Blender builds shipped pan-India with GST invoicing.
+- [AI, ML & Local LLM GPU Workstations](https://www.lalanicomputers.com/solutions/custom-pc-builds/ai-ml-gpu-workstations): Single and dual-GPU VRAM towers engineered around PCIe spacing, cooling, and PSU headroom.
+- [Multi-Monitor Stock Trading PCs](https://www.lalanicomputers.com/solutions/custom-pc-builds/trading-desk-pcs): Quiet 4 to 8 screen desktop rigs for Fort, Nariman Point, Lower Parel, and pan-India BFSI desks.
+- [4K Video Editing Workstations](https://www.lalanicomputers.com/solutions/custom-pc-builds/video-editing-workstations): Post-production builds with dedicated NVMe scratch layouts and 10GbE NAS readiness.
 - [Enterprise Servers Mumbai](https://www.lalanicomputers.com/solutions/enterprise-servers-mumbai): Rack/blade server sizing, supply, and on-site installation.
 - [Storage Server Supplier Mumbai](https://www.lalanicomputers.com/solutions/storage-server-supplier-mumbai): SAN, NAS, DAS, all-flash arrays, and backup infrastructure.
 - [Server Colocation Mumbai](https://www.lalanicomputers.com/solutions/server-colocation-mumbai): Tier III/IV hosting consultation and rack deployments.
@@ -66,6 +70,9 @@ Core focus areas:
 
 - [Laptop Buying Guide 2027](https://www.lalanicomputers.com/products/computing/laptop-buying-guide)
 - [Business Laptop Warranty & GST Comparison (India)](https://www.lalanicomputers.com/products/computing/business-laptop-warranty-comparison-india)
+- [Commercial vs Consumer Laptops for Fleets (India)](https://www.lalanicomputers.com/products/computing/commercial-vs-consumer-laptops)
+- [Cat6 vs Cat6A vs Fiber for Offices (2027 Guide)](https://www.lalanicomputers.com/solutions/office-network-setup-india/cat6-vs-cat6a-vs-fiber)
+- [IT Repair Policy, Warranty & Turnaround (Mumbai MMR)](https://www.lalanicomputers.com/repair/repair-warranty-and-sla-policy)
 - [Workstation & Accessories Guide 2027](https://www.lalanicomputers.com/products/peripherals-power/workstation-buying-guide)
 - [Enterprise Server Buying Guide 2027](https://www.lalanicomputers.com/solutions/enterprise-servers-mumbai/server-buying-guide)
 - [Storage Buying Guide 2027](https://www.lalanicomputers.com/solutions/storage-server-supplier-mumbai/storage-buying-guide)

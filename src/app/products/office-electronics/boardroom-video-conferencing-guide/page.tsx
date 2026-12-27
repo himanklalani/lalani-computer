@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
+import { ArticleByline } from "@/components/ui/ArticleByline";
 import { ChevronRight, CheckCircle2, MonitorPlay } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
@@ -73,6 +74,8 @@ export default function BoardroomAvGuidePage() {
     "@graph": [
       {
         "@type": "Article",
+        "datePublished": "2026-12-27",
+        "dateModified": "2026-12-27",
         headline: "Boardroom AV & Meeting Room Video Conferencing Guide (2027)",
         description:
           "Room-size kit matrix for huddle, mid conference, and boardroom AV deployments covering Teams/Zoom cameras, mics, displays, and table-box cabling.",
@@ -125,6 +128,7 @@ export default function BoardroomAvGuidePage() {
             <Typography variant="lead">
               Size displays, cameras, microphones, and table-box cabling accurately for huddle rooms, mid-sized conference rooms, and executive boardrooms without paying for mismatched AV hardware.
             </Typography>
+            <ArticleByline reviewedDate="27 Dec 2026" className="mt-4" />
           </FadeIn>
         </div>
       </Section>

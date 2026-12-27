@@ -4,6 +4,7 @@ import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { buttonClasses } from "@/components/ui/Button";
 import Link from "next/link";
+import { ArticleByline } from "@/components/ui/ArticleByline";
 import Image from "next/image";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
@@ -39,6 +40,8 @@ export default function LeasingVsBuyingPage() {
     "@graph": [
       {
         "@type": "Article",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-27",
         "headline": "Leasing vs. Buying Corporate Laptops in India: 2027 Cost Comparison",
         "description": "Compare buying corporate laptops outright vs leasing in India: TCO, depreciation, GST input credit, ownership & AMC flexibility for growing teams.",
         "author": { "@id": "https://www.lalanicomputers.com/#organization" },
@@ -96,6 +99,7 @@ export default function LeasingVsBuyingPage() {
               <Typography variant="lead" className="text-text-dark/80 text-xl">
                 When deploying a fleet of laptops for a growing workforce, should your business buy outright or lease? We break down the true Total Cost of Ownership (TCO), tax benefits, and maintenance factors so your procurement team can make the most profitable decision.
               </Typography>
+            <ArticleByline reviewedDate="27 Dec 2026" className="mt-4" />
             </div>
           </FadeIn>
         </div>

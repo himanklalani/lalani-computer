@@ -84,18 +84,25 @@ export default function HealthcarePage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Service",
-            "name": "Healthcare IT Infrastructure & Surveillance",
-            "provider": {
-              "@type": "Organization",
-              "name": "Lalani Computers"
-            },
-            "areaServed": {
-              "@type": "City",
-              "name": "Mumbai"
-            },
-            "description": "Compliance-ready data storage, hospital surveillance (CCTV), and specialized IT hardware for healthcare facilities and pharmaceuticals in Mumbai."
-          })
+            "@graph": [
+              {
+                "@type": "Service",
+                name: "Healthcare IT Infrastructure & Surveillance",
+                provider: { "@id": "https://www.lalanicomputers.com/#organization" },
+                areaServed: ["Mumbai", "India"],
+                url: "https://www.lalanicomputers.com/clients/industries/healthcare",
+                description: "Compliance-ready data storage, hospital surveillance (CCTV), and specialized IT hardware for healthcare facilities and pharmaceuticals.",
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Home", item: "https://www.lalanicomputers.com" },
+                  { "@type": "ListItem", position: 2, name: "Clients", item: "https://www.lalanicomputers.com/clients" },
+                  { "@type": "ListItem", position: 3, name: "Healthcare & Pharma", item: "https://www.lalanicomputers.com/clients/industries/healthcare" },
+                ],
+              },
+            ],
+          }),
         }}
       />
       <div className="bg-warm-bg1 border-b border-primary/10">

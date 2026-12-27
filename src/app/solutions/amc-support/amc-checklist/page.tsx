@@ -16,6 +16,11 @@ export const metadata: Metadata = buildPageMetadata({
 export default function GuidePage() {
   return (
     <GuideLayout
+      canonicalPath="/solutions/amc-support/amc-checklist"
+      breadcrumbParent={{ name: "AMC Support", href: "/solutions/amc-support" }}
+      datePublished="2026-12-26"
+      dateModified="2026-12-27"
+      reviewedLabel="27 Dec 2026"
       breadcrumbTopic="AMC Checklist"
       title="Definitive AMC Checklist for 2027"
       description="Compare proactive Annual Maintenance Contracts (AMCs) before signing so your team avoids reactive break-fix downtime."

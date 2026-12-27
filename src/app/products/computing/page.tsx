@@ -560,6 +560,7 @@ export default function ComputingPage() {
               { title: "Top 10 Laptop Buying Guide", url: "/products/computing/laptop-buying-guide" },
               { title: "Leasing vs. Buying Laptops", url: "/products/computing/leasing-vs-buying-corporate-laptops" },
               { title: "OEM Laptop Warranty & GST Guide", url: "/products/computing/business-laptop-warranty-comparison-india" },
+              { title: "Commercial vs Consumer Laptops", url: "/products/computing/commercial-vs-consumer-laptops" },
             ].map((guide, i) => (
               <FadeIn key={i} delay={i * 0.1}>
                 <Link href={guide.url} className="block group bg-white rounded-xl p-6 border border-primary/10 hover:shadow-md hover:border-primary/30 transition-all">

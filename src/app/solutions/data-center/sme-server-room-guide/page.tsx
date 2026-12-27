@@ -15,6 +15,11 @@ export const metadata: Metadata = buildPageMetadata({
 export default function GuidePage() {
   return (
     <GuideLayout
+      canonicalPath="/solutions/data-center/sme-server-room-guide"
+      breadcrumbParent={{ name: "Data Center", href: "/solutions/data-center" }}
+      datePublished="2026-12-26"
+      dateModified="2026-12-27"
+      reviewedLabel="27 Dec 2026"
       breadcrumbTopic="Server Room Guide"
       title="How to Build a Modern Server Room"
       description="Practical power, cooling, rack, and cabling guidelines for reliable SME server rooms in Mumbai offices."

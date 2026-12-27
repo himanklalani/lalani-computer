@@ -472,6 +472,12 @@ export default async function RepairCategoryPage({ params }: PageProps) {
               <span>MacBook Repair</span>
             </Link>
             <Link
+              href="/repair/repair-warranty-and-sla-policy"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary-light hover:text-white transition-colors"
+            >
+              <span>Repair Policy &amp; Warranty</span>
+            </Link>
+            <Link
               href="/repair"
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-primary-light hover:text-white transition-colors"
             >

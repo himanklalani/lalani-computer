@@ -15,6 +15,11 @@ export const metadata: Metadata = buildPageMetadata({
 export default function GuidePage() {
   return (
     <GuideLayout
+      canonicalPath="/solutions/custom-pc-builds/hardware-buying-guide"
+      breadcrumbParent={{ name: "Custom PC Builds", href: "/solutions/custom-pc-builds" }}
+      datePublished="2026-12-26"
+      dateModified="2026-12-27"
+      reviewedLabel="27 Dec 2026"
       breadcrumbTopic="Hardware Buying Guide"
       title="2027 IT Hardware Buying Guide"
       description="Select balanced CPUs, GPUs, memory, storage, and power supplies for workstations, office desktops, and gaming rigs."

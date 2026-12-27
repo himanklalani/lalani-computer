@@ -15,6 +15,11 @@ export const metadata: Metadata = buildPageMetadata({
 export default function GuidePage() {
   return (
     <GuideLayout
+      canonicalPath="/solutions/surveillance-security/cctv-buying-guide"
+      breadcrumbParent={{ name: "Surveillance & Security", href: "/solutions/surveillance-security" }}
+      datePublished="2026-12-26"
+      dateModified="2026-12-27"
+      reviewedLabel="27 Dec 2026"
       breadcrumbTopic="CCTV & Security Guide"
       title="CCTV & Security Buying Guide"
       description="Design an IP camera and access-control layout with clear night footage, PoE power budgeting, and adequate NVR retention."

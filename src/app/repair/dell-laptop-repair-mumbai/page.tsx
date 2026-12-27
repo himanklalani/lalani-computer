@@ -239,6 +239,7 @@ export default function DellLaptopRepairMumbaiPage() {
           <Link href="/repair/lenovo-thinkpad-repair-mumbai" className="text-primary hover:underline">Lenovo ThinkPad Repair</Link>
           <Link href="/repair/macbook-repair-mumbai" className="text-primary hover:underline">MacBook Repair Mumbai</Link>
           <Link href="/repair/motherboard-component-repair" className="text-primary hover:underline">Motherboard &amp; BIOS Repair</Link>
+          <Link href="/repair/repair-warranty-and-sla-policy" className="text-primary hover:underline">Repair Policy &amp; Warranty</Link>
           <Link href="/products/computing" className="text-primary hover:underline">New Dell Corporate Laptops</Link>
         </div>
       </Section>

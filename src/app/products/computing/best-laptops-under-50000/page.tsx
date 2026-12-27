@@ -5,6 +5,7 @@ import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { buttonClasses } from "@/components/ui/Button";
 import Link from "next/link";
+import { ArticleByline } from "@/components/ui/ArticleByline";
 import Image from "next/image";
 
 import { buildPageMetadata } from "@/lib/seo";
@@ -29,6 +30,8 @@ export default function BestLaptopsUnder50kPage() {
     "@graph": [
       {
         "@type": "Article",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-27",
         "headline": "Best Business Laptops Under ₹50,000 in India (2027 Guide)",
         "description": "Compare reliable office laptops under ₹50,000 from HP, Lenovo & Dell. See specs, RAM/SSD upgradeability, warranty notes & GST bulk quotes in Mumbai.",
         "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
@@ -97,6 +100,7 @@ export default function BestLaptopsUnder50kPage() {
               <Typography variant="lead" className="text-text-dark/80 text-xl">
                 For office teams under ₹50,000 per seat, prioritize anti-glare displays, fast NVMe SSD boot drives, TPM security, and easy RAM/SSD upgradeability over flashy consumer builds. Here are three practical HP, Lenovo, and Dell models we regularly supply for daily accounting, sales, and startup work.
               </Typography>
+            <ArticleByline reviewedDate="27 Dec 2026" className="mt-4" />
             </div>
           </FadeIn>
         </div>
@@ -181,6 +185,8 @@ export default function BestLaptopsUnder50kPage() {
                 <Link href="/products/computing/best-laptops-under-75000" className="text-primary hover:underline">Under ₹75,000 Picks</Link>
                 <span className="text-text-dark/30">|</span>
                 <Link href="/products/computing/laptop-buying-guide" className="text-primary hover:underline">Top 10 Buying Guide 2027</Link>
+                <span className="text-text-dark/30">|</span>
+                <Link href="/products/computing/commercial-vs-consumer-laptops" className="text-primary hover:underline">Commercial vs Consumer</Link>
                 <span className="text-text-dark/30">|</span>
                 <Link href="/repair" className="text-primary hover:underline">SSD/RAM Upgrades &amp; Repair</Link>
                 <span className="text-text-dark/30">|</span>

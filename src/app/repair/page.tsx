@@ -491,6 +491,7 @@ export default function RepairHubPage() {
             <Link href="/repair/lenovo-thinkpad-repair-mumbai" className="text-primary font-medium hover:underline">Lenovo ThinkPad</Link>, and{" "}
             <Link href="/repair/macbook-repair-mumbai" className="text-primary font-medium hover:underline">MacBook</Link>.{" "}
             View{" "}
+            <Link href="/repair/repair-warranty-and-sla-policy" className="text-primary font-medium hover:underline">repair policy &amp; warranty terms</Link>,{" "}
             <Link href="/locations" className="text-primary font-medium hover:underline">all Mumbai MMR corridors</Link>{" "}
             or{" "}
             <Link href="/locations/fort-south-mumbai" className="text-primary font-medium hover:underline">Fort &amp; South Mumbai IT services</Link>.{" "}

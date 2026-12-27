@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
+import { ArticleByline } from "@/components/ui/ArticleByline";
 import { ChevronRight, CheckCircle2, FileText } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
@@ -100,6 +101,8 @@ export default function BusinessLaptopWarrantyGuidePage() {
     "@graph": [
       {
         "@type": "Article",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-27",
         headline: "Business Laptop Warranty & GST Comparison for India (2027)",
         description:
           "Compare Dell ProSupport, Lenovo Premier Support, HP Care Pack, and AppleCare for Indian businesses plus HSN 8471 GST invoicing and serial-sheet procurement checks.",
@@ -152,6 +155,7 @@ export default function BusinessLaptopWarrantyGuidePage() {
             <Typography variant="lead">
               Compare Dell ProSupport, Lenovo Premier Support, HP Care Pack, and AppleCare alongside the exact GST invoicing and serial-sheet checks Indian procurement teams verify before raising a PO.
             </Typography>
+            <ArticleByline reviewedDate="27 Dec 2026" className="mt-4" />
           </FadeIn>
         </div>
       </Section>

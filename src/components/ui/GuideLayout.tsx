@@ -5,6 +5,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { buttonClasses } from "@/components/ui/Button";
 import { CheckCircle2, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { ArticleByline } from "@/components/ui/ArticleByline";
 
 export interface GuideSection {
   title: string;
@@ -15,6 +16,12 @@ export interface GuideSection {
 
 export interface GuideLayoutProps {
   breadcrumbTopic: string;
+  breadcrumbParent?: { name: string; href: string };
+  canonicalPath?: string;
+  datePublished?: string;
+  dateModified?: string;
+  reviewedLabel?: string;
+  scopeNote?: string;
   title: string;
   description: string;
   introTitle: string;
@@ -31,6 +38,12 @@ export interface GuideLayoutProps {
 
 export const GuideLayout: React.FC<GuideLayoutProps> = ({
   breadcrumbTopic,
+  breadcrumbParent = { name: "Solutions", href: "/solutions" },
+  canonicalPath,
+  datePublished = "2026-12-26",
+  dateModified = "2026-12-27",
+  reviewedLabel = "27 Dec 2026",
+  scopeNote,
   title,
   description,
   introTitle,
@@ -44,6 +57,11 @@ export const GuideLayout: React.FC<GuideLayoutProps> = ({
   ctaButtonText,
   ctaWhatsAppMessage
 }) => {
+  const fullUrl = canonicalPath
+    ? `https://www.lalanicomputers.com${canonicalPath}`
+    : undefined;
+  const parentUrl = `https://www.lalanicomputers.com${breadcrumbParent.href}`;
+
   return (
     <>
       <script
@@ -57,19 +75,15 @@ export const GuideLayout: React.FC<GuideLayoutProps> = ({
                 "headline": title,
                 "description": description,
                 "image": "https://www.lalanicomputers.com/logo.png",
+                "datePublished": datePublished,
+                "dateModified": dateModified,
                 "author": {
-                  "@type": "Organization",
-                  "name": "Lalani Computers",
-                  "url": "https://www.lalanicomputers.com"
+                  "@id": "https://www.lalanicomputers.com/#organization"
                 },
                 "publisher": {
-                  "@type": "Organization",
-                  "name": "Lalani Computers",
-                  "logo": {
-                    "@type": "ImageObject",
-                    "url": "https://www.lalanicomputers.com/logo.png"
-                  }
-                }
+                  "@id": "https://www.lalanicomputers.com/#organization"
+                },
+                ...(fullUrl ? { "mainEntityOfPage": fullUrl } : {})
               },
               {
                 "@type": "BreadcrumbList",
@@ -78,18 +92,19 @@ export const GuideLayout: React.FC<GuideLayoutProps> = ({
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "https://www.lalanicomputers.com/"
+                    "item": "https://www.lalanicomputers.com"
                   },
                   {
                     "@type": "ListItem",
                     "position": 2,
-                    "name": "Solutions",
-                    "item": "https://www.lalanicomputers.com/solutions"
+                    "name": breadcrumbParent.name,
+                    "item": parentUrl
                   },
                   {
                     "@type": "ListItem",
                     "position": 3,
-                    "name": breadcrumbTopic
+                    "name": breadcrumbTopic,
+                    ...(fullUrl ? { "item": fullUrl } : {})
                   }
                 ]
               }
@@ -101,9 +116,9 @@ export const GuideLayout: React.FC<GuideLayoutProps> = ({
         <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center gap-2 text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>
           <ChevronRight className="w-4 h-4 flex-shrink-0" />
-          <Link href="/solutions" className="hover:text-primary transition-colors">Solutions</Link>
+          <Link href={breadcrumbParent.href} className="hover:text-primary transition-colors">{breadcrumbParent.name}</Link>
           <ChevronRight className="w-4 h-4 flex-shrink-0" />
-          <span className="text-primary truncate">{breadcrumbTopic}</span>
+          <span className="text-primary">{breadcrumbTopic}</span>
         </div>
       </div>
 
@@ -111,9 +126,10 @@ export const GuideLayout: React.FC<GuideLayoutProps> = ({
         <div className="max-w-4xl mx-auto text-center px-4">
           <FadeIn>
             <Typography variant="h1" className="mb-6 leading-tight">{title}</Typography>
-            <Typography variant="lead" className="max-w-3xl mx-auto text-text-dark/80">
+            <Typography variant="lead" className="max-w-3xl mx-auto text-text-dark/80 mb-5">
               {description}
             </Typography>
+            <ArticleByline reviewedDate={reviewedLabel} scopeNote={scopeNote} />
           </FadeIn>
         </div>
       </Section>

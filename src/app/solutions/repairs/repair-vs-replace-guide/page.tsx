@@ -130,6 +130,11 @@ export default function RepairVsReplaceGuide() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(helperSchema) }} />
       <GuideLayout
+      canonicalPath="/solutions/repairs/repair-vs-replace-guide"
+      breadcrumbParent={{ name: "IT Repairs", href: "/repair" }}
+      datePublished="2026-12-26"
+      dateModified="2026-12-27"
+      reviewedLabel="27 Dec 2026"
       breadcrumbTopic="Repair vs Replace Guide"
       title="IT Hardware: Repair vs. Replace Guide 2027"
       description="Decide whether upgrading RAM/SSD, repairing a motherboard, or replacing aging laptops makes better financial sense for Mumbai teams."

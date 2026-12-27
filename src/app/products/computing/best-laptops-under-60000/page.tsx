@@ -5,6 +5,7 @@ import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { buttonClasses } from "@/components/ui/Button";
 import Link from "next/link";
+import { ArticleByline } from "@/components/ui/ArticleByline";
 import Image from "next/image";
 
 import { buildPageMetadata } from "@/lib/seo";
@@ -23,6 +24,8 @@ export default function BestLaptopsUnder60kPage() {
     "@graph": [
       {
         "@type": "Article",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-27",
         "headline": "Best Business Laptops Under ₹60,000 for Professionals (2027)",
         "description": "Compare business laptops under ₹60,000 from Lenovo, Dell & Acer for finance, sales and hybrid teams. Upgrade options, warranties & bulk GST quotes.",
         "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
@@ -70,6 +73,7 @@ export default function BestLaptopsUnder60kPage() {
               <Typography variant="lead" className="text-text-dark/80 text-xl">
                 When your budget stretches to ₹60,000, you enter the sweet spot of corporate computing. At this tier, you get powerful processors, premium build quality, and better thermal management. These are our top picks for heavy multitaskers and coders.
               </Typography>
+            <ArticleByline reviewedDate="27 Dec 2026" className="mt-4" />
             </div>
           </FadeIn>
         </div>

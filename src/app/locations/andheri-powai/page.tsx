@@ -180,6 +180,7 @@ export default function AndheriPowaiPage() {
           <Link href="/locations/bkc-lower-parel" className="text-primary hover:underline">BKC &amp; Lower Parel</Link>
           <Link href="/locations/thane-navi-mumbai" className="text-primary hover:underline">Thane &amp; Navi Mumbai</Link>
           <Link href="/repair/macbook-repair-mumbai" className="text-primary hover:underline">MacBook Repair Mumbai</Link>
+          <Link href="/solutions/custom-pc-builds/video-editing-workstations" className="text-primary hover:underline">4K Video Editing Builds</Link>
         </div>
       </Section>
     </>

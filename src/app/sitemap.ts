@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/clients`,
-      lastModified: lastMod,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.75,
     },
@@ -81,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Product category pages
     {
       url: `${BASE}/products/computing`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
@@ -137,7 +137,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/solutions/surveillance-security`,
-      lastModified: lastMod,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.75,
     },
@@ -157,7 +157,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Dedicated Repair & Maintenance Platform
     {
       url: `${BASE}/repair`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
@@ -209,6 +209,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.82,
     },
+    {
+      url: `${BASE}/repair/repair-warranty-and-sla-policy`,
+      lastModified: updatedDec27,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
 
     // Dedicated IT Asset Disposition (ITAD) & Buyback Platform (untouched)
     {
@@ -245,7 +251,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/clients/industries/healthcare`,
-      lastModified: lastMod,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
@@ -277,105 +283,141 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Nested Landing Pages
     {
       url: `${BASE}/products/computing/best-laptops-under-50000`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/products/computing/best-laptops-under-60000`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/products/computing/best-laptops-under-75000`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/products/computing/laptop-buying-guide`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/products/computing/business-laptop-warranty-comparison-india`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
+      changeFrequency: 'monthly',
+      priority: 0.82,
+    },
+    {
+      url: `${BASE}/products/computing/commercial-vs-consumer-laptops`,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.82,
     },
     {
       url: `${BASE}/solutions/custom-pc-builds`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.85,
+    },
+    {
+      url: `${BASE}/solutions/custom-pc-builds/cad-3d-rendering-workstations`,
+      lastModified: updatedDec27,
+      changeFrequency: 'monthly',
+      priority: 0.82,
+    },
+    {
+      url: `${BASE}/solutions/custom-pc-builds/ai-ml-gpu-workstations`,
+      lastModified: updatedDec27,
+      changeFrequency: 'monthly',
+      priority: 0.82,
+    },
+    {
+      url: `${BASE}/solutions/custom-pc-builds/trading-desk-pcs`,
+      lastModified: updatedDec27,
+      changeFrequency: 'monthly',
+      priority: 0.82,
+    },
+    {
+      url: `${BASE}/solutions/custom-pc-builds/video-editing-workstations`,
+      lastModified: updatedDec27,
+      changeFrequency: 'monthly',
+      priority: 0.82,
     },
 
     // B2B Content Assets
     {
       url: `${BASE}/solutions/office-setup/startup-checklist-2026`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/solutions/office-setup/mumbai-office-it-readiness-guide`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.82,
     },
     {
       url: `${BASE}/products/computing/leasing-vs-buying-corporate-laptops`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/solutions/data-center/sme-server-room-guide`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/solutions/custom-pc-builds/hardware-buying-guide`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/solutions/amc-support/amc-checklist`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/solutions/enterprise-servers-mumbai/server-buying-guide`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/solutions/office-network-setup-india/networking-guide`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
+      url: `${BASE}/solutions/office-network-setup-india/cat6-vs-cat6a-vs-fiber`,
+      lastModified: updatedDec27,
+      changeFrequency: 'monthly',
+      priority: 0.82,
+    },
+    {
       url: `${BASE}/solutions/storage-server-supplier-mumbai/storage-buying-guide`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/solutions/surveillance-security/cctv-buying-guide`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${BASE}/solutions/networking-wifi/wifi-setup-guide`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
@@ -389,7 +431,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/solutions/office-network-setup-india`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.85,
     },
@@ -421,7 +463,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Product sub-pages
     {
       url: `${BASE}/products/peripherals-power/workstation-buying-guide`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.75,
     },

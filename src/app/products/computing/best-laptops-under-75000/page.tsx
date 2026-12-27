@@ -5,6 +5,7 @@ import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { buttonClasses } from "@/components/ui/Button";
 import Link from "next/link";
+import { ArticleByline } from "@/components/ui/ArticleByline";
 import Image from "next/image";
 
 import { buildPageMetadata } from "@/lib/seo";
@@ -23,6 +24,8 @@ export default function BestLaptopsUnder75kPage() {
     "@graph": [
       {
         "@type": "Article",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-27",
         "headline": "Best Business Laptops Under ₹75,000 (2027 Guide)",
         "description": "Compare business laptops under ₹75,000 including Dell DC15250 i5, Lenovo IdeaPad Slim 3 i5 & HP 15 i5. Bulk GST quotes from Fort, Mumbai.",
         "image": "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
@@ -70,6 +73,7 @@ export default function BestLaptopsUnder75kPage() {
               <Typography variant="lead" className="text-text-dark/80 text-xl">
                 At ₹75,000, you are buying into premium enterprise territory. These laptops offer aluminum chassis, color-accurate displays, and top-tier Intel Core i5 processors. These are built for executives, creatives, and power users.
               </Typography>
+            <ArticleByline reviewedDate="27 Dec 2026" className="mt-4" />
             </div>
           </FadeIn>
         </div>

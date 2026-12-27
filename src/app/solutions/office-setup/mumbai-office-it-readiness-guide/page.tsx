@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
+import { ArticleByline } from "@/components/ui/ArticleByline";
 import { ChevronRight, CheckCircle2, ShieldAlert, Building2 } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
@@ -100,6 +101,8 @@ export default function MumbaiOfficeReadinessGuidePage() {
     "@graph": [
       {
         "@type": "Article",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-27",
         headline: "Mumbai Office Tower IT Readiness Guide: Cabling, Permits & ISP",
         description:
           "Pre-move IT checklist for Mumbai commercial towers in Fort, BKC, Lower Parel and Thane covering pre-ceiling cabling, night-work rules, pure copper vs CCA, and Fluke sign-off.",
@@ -152,6 +155,7 @@ export default function MumbaiOfficeReadinessGuidePage() {
             <Typography variant="lead">
               A practical field checklist for opening or relocating an office in Fort, BKC, Lower Parel, Andheri, Powai, Navi Mumbai, or Thane without cabling rework or missed move-in dates.
             </Typography>
+            <ArticleByline reviewedDate="27 Dec 2026" className="mt-4" />
           </FadeIn>
         </div>
       </Section>

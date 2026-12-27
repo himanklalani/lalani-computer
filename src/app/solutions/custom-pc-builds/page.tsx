@@ -8,6 +8,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
+import { WorkstationSpecBuilder } from "@/components/tools/WorkstationSpecBuilder";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/solutions/custom-pc-builds",
@@ -28,26 +29,26 @@ const buildTiers = [
   {
     tier: "Office & Accounting PC",
     specs: "Intel Core i3/i5 or Ryzen 5, 16GB DDR4/DDR5, 512GB NVMe SSD, 80+ Bronze PSU",
-    workloads: "Tally, ERP, Excel, browser-heavy corporate workflows, BPO/KPO seats",
-    timeline: "1-2 Days",
+    workloads: "ERP, Excel, browser-heavy corporate workflows, BPO/KPO seats",
+    timeline: "1 to 2 days",
   },
   {
     tier: "CAD / 3D Rendering Workstation",
-    specs: "Core i7/i9, Ryzen 9 or Xeon, 32GB-128GB RAM (ECC option), RTX / RTX Ada GPU, Dual NVMe",
+    specs: "Core i7/i9, Ryzen 9 or Xeon, 32GB to 128GB RAM (ECC option), RTX / RTX Ada GPU, Dual NVMe",
     workloads: "AutoCAD, Revit, Blender, SolidWorks, Premiere Pro, After Effects",
-    timeline: "2-4 Days",
+    timeline: "2 to 4 days",
   },
   {
     tier: "AI / Deep Learning GPU Rig",
-    specs: "Threadripper / Xeon / Ryzen 9, 64GB-256GB RAM, High-VRAM NVIDIA RTX GPU(s), 1000W+ Gold/Platinum PSU",
+    specs: "Threadripper / Xeon / Ryzen 9, 64GB to 256GB RAM, High-VRAM NVIDIA RTX GPU(s), 1000W+ Gold/Platinum PSU",
     workloads: "Local LLM inference, PyTorch/TensorFlow training, computer vision, simulation",
-    timeline: "3-5 Days",
+    timeline: "3 to 5 days",
   },
   {
     tier: "Performance Gaming PC",
     specs: "Ryzen 7/9 X3D or Core i5/i7/i9, 32GB DDR5, RTX 40-Series GPU, Airflow Chassis, AIO / Air Cooling",
     workloads: "1440p/4K competitive gaming, live streaming, content creation",
-    timeline: "2-3 Days",
+    timeline: "2 to 3 days",
   },
 ];
 
@@ -162,11 +163,41 @@ export default function CustomPCBuildsPage() {
               Don't settle for pre-built compromises. We design, assemble, and stress-test custom workstations for gamers, 3D animators, and heavy-duty corporate environments.
             </Typography>
             <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
-              <Link href="/contact" className={buttonClasses({ size: "lg" })}>Consult Our PC Builders</Link>
+              <a href="#workstation-builder" className={buttonClasses({ size: "lg" })}>Build Spec Sheet</a>
+              <Link href="/contact" className={buttonClasses({ variant: "secondary", size: "lg", className: "bg-white" })}>Consult Our PC Builders</Link>
             </div>
           </FadeIn>
         </div>
       </Section>
+
+      <section className="bg-warm-bg1/60 py-8 border-t border-b border-primary/10">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <p className="text-sm md:text-base text-text-dark/90 leading-relaxed font-medium">
+            Lalani Computers designs and assembles custom PCs and workstations in Fort, Mumbai for CAD, 3D rendering, AI GPU workloads, multi-monitor stock trading, and 4K video editing. Every build uses sealed OEM components logged by serial number, passes 24-hour thermal stress testing, and ships pan-India with GST HSN 8471 invoicing.
+          </p>
+        </div>
+      </section>
+
+      <section id="workstation-builder" className="scroll-mt-24 py-16 bg-warm-bg1/40 border-b border-primary/10">
+        <div className="max-w-6xl mx-auto px-4 md:px-6">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                name: "Workstation Spec-Sheet Builder",
+                applicationCategory: "UtilitiesApplication",
+                operatingSystem: "Web",
+                offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+                provider: { "@id": "https://www.lalanicomputers.com/#organization" },
+                url: "https://www.lalanicomputers.com/solutions/custom-pc-builds#workstation-builder",
+              }),
+            }}
+          />
+          <WorkstationSpecBuilder />
+        </div>
+      </section>
 
       <Section variant="white" className="border-t border-primary/10">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-12 items-center">
@@ -328,8 +359,12 @@ export default function CustomPCBuildsPage() {
               Read our expert advice on IT infrastructure.
             </Typography>
           </FadeIn>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
+              { title: "CAD & 3D Rendering Workstations", url: "/solutions/custom-pc-builds/cad-3d-rendering-workstations" },
+              { title: "AI, ML & Local LLM GPU Workstations", url: "/solutions/custom-pc-builds/ai-ml-gpu-workstations" },
+              { title: "Multi-Monitor Stock Trading PCs", url: "/solutions/custom-pc-builds/trading-desk-pcs" },
+              { title: "4K Video Editing Workstations", url: "/solutions/custom-pc-builds/video-editing-workstations" },
               { title: "2027 IT Hardware Buying Guide", url: "/solutions/custom-pc-builds/hardware-buying-guide" },
               { title: "Corporate Workstation & Dock Guide 2027", url: "/products/peripherals-power/workstation-buying-guide" },
             ].map((guide, i) => (

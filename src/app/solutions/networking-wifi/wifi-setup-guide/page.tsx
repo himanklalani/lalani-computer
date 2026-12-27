@@ -15,6 +15,11 @@ export const metadata: Metadata = buildPageMetadata({
 export default function GuidePage() {
   return (
     <GuideLayout
+      canonicalPath="/solutions/networking-wifi/wifi-setup-guide"
+      breadcrumbParent={{ name: "Networking & Wi-Fi", href: "/solutions/networking-wifi" }}
+      datePublished="2026-12-26"
+      dateModified="2026-12-27"
+      reviewedLabel="27 Dec 2026"
       breadcrumbTopic="Wi-Fi Setup Guide"
       title="Enterprise Wi-Fi Setup Guide"
       description="Fix dead zones, dropped calls, and unmanaged guest passwords with properly mapped enterprise Wi-Fi 6/6E access points."

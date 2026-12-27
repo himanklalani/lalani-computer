@@ -16,6 +16,11 @@ export const metadata: Metadata = buildPageMetadata({
 export default function GuidePage() {
   return (
     <GuideLayout
+      canonicalPath="/solutions/office-setup/startup-checklist-2026"
+      breadcrumbParent={{ name: "Office IT Setup", href: "/solutions/office-setup" }}
+      datePublished="2026-12-26"
+      dateModified="2026-12-27"
+      reviewedLabel="27 Dec 2026"
       breadcrumbTopic="Startup Checklist"
       title="2027 Startup IT Checklist"
       description="Plan networking, business laptops, UPS backup, and security before move-in day so your team works smoothly from Day 1."

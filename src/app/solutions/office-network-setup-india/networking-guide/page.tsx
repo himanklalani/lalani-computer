@@ -16,6 +16,11 @@ export const metadata: Metadata = buildPageMetadata({
 export default function GuidePage() {
   return (
     <GuideLayout
+      canonicalPath="/solutions/office-network-setup-india/networking-guide"
+      breadcrumbParent={{ name: "Office Network Setup", href: "/solutions/office-network-setup-india" }}
+      datePublished="2026-12-26"
+      dateModified="2026-12-27"
+      reviewedLabel="27 Dec 2026"
       breadcrumbTopic="Networking Guide"
       title="Office Networking Guide 2027"
       description="Stop dropped VoIP calls and Wi-Fi dead zones by planning structured cabling, switching, and firewalls correctly before moving in."
@@ -31,7 +36,7 @@ export default function GuidePage() {
           bullets: [
             {
               title: "CAT6 & CAT6A",
-              desc: "Never use CAT5e for a modern office. Standardize on pure copper CAT6 for gigabit speeds, or CAT6A if you anticipate 10Gbps requirements for video editing workstations."
+              desc: <>Never use CAT5e for a modern office. Standardize on pure copper CAT6 for gigabit speeds, or CAT6A if you anticipate 10Gbps requirements for video editing workstations. Compare <Link href="/solutions/office-network-setup-india/cat6-vs-cat6a-vs-fiber" className="text-primary font-semibold underline underline-offset-2 hover:opacity-80">Cat6 vs Cat6A vs Fiber</Link>.</>
             },
             {
               title: "Patch Panels",

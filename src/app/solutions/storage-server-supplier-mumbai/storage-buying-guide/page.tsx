@@ -15,6 +15,11 @@ export const metadata: Metadata = buildPageMetadata({
 export default function GuidePage() {
   return (
     <GuideLayout
+      canonicalPath="/solutions/storage-server-supplier-mumbai/storage-buying-guide"
+      breadcrumbParent={{ name: "Storage Servers", href: "/solutions/storage-server-supplier-mumbai" }}
+      datePublished="2026-12-26"
+      dateModified="2026-12-27"
+      reviewedLabel="27 Dec 2026"
       breadcrumbTopic="Storage Setup Guide"
       title="Storage & NAS Setup Guide 2027"
       description="Replace scattered external drives with centralized, RAID-protected NAS, SAN, or all-flash storage built for backups and multi-user access."

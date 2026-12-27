@@ -16,6 +16,11 @@ export const metadata: Metadata = buildPageMetadata({
 export default function GuidePage() {
   return (
     <GuideLayout
+      canonicalPath="/solutions/enterprise-servers-mumbai/server-buying-guide"
+      breadcrumbParent={{ name: "Enterprise Servers", href: "/solutions/enterprise-servers-mumbai" }}
+      datePublished="2026-12-26"
+      dateModified="2026-12-27"
+      reviewedLabel="27 Dec 2026"
       breadcrumbTopic="Server Buying Guide"
       title="Enterprise Server Buying Guide 2027"
       description="Compare tower, rack, and blade server architectures so you size compute, RAM, and RAID storage properly for business workloads."

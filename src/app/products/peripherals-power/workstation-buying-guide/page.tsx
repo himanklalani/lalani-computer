@@ -5,6 +5,7 @@ import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { buttonClasses } from "@/components/ui/Button";
 import Link from "next/link";
+import { ArticleByline } from "@/components/ui/ArticleByline";
 
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -22,6 +23,8 @@ export default function GuidePage() {
     "@graph": [
       {
         "@type": "Article",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-27",
         "headline": "The Complete Corporate Workstation & Accessories Guide 2027",
         "description": "Build consistent corporate desk setups with USB-C docks, dual monitors, ergonomic peripherals & sized UPS backup across Mumbai offices.",
         "url": "https://www.lalanicomputers.com/products/peripherals-power/workstation-buying-guide",
@@ -64,6 +67,7 @@ export default function GuidePage() {
             <Typography variant="lead">
               OEM docking stations, dual monitors, ergonomic peripherals: everything you need to build the perfect high-productivity desk setup.
             </Typography>
+            <ArticleByline reviewedDate="27 Dec 2026" className="mt-4" />
           </FadeIn>
         </div>
       </Section>
