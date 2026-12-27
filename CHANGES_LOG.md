@@ -919,19 +919,20 @@ CHANGE 37: SEO AUTHORITY EXPANSION -- DO NOW BATCH (+7 ROUTES & TOOL #5)
   pages) and public/llms.txt. Kept Footer unchanged (no /resources or
   /clients/case-studies links yet), lalanics@yahoo.co.in untouched, and
   report.md / gsc_seo_ai_visibility_report.md ignored.
+- Added SEO_AUTHORITY_EXPANSION_PLAN.md to repo root capturing the executed
+  DO NOW scope, permanently dropped routes, and 30-day deferred backlog.
 
 ================================================================================
 OVERALL STATUS -- DEC 27, 2026
 ================================================================================
 
-LOCAL:   44e5b6e (UI overflow fixes) + CHANGE 37 (88/88 static pages) ready
-         locally -- NOT pushed yet (owner-controlled push).
-DEFER:   30-day backlog: managed-vs-unmanaged-switches, 4 troubleshooting
-         guides (hardware-focused), /solutions/deployment-blueprints (once real
-         anonymized facts exist), and /resources + 3 printable PDFs (with
-         X-Robots-Tag: noindex on /downloads/*.pdf).
-POST:    After pushing, append |workstation_builder_used to GTM CE - Lalani Key
-         Events regex, resubmit sitemap.xml, and manually inspect the top 7-8
-         new/updated URLs in GSC.
+STATUS:  Pushed to origin main & client main (Dec 27, 2026) -- includes
+         44e5b6e (UI overflow fixes, 60/60 Chrome renders clean), 85ac3dd
+         (CHANGE 37: 88/88 static pages, 58/58 SSR OK, 100/100 Chrome renders
+         clean, 0 active orphans), and SEO_AUTHORITY_EXPANSION_PLAN.md.
+DEFER:   30-day backlog in SEO_AUTHORITY_EXPANSION_PLAN.md (review late Jan
+         2027 after GSC indexing & click movement).
+POST:    Append |workstation_builder_used to GTM CE - Lalani Key Events regex,
+         resubmit sitemap.xml, and manually inspect the priority URLs in GSC.
 ADMIN:   https://www.lalanicomputers.com/admin/leads/<ADMIN_SECRET_KEY>
-HANDOFF: PROJECT_HANDOFF_CONTEXT.md + SEO_AEO_GEO_CONTEXT.md
+HANDOFF: PROJECT_HANDOFF_CONTEXT.md + SEO_AEO_GEO_CONTEXT.md + SEO_AUTHORITY_EXPANSION_PLAN.md
