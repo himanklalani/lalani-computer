@@ -303,8 +303,12 @@ export default function AMCSupportPage() {
                 </table>
               </div>
               <p className="text-xs text-text-dark/65 mt-4 text-center">
-                Operating out of South Mumbai? See local dispatch details on our{" "}
-                <Link href="/locations/fort-south-mumbai" className="text-primary font-semibold hover:underline">Fort &amp; South Mumbai IT Services page</Link>.
+                Explore dispatch details by corridor:{" "}
+                <Link href="/locations" className="text-primary font-semibold hover:underline">All Service Areas</Link>,{" "}
+                <Link href="/locations/fort-south-mumbai" className="text-primary font-semibold hover:underline">Fort &amp; South Mumbai</Link>,{" "}
+                <Link href="/locations/bkc-lower-parel" className="text-primary font-semibold hover:underline">BKC &amp; Lower Parel</Link>,{" "}
+                <Link href="/locations/andheri-powai" className="text-primary font-semibold hover:underline">Andheri &amp; Powai</Link>, and{" "}
+                <Link href="/locations/thane-navi-mumbai" className="text-primary font-semibold hover:underline">Thane &amp; Navi Mumbai</Link>.
               </p>
             </FadeIn>
           </div>

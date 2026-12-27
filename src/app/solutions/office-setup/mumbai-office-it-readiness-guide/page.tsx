@@ -255,6 +255,7 @@ export default function MumbaiOfficeReadinessGuidePage() {
           </Typography>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link href="/solutions/office-network-setup-india"><Button>Open Network BOM Estimator</Button></Link>
+            <Link href="/products/office-electronics/boardroom-video-conferencing-guide"><Button variant="secondary">Boardroom AV Guide</Button></Link>
             <Link href="/solutions/office-setup"><Button variant="secondary">Turnkey Office IT Setup</Button></Link>
             <Link href="/solutions/data-center"><Button variant="secondary">Server Room Refresh</Button></Link>
             <Link href="/solutions/office-setup/startup-checklist-2026"><Button variant="secondary">2027 Startup IT Checklist</Button></Link>

@@ -491,12 +491,17 @@ export default function RepairHubPage() {
             </Link>
           </div>
           <p className="text-xs text-text-dark/60 text-center mt-6">
-            Need Dell-specific servicing? Visit{" "}
-            <Link href="/repair/dell-laptop-repair-mumbai" className="text-primary font-medium hover:underline">Dell laptop repair in Mumbai</Link>.{" "}
-            Operating near Kala Ghoda or Nariman Point? See{" "}
+            Brand-specific servicing (Mumbai MMR):{" "}
+            <Link href="/repair/dell-laptop-repair-mumbai" className="text-primary font-medium hover:underline">Dell</Link>,{" "}
+            <Link href="/repair/hp-laptop-repair-mumbai" className="text-primary font-medium hover:underline">HP</Link>,{" "}
+            <Link href="/repair/lenovo-thinkpad-repair-mumbai" className="text-primary font-medium hover:underline">Lenovo ThinkPad</Link>, and{" "}
+            <Link href="/repair/macbook-repair-mumbai" className="text-primary font-medium hover:underline">MacBook</Link>.{" "}
+            View{" "}
+            <Link href="/locations" className="text-primary font-medium hover:underline">all Mumbai MMR corridors</Link>{" "}
+            or{" "}
             <Link href="/locations/fort-south-mumbai" className="text-primary font-medium hover:underline">Fort &amp; South Mumbai IT services</Link>.{" "}
-            Have retired, unrepairable corporate hardware from an IT refresh? View our{" "}
-            <Link href="/buyback" className="text-primary font-medium hover:underline">corporate IT asset buyback page</Link>.
+            Retiring unrepairable corporate batches? See{" "}
+            <Link href="/buyback" className="text-primary font-medium hover:underline">corporate IT asset buyback</Link>.
           </p>
         </div>
       </Section>

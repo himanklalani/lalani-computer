@@ -459,16 +459,33 @@ export default async function RepairCategoryPage({ params }: PageProps) {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link
               href="/repair/dell-laptop-repair-mumbai"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-primary-light hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary-light hover:text-white transition-colors"
             >
-              <span>Dell Laptop Repair in Mumbai</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Dell Repair</span>
+            </Link>
+            <Link
+              href="/repair/hp-laptop-repair-mumbai"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary-light hover:text-white transition-colors"
+            >
+              <span>HP Repair</span>
+            </Link>
+            <Link
+              href="/repair/lenovo-thinkpad-repair-mumbai"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary-light hover:text-white transition-colors"
+            >
+              <span>Lenovo ThinkPad Repair</span>
+            </Link>
+            <Link
+              href="/repair/macbook-repair-mumbai"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary-light hover:text-white transition-colors"
+            >
+              <span>MacBook Repair</span>
             </Link>
             <Link
               href="/repair"
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-primary-light hover:text-white transition-colors"
             >
-              <span>View All IT Hardware Repair Services</span>
+              <span>All Repair Services</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

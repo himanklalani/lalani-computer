@@ -101,7 +101,8 @@ export default function FortSouthMumbaiPage() {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lalanicomputers.com" },
-          { "@type": "ListItem", "position": 2, "name": "Fort & South Mumbai IT Services", "item": "https://www.lalanicomputers.com/locations/fort-south-mumbai" },
+          { "@type": "ListItem", "position": 2, "name": "Service Areas", "item": "https://www.lalanicomputers.com/locations" },
+          { "@type": "ListItem", "position": 3, "name": "Fort & South Mumbai IT Services", "item": "https://www.lalanicomputers.com/locations/fort-south-mumbai" },
         ],
       },
       {
@@ -119,10 +120,11 @@ export default function FortSouthMumbaiPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Strictly 2-level breadcrumb (never link to /locations while no index exists) */}
       <div className="bg-warm-bg1 border-b border-primary/10">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex items-center gap-2 text-sm text-text-dark/60 font-medium">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center gap-2 text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+          <ChevronRight className="w-4 h-4 flex-shrink-0" />
+          <Link href="/locations" className="hover:text-primary transition-colors">Service Areas</Link>
           <ChevronRight className="w-4 h-4 flex-shrink-0" />
           <span className="text-primary">Fort &amp; South Mumbai IT Services</span>
         </div>
@@ -218,9 +220,11 @@ export default function FortSouthMumbaiPage() {
             In addition to South Mumbai, we coordinate scheduled pickups, hardware deliveries, and engineering visits across BKC, Lower Parel, Andheri, Powai, Navi Mumbai, Thane, and enterprise branches nationwide.
           </Typography>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href="/about"><Button variant="secondary">About Lalani Computers</Button></Link>
-            <Link href="/repair/dell-laptop-repair-mumbai"><Button variant="secondary">Dell Laptop Repair Mumbai</Button></Link>
-            <Link href="/clients"><Button variant="secondary">Enterprise Clients</Button></Link>
+            <Link href="/locations"><Button variant="secondary">All Service Areas</Button></Link>
+            <Link href="/locations/bkc-lower-parel"><Button variant="secondary">BKC &amp; Lower Parel</Button></Link>
+            <Link href="/locations/andheri-powai"><Button variant="secondary">Andheri &amp; Powai</Button></Link>
+            <Link href="/locations/thane-navi-mumbai"><Button variant="secondary">Thane &amp; Navi Mumbai</Button></Link>
+            <Link href="/repair/dell-laptop-repair-mumbai"><Button variant="secondary">Dell Repair Mumbai</Button></Link>
           </div>
         </div>
       </Section>

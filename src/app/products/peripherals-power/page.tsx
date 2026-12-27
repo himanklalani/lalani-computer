@@ -8,6 +8,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
+import { UpsLoadEstimator } from "@/components/tools/UpsLoadEstimator";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/products/peripherals-power",
@@ -143,6 +144,18 @@ export default function PeripheralsPowerPage() {
     }
   ];
 
+  const upsSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Office UPS kVA Load Estimator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://www.lalanicomputers.com/products/peripherals-power#ups-estimator",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "provider": { "@id": "https://www.lalanicomputers.com/#organization" },
+    "description": "Free load estimator to draft office UPS kVA capacity and topology (line-interactive vs. online double-conversion) for desktops, servers, and network racks.",
+  };
+
   return (
     <>
       <script
@@ -152,6 +165,10 @@ export default function PeripheralsPowerPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(upsSchema) }}
       />
       <script
         type="application/ld+json"
@@ -175,7 +192,8 @@ export default function PeripheralsPowerPage() {
               Essential peripherals and backup power that keep daily work moving. From ergonomic desk kits and commercial monitors to online UPS systems that protect office servers from voltage dips.
             </Typography>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/contact"><Button size="lg">Request a Quote</Button></Link>
+              <a href="#ups-estimator"><Button size="lg">Estimate UPS kVA Load</Button></a>
+              <Link href="/contact"><Button variant="secondary" size="lg">Request a Pan-India Quote</Button></Link>
             </div>
           </FadeIn>
         </div>
@@ -304,6 +322,24 @@ export default function PeripheralsPowerPage() {
           </div>
         </div>
       </Section>
+
+      <section id="ups-estimator" className="scroll-mt-24 py-16 bg-warm-bg1/50 border-t border-primary/10">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 space-y-8">
+          <div className="text-center max-w-3xl mx-auto">
+            <Typography variant="h2" className="mb-3">Interactive Office UPS kVA Load Estimator</Typography>
+            <Typography variant="lead">
+              Draft UPS capacity and topology for desktops, servers, switches, and NVR racks before requesting an APC or Vertiv GST quotation (supplied pan-India).
+            </Typography>
+          </div>
+          <UpsLoadEstimator />
+          <p className="text-xs text-text-dark/65 text-center">
+            Setting up complete desks with docks and dual monitors? Read the{" "}
+            <Link href="/products/peripherals-power/workstation-buying-guide" className="text-primary font-semibold hover:underline">
+              Corporate Workstation &amp; Dock Guide 2027
+            </Link>.
+          </p>
+        </div>
+      </section>
 
       <Section variant="light" className="border-t border-primary/10">
         <div className="max-w-4xl mx-auto mb-12 text-center">

@@ -122,6 +122,7 @@ export default function Footer() {
             <h3 className="text-white font-bold tracking-wider uppercase text-sm mb-6">Company</h3>
             <ul className="space-y-3.5">
               <FooterLink href="/about">About Us</FooterLink>
+              <FooterLink href="/locations">Service Areas</FooterLink>
               <FooterLink href="/locations/fort-south-mumbai">Fort &amp; South Mumbai IT</FooterLink>
               <FooterLink href="/clients">Our Clients</FooterLink>
               <FooterLink href="/clients/industries/bfsi">BFSI Solutions</FooterLink>

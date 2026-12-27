@@ -807,13 +807,46 @@ CHANGE 33: PHASE 5B /admin GTM GUARD & REPORT FILE GIT HYGIENE
   both via git rm --cached (keeping local copies on disk), and amended
   unpushed checkpoint commit to 4ea0687.
 
+CHANGE 34: PHASES 6, 7 & 8 (SERVICE AREAS, BRAND REPAIRS, TOOLS & AV GUIDE)
+---------------------------------------------------------------------------
+- Service scope locked: Fort, Mumbai is the only physical office. All
+  non-repair services (laptops, servers, storage, colocation, networking,
+  CCTV, office electronics, custom PC builds, software, UPS) ship/deploy
+  pan-India; hardware repairs stay scoped to Mumbai MMR.
+- Phase 6 (Service-Area Hubs & Index):
+  - NEW /locations (index hub)
+  - NEW /locations/bkc-lower-parel
+  - NEW /locations/andheri-powai
+  - NEW /locations/thane-navi-mumbai
+  - Upgraded /locations/fort-south-mumbai breadcrumb from 2-level to 3-level
+    (Home -> Service Areas -> Fort & South Mumbai IT Services) in UI and JSON-LD.
+  - Added Service Areas link to Footer, /about, /repair, and /solutions/amc-support.
+- Phase 7 (Independent Out-of-Warranty Brand Repair Pages, Mumbai MMR only):
+  - NEW /repair/hp-laptop-repair-mumbai
+  - NEW /repair/lenovo-thinkpad-repair-mumbai
+  - NEW /repair/macbook-repair-mumbai
+  - Cross-linked all 4 brand repair pages (Dell, HP, Lenovo ThinkPad, MacBook)
+    from /repair, /repair/[slug], and each sibling page.
+- Phase 8 (Second-Wave Spec-Sheet Tools & AV Guide):
+  - NEW src/components/tools/RepairDecisionHelper.tsx embedded on
+    /solutions/repairs/repair-vs-replace-guide#repair-decision-helper
+    (scroll-mt-24, SoftwareApplication schema, repair_decision_used handoff event).
+  - NEW src/components/tools/UpsLoadEstimator.tsx embedded on
+    /products/peripherals-power#ups-estimator
+    (scroll-mt-24, SoftwareApplication schema, ups_estimator_used handoff event).
+  - NEW /products/office-electronics/boardroom-video-conferencing-guide
+    linked from /products/office-electronics, /solutions/office-setup, and
+    /solutions/office-setup/mumbai-office-it-readiness-guide.
+- Updated src/app/sitemap.ts (selective updatedDec27 lastModified on new/edited
+  routes) and public/llms.txt. Phase 5C warehouse photos skipped per owner.
+
 ================================================================================
 OVERALL STATUS -- DEC 27, 2026
 ================================================================================
 
-LOCAL:   Phases 1-4 + Phase 5B GTM guard ready for user browser QA & push
-REMAIN:  Phase 5A browser QA/push/GSC, 5B ADMIN_SECRET_KEY + GTM blocking
-         trigger + email cutover (pending mailbox verification), 5C real Fort
-         photos, 5D GBP & citations, and data-gated Phases 6-8
+LOCAL:   Phases 1-4, 5B GTM guard, and Phases 6-8 ready locally (unpushed)
+REMAIN:  Owner-controlled push once additional planned features are done, GSC
+         indexing, Phase 5B ops (ADMIN_SECRET_KEY, GTM blocking trigger, GA4
+         Key Events, email cutover when verified), and Phase 5D GBP/citations
 ADMIN:   https://www.lalanicomputers.com/admin/leads/<ADMIN_SECRET_KEY>
 HANDOFF: PROJECT_HANDOFF_CONTEXT.md + SEO_AEO_GEO_CONTEXT.md

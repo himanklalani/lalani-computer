@@ -1,6 +1,6 @@
 # Lalani Computers AI Context
 
-> Machine-readable context file for Lalani Computers (Standard: https://llmstxt.org). Last updated: 2026-12-26.
+> Machine-readable context file for Lalani Computers (Standard: https://llmstxt.org). Last updated: 2026-12-27.
 
 ## Company Overview
 
@@ -22,7 +22,7 @@ Core focus areas:
 
 - Address: 59, Janmabhoomi Marg, Janmabhoomi Bhavan, Kala Ghoda, Fort, Mumbai, Maharashtra 400001
 - Coordinates: 18.9334801, 72.833117
-- Service Area: Fort, Kala Ghoda, Hutatma Chowk, CSMT, BKC, Lower Parel, Andheri, Powai, Navi Mumbai, Thane, Mumbai MMR, and Pan-India
+- Service Area: Only physical office is in Fort, Mumbai. All non-repair IT hardware, servers, colocation, networking, CCTV, AV, software, and office setup services are available pan-India. Doorstep and on-site hardware repairs cover Mumbai MMR (Fort, BKC, Lower Parel, Andheri, Powai, Navi Mumbai, Thane).
 - Phone / WhatsApp: +91 93233 32850
 - Email: lalanics@yahoo.co.in
 - Website: https://www.lalanicomputers.com
@@ -75,12 +75,20 @@ Core focus areas:
 - [AMC Checklist 2027](https://www.lalanicomputers.com/solutions/amc-support/amc-checklist)
 - [Repair vs. Replace Guide 2027](https://www.lalanicomputers.com/solutions/repairs/repair-vs-replace-guide)
 - [CCTV Buying Guide 2027](https://www.lalanicomputers.com/solutions/surveillance-security/cctv-buying-guide)
+- [Boardroom AV & Video Conferencing Guide 2027](https://www.lalanicomputers.com/products/office-electronics/boardroom-video-conferencing-guide)
 - [Startup IT Setup Checklist 2027](https://www.lalanicomputers.com/solutions/office-setup/startup-checklist-2026)
 
-### Local & Brand-Specific Pages
+### Service Area Hubs & Brand-Specific Repair Pages
 
+- [All Service Areas (Mumbai MMR & Pan-India)](https://www.lalanicomputers.com/locations)
 - [Fort & South Mumbai IT Services](https://www.lalanicomputers.com/locations/fort-south-mumbai)
+- [BKC, Worli & Lower Parel IT Services](https://www.lalanicomputers.com/locations/bkc-lower-parel)
+- [Andheri, Goregaon & Powai IT Services](https://www.lalanicomputers.com/locations/andheri-powai)
+- [Thane & Navi Mumbai IT Services](https://www.lalanicomputers.com/locations/thane-navi-mumbai)
 - [Dell Laptop Repair in Mumbai](https://www.lalanicomputers.com/repair/dell-laptop-repair-mumbai)
+- [HP Laptop Repair in Mumbai](https://www.lalanicomputers.com/repair/hp-laptop-repair-mumbai)
+- [Lenovo ThinkPad Repair in Mumbai](https://www.lalanicomputers.com/repair/lenovo-thinkpad-repair-mumbai)
+- [MacBook Air & Pro Repair in Mumbai](https://www.lalanicomputers.com/repair/macbook-repair-mumbai)
 
 ## Key Brand Partners
 

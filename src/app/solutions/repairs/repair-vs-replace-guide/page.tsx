@@ -1,5 +1,6 @@
 import React from "react";
 import { GuideLayout } from "@/components/ui/GuideLayout";
+import { RepairDecisionHelper } from "@/components/tools/RepairDecisionHelper";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -116,8 +117,22 @@ export default function RepairVsReplaceGuide() {
     { age: "5+ years or no TPM 2.0", symptom: "Heavy corrosion, obsolete CPU, OS compliance block", bestPath: "Replace with new commercial laptop", why: "Avoids repeat downtime and restores Windows 11 security and battery life." },
   ];
 
+  const helperSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Repair vs. Upgrade vs. Replace Helper",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    url: "https://www.lalanicomputers.com/solutions/repairs/repair-vs-replace-guide#repair-decision-helper",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+    provider: { "@id": "https://www.lalanicomputers.com/#organization" },
+    description: "Free decision helper to check whether upgrading RAM/SSD, repairing a fault, or replacing an aging office laptop or desktop makes practical sense.",
+  };
+
   return (
-    <GuideLayout
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(helperSchema) }} />
+      <GuideLayout
       breadcrumbTopic="Repair vs Replace Guide"
       title="IT Hardware: Repair vs. Replace Guide 2027"
       description="Decide whether upgrading RAM/SSD, repairing a motherboard, or replacing aging laptops makes better financial sense for Mumbai teams."
@@ -127,27 +142,32 @@ export default function RepairVsReplaceGuide() {
         "In this guide, our Fort, Mumbai hardware engineers break down the exact checkpoints we use before recommending repair, upgrade, or replacement."
       ]}
       afterIntro={
-        <div className="overflow-x-auto bg-white rounded-2xl border border-primary/10 shadow-sm mt-8">
-          <table className="w-full text-left border-collapse min-w-[640px] text-sm">
-            <thead>
-              <tr className="bg-primary text-white">
-                <th className="py-3.5 px-4 font-semibold">Device Age</th>
-                <th className="py-3.5 px-4 font-semibold">Observed Symptom</th>
-                <th className="py-3.5 px-4 font-semibold">Recommended Path</th>
-                <th className="py-3.5 px-4 font-semibold">Why</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-primary/10 text-text-dark/85">
-              {decisionMatrix.map((row) => (
-                <tr key={row.age + row.symptom} className="hover:bg-warm-bg1/50 transition-colors">
-                  <td className="py-3.5 px-4 font-semibold text-primary whitespace-nowrap">{row.age}</td>
-                  <td className="py-3.5 px-4">{row.symptom}</td>
-                  <td className="py-3.5 px-4 font-medium">{row.bestPath}</td>
-                  <td className="py-3.5 px-4">{row.why}</td>
+        <div className="space-y-8 mt-8">
+          <div id="repair-decision-helper" className="scroll-mt-24">
+            <RepairDecisionHelper />
+          </div>
+          <div className="overflow-x-auto bg-white rounded-2xl border border-primary/10 shadow-sm">
+            <table className="w-full text-left border-collapse min-w-[640px] text-sm">
+              <thead>
+                <tr className="bg-primary text-white">
+                  <th className="py-3.5 px-4 font-semibold">Device Age</th>
+                  <th className="py-3.5 px-4 font-semibold">Observed Symptom</th>
+                  <th className="py-3.5 px-4 font-semibold">Recommended Path</th>
+                  <th className="py-3.5 px-4 font-semibold">Why</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-primary/10 text-text-dark/85">
+                {decisionMatrix.map((row) => (
+                  <tr key={row.age + row.symptom} className="hover:bg-warm-bg1/50 transition-colors">
+                    <td className="py-3.5 px-4 font-semibold text-primary whitespace-nowrap">{row.age}</td>
+                    <td className="py-3.5 px-4">{row.symptom}</td>
+                    <td className="py-3.5 px-4 font-medium">{row.bestPath}</td>
+                    <td className="py-3.5 px-4">{row.why}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       }
       sections={sections}
@@ -180,5 +200,6 @@ export default function RepairVsReplaceGuide() {
       ctaButtonText="Book Doorstep Diagnostic"
       ctaWhatsAppMessage="Hi, I would like to get a diagnostic assessment for my IT hardware to see if it should be repaired or replaced."
     />
+    </>
   );
 }

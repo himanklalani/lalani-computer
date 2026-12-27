@@ -264,6 +264,7 @@ export default function OfficeSetupPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {[
               { title: "Mumbai Office Tower IT Readiness Guide", url: "/solutions/office-setup/mumbai-office-it-readiness-guide" },
+              { title: "Boardroom AV & Video Conferencing Guide 2027", url: "/products/office-electronics/boardroom-video-conferencing-guide" },
               { title: "2027 Startup IT Checklist", url: "/solutions/office-setup/startup-checklist-2026" },
               { title: "Office Networking Guide 2027", url: "/solutions/office-network-setup-india/networking-guide" },
               { title: "Corporate Workstation & Dock Guide 2027", url: "/products/peripherals-power/workstation-buying-guide" },

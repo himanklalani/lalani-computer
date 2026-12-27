@@ -263,6 +263,7 @@ export default function OfficeElectronicsPage() {
             </Typography>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link href="/solutions/office-setup"><Button>Complete Office IT Setup</Button></Link>
+              <Link href="/products/office-electronics/boardroom-video-conferencing-guide"><Button variant="secondary">Boardroom AV Guide 2027</Button></Link>
               <Link href="/solutions/amc-support"><Button variant="secondary">Printer &amp; Office AMC</Button></Link>
               <Link href="/products/computing"><Button variant="secondary">Corporate Laptops</Button></Link>
             </div>

@@ -6,6 +6,7 @@ const BASE = process.env.NODE_ENV === 'production'
 
 const lastMod = new Date('2025-05-01')
 const updatedDec2026 = new Date('2026-12-26')
+const updatedDec27 = new Date('2026-12-27')
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -47,10 +48,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
     {
+      url: `${BASE}/locations`,
+      lastModified: updatedDec27,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: `${BASE}/locations/fort-south-mumbai`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
       priority: 0.85,
+    },
+    {
+      url: `${BASE}/locations/bkc-lower-parel`,
+      lastModified: updatedDec27,
+      changeFrequency: 'monthly',
+      priority: 0.82,
+    },
+    {
+      url: `${BASE}/locations/andheri-powai`,
+      lastModified: updatedDec27,
+      changeFrequency: 'monthly',
+      priority: 0.82,
+    },
+    {
+      url: `${BASE}/locations/thane-navi-mumbai`,
+      lastModified: updatedDec27,
+      changeFrequency: 'monthly',
+      priority: 0.82,
     },
 
     // Product category pages
@@ -74,9 +99,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/products/office-electronics`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'weekly',
       priority: 0.75,
+    },
+    {
+      url: `${BASE}/products/office-electronics/boardroom-video-conferencing-guide`,
+      lastModified: updatedDec27,
+      changeFrequency: 'monthly',
+      priority: 0.8,
     },
     {
       url: `${BASE}/products/software`,
@@ -86,9 +117,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/products/peripherals-power`,
-      lastModified: lastMod,
+      lastModified: updatedDec27,
       changeFrequency: 'weekly',
-      priority: 0.75,
+      priority: 0.8,
     },
 
     // Turnkey Solutions pages
@@ -156,9 +187,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/repair/dell-laptop-repair-mumbai`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'weekly',
       priority: 0.85,
+    },
+    {
+      url: `${BASE}/repair/hp-laptop-repair-mumbai`,
+      lastModified: updatedDec27,
+      changeFrequency: 'weekly',
+      priority: 0.82,
+    },
+    {
+      url: `${BASE}/repair/lenovo-thinkpad-repair-mumbai`,
+      lastModified: updatedDec27,
+      changeFrequency: 'weekly',
+      priority: 0.82,
+    },
+    {
+      url: `${BASE}/repair/macbook-repair-mumbai`,
+      lastModified: updatedDec27,
+      changeFrequency: 'weekly',
+      priority: 0.82,
     },
 
     // Dedicated IT Asset Disposition (ITAD) & Buyback Platform (untouched)
@@ -364,9 +413,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/solutions/repairs/repair-vs-replace-guide`,
-      lastModified: updatedDec2026,
+      lastModified: updatedDec27,
       changeFrequency: 'monthly',
-      priority: 0.78,
+      priority: 0.82,
     },
 
     // Product sub-pages
