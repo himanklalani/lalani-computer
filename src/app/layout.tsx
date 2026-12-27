@@ -168,7 +168,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body suppressHydrationWarning className="min-h-full flex flex-col relative overflow-x-hidden">
+      <body suppressHydrationWarning className="min-h-full flex flex-col relative overflow-x-clip">
         <CookieConsentProvider>
           <GTMScript />
           <CookieConsentBanner />
@@ -181,7 +181,7 @@ export default function RootLayout({
             Skip to main content
           </a>
           <Navbar />
-          <main id="main-content" className="flex-grow flex flex-col pt-20 md:pt-24">
+          <main id="main-content" className="scroll-mt-24 flex-grow flex flex-col pt-20 md:pt-24">
             {children}
           </main>
           <Footer />

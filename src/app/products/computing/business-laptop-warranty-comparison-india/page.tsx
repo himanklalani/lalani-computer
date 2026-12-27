@@ -5,7 +5,7 @@ import { ChevronRight, CheckCircle2, FileText } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -235,11 +235,11 @@ export default function BusinessLaptopWarrantyGuidePage() {
             Send us your target specs or headcount and receive a clean HSN 8471 GST quotation with exact OEM warranty tiers listed.
           </Typography>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href="/products/computing"><Button>Corporate Laptops &amp; Desktops</Button></Link>
-            <Link href="/products/computing/best-laptops-under-50000"><Button variant="secondary">Under ₹50,000 Picks</Button></Link>
-            <Link href="/products/computing/leasing-vs-buying-corporate-laptops"><Button variant="secondary">Leasing vs. Buying</Button></Link>
-            <Link href="/clients/industries/bfsi"><Button variant="secondary">BFSI IT Solutions</Button></Link>
-            <Link href="/solutions/amc-support/amc-checklist"><Button variant="secondary">2027 IT AMC Checklist</Button></Link>
+            <Link href="/products/computing" className={buttonClasses()}>Corporate Laptops &amp; Desktops</Link>
+            <Link href="/products/computing/best-laptops-under-50000" className={buttonClasses({ variant: "secondary" })}>Under ₹50,000 Picks</Link>
+            <Link href="/products/computing/leasing-vs-buying-corporate-laptops" className={buttonClasses({ variant: "secondary" })}>Leasing vs. Buying</Link>
+            <Link href="/clients/industries/bfsi" className={buttonClasses({ variant: "secondary" })}>BFSI IT Solutions</Link>
+            <Link href="/solutions/amc-support/amc-checklist" className={buttonClasses({ variant: "secondary" })}>2027 IT AMC Checklist</Link>
           </div>
         </div>
       </Section>

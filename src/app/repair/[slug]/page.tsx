@@ -20,7 +20,7 @@ import {
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { RepairServiceBooking } from "@/components/conversion/RepairServiceBooking";
 import { REPAIR_CATEGORIES, RepairCategory, PRIMARY_REPAIR_CATEGORIES } from "@/lib/data/repairData";
@@ -204,22 +204,16 @@ export default async function RepairCategoryPage({ params }: PageProps) {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a href="#service-booking">
-                <Button size="lg" className="w-full sm:w-auto bg-primary text-white hover:bg-primary-light">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
+              <a href="#service-booking" className={buttonClasses({ size: "lg", className: "w-full sm:w-auto bg-primary text-white hover:bg-primary-light" })}>
                   Book Doorstep / On-Site Repair
-                </Button>
-              </a>
+                </a>
               <a
                 href={`https://wa.me/919323332850?text=${encodeURIComponent(whatsAppMessage)}`}
                 target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto"
-              >
-                <Button variant="secondary" size="lg" className="w-full sm:w-auto bg-[#25D366] hover:bg-[#1EBE5D] text-white border-0">
+                rel="noopener noreferrer" className={buttonClasses({ variant: "whatsapp", size: "lg", className: "w-full sm:w-auto" })}>
                   Discuss on WhatsApp
-                </Button>
-              </a>
+                </a>
             </div>
           </FadeIn>
         </div>
@@ -298,7 +292,7 @@ export default async function RepairCategoryPage({ params }: PageProps) {
 
           {/* Supported Hardware Brands */}
           <div className="mt-12 p-6 rounded-2xl bg-white/5 border border-white/10 text-center">
-            <div className="text-xs font-bold uppercase tracking-wider text-primary-light mb-3">
+            <div className="text-xs font-semibold text-primary-light mb-3">
               Supported Hardware Platforms & Manufacturers
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2.5">
@@ -343,7 +337,7 @@ export default async function RepairCategoryPage({ params }: PageProps) {
       </Section>
 
       {/* Embedded Service Booking Component */}
-      <section id="service-booking" className="py-16 bg-warm-bg1/40 border-t border-primary/10">
+      <section id="service-booking" className="scroll-mt-24 py-16 bg-warm-bg1/40 border-t border-primary/10">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl font-extrabold mb-3">
@@ -366,18 +360,14 @@ export default async function RepairCategoryPage({ params }: PageProps) {
               For recurring office support, cover your laptops, desktops, servers, and LAN under a Mumbai corporate AMC. If older units cost more to repair than replace, request a GST quote on new commercial laptops or servers.
             </p>
 
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <Link href="/solutions/amc-support" className="flex-1 sm:flex-none">
-                <Button size="md" className="w-full sm:w-auto whitespace-nowrap bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+            <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+              <Link href="/solutions/amc-support" className={buttonClasses({ size: "md", className: "flex-1 sm:flex-none w-full sm:w-auto bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 text-sm shadow-md transition-all flex items-center justify-center gap-2" })}>
                   <span>Explore Corporate AMC</span>
                   <ArrowRight className="w-4 h-4" />
-                </Button>
-              </Link>
-              <Link href={slug === "servers" ? "/products/servers" : "/products/computing"} className="flex-1 sm:flex-none">
-                <Button variant="secondary" size="md" className="w-full sm:w-auto whitespace-nowrap bg-white hover:bg-warm-bg1 text-text-dark border-primary/20 font-semibold py-3 px-6 text-sm rounded-xl transition-all">
+                </Link>
+              <Link href={slug === "servers" ? "/products/servers" : "/products/computing"} className={buttonClasses({ variant: "secondary", size: "md", className: "flex-1 sm:flex-none w-full sm:w-auto bg-white hover:bg-warm-bg1 text-text-dark border-primary/20 font-semibold py-3 px-6 text-sm transition-all" })}>
                   {slug === "servers" ? "View New Servers" : "View Corporate Laptops"}
-                </Button>
-              </Link>
+                </Link>
             </div>
             <p className="text-xs text-text-dark/65 pt-1">
               Retiring an entire damaged corporate batch? See our{" "}
@@ -421,7 +411,7 @@ export default async function RepairCategoryPage({ params }: PageProps) {
                 className="bg-white/5 rounded-2xl p-6 border border-white/10 hover:border-primary-light/40 transition-all flex flex-col justify-between group"
               >
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-primary-light">
+                  <span className="text-xs font-semibold text-primary-light">
                     {sibling.turnaroundTime}
                   </span>
                   <h3 className="text-lg font-heading font-bold text-white mt-1 mb-2 group-hover:text-primary-light transition-colors">

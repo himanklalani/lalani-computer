@@ -2,7 +2,7 @@ import React from "react";
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { CheckCircle2, Headphones, Monitor, Server, Wifi, HardDrive, Shield } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -90,7 +90,7 @@ export default function BPOPage() {
         }}
       />
       <div className="bg-warm-bg1 border-b border-primary/10">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex items-center gap-2 text-sm text-text-dark/60 font-medium">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center gap-2 text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>
           <span>/</span>
           <Link href="/clients" className="hover:text-primary transition-colors">Clients</Link>
@@ -106,9 +106,9 @@ export default function BPOPage() {
             <Typography variant="lead">
               Mass-deploy 500 to 5,000+ agent seats with pre-configured hardware kits. Each seat arrives in a single box so you can plug in and go live in minutes.
             </Typography>
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/contact"><Button size="lg">Get a Bulk Seat Quote</Button></Link>
-              <Link href="/solutions"><Button variant="secondary" size="lg">View Our Process</Button></Link>
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
+              <Link href="/contact" className={buttonClasses({ size: "lg" })}>Get a Bulk Seat Quote</Link>
+              <Link href="/solutions" className={buttonClasses({ variant: "secondary", size: "lg" })}>View Our Process</Link>
             </div>
           </FadeIn>
         </div>
@@ -132,7 +132,7 @@ export default function BPOPage() {
                   <Typography variant="h3" className="text-lg">{kit.name}</Typography>
                 </div>
                 <div className="bg-white rounded-xl p-4 border border-primary/5 mb-4 flex-grow">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-primary/60 mb-2">What&apos;s in the Box</p>
+                  <p className="text-xs font-semibold text-primary/75 mb-2.5">What&apos;s in the Box</p>
                   <ul className="space-y-1.5">
                     {kit.contents.map((item, j) => (
                       <li key={j} className="flex items-start text-sm">
@@ -156,7 +156,7 @@ export default function BPOPage() {
             <Typography variant="lead" className="mb-8">
               Tell us your seat count and go-live date, and we&apos;ll deliver identical, pre-configured kits ready for your IT team to deploy at scale.
             </Typography>
-            <Link href="/contact"><Button size="lg">Request a Bulk Seat Quote</Button></Link>
+            <Link href="/contact" className={buttonClasses({ size: "lg" })}>Request a Bulk Seat Quote</Link>
           </div>
         </FadeIn>
       </Section>

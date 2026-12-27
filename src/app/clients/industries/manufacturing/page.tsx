@@ -2,7 +2,7 @@ import React from "react";
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { CheckCircle2, Factory, Wifi, Camera, Monitor, Server, Thermometer } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -90,7 +90,7 @@ export default function ManufacturingPage() {
         }}
       />
       <div className="bg-warm-bg1 border-b border-primary/10">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex items-center gap-2 text-sm text-text-dark/60 font-medium">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center gap-2 text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>
           <span>/</span>
           <Link href="/clients" className="hover:text-primary transition-colors">Clients</Link>
@@ -106,9 +106,9 @@ export default function ManufacturingPage() {
             <Typography variant="lead">
               Industrial-grade IT kits built for factory floors: vibration-proof, dust-sealed, and engineered for 24/7 uptime alongside heavy machinery.
             </Typography>
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/contact"><Button size="lg">Get a Plant IT Quote</Button></Link>
-              <Link href="/solutions"><Button variant="secondary" size="lg">View Our Process</Button></Link>
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
+              <Link href="/contact" className={buttonClasses({ size: "lg" })}>Get a Plant IT Quote</Link>
+              <Link href="/solutions" className={buttonClasses({ variant: "secondary", size: "lg" })}>View Our Process</Link>
             </div>
           </FadeIn>
         </div>
@@ -132,7 +132,7 @@ export default function ManufacturingPage() {
                   <Typography variant="h3" className="text-lg">{kit.name}</Typography>
                 </div>
                 <div className="bg-white rounded-xl p-4 border border-primary/5 mb-4 flex-grow">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-primary/60 mb-2">What&apos;s in the Box</p>
+                  <p className="text-xs font-semibold text-primary/75 mb-2.5">What&apos;s in the Box</p>
                   <ul className="space-y-1.5">
                     {kit.contents.map((item, j) => (
                       <li key={j} className="flex items-start text-sm">
@@ -156,7 +156,7 @@ export default function ManufacturingPage() {
             <Typography variant="lead" className="mb-8">
               Share your plant layout and production line count, and we&apos;ll deliver zone-wise kits with industrial-grade hardware recommendations.
             </Typography>
-            <Link href="/contact"><Button size="lg">Request a Plant IT Quote</Button></Link>
+            <Link href="/contact" className={buttonClasses({ size: "lg" })}>Request a Plant IT Quote</Link>
           </div>
         </FadeIn>
       </Section>

@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { Phone, ArrowRight, X, Wrench, MessageCircle, Building, Laptop, Recycle, HardDrive } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { trackEvent } from "@/lib/analytics";
 
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -18,8 +18,8 @@ const QUOTATION_OPTIONS = [
   {
     icon: Laptop,
     label: "Laptop / Desktop",
-    sub: "Procurement, purchase & corporate lease",
-    message: "Hi Lalani Computers, I would like to request a quotation for Laptop / Desktop procurement (buy /  lease). Please share available models and corporate pricing.",
+    sub: "Bulk corporate & office hardware quotes",
+    message: "Hi Lalani Computers, I would like to request a quotation for Laptop / Desktop procurement (new GST-invoiced hardware). Please share available models and corporate pricing.",
   },
   {
     icon: Wrench,
@@ -150,7 +150,7 @@ export function StickyConversionBar() {
       {/* Options Popup / Dropdown */}
       <div className="fixed inset-x-3 bottom-[64px] md:inset-auto md:absolute md:bottom-full md:right-0 md:mb-3 md:w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden z-50 animate-in fade-in slide-in-from-bottom-2 duration-200">
         <div className="flex items-center justify-between px-4 pt-3.5 pb-2 border-b border-gray-100">
-          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Select Quotation Category</p>
+          <p className="text-xs font-semibold text-text-dark/70">Select Quotation Category</p>
           <button
             type="button"
             onClick={() => setIsDropdownOpen(false)}
@@ -204,7 +204,7 @@ export function StickyConversionBar() {
           </a>
           <a href="tel:+919323332850" aria-label="Call Lalani Computers"
             onClick={() => trackEvent("phone_click", { source: "sticky_bar_mobile" })}
-            className="w-10 h-10 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white flex items-center justify-center flex-shrink-0 shadow-md active:scale-95 transition-all">
+            className="w-10 h-10 rounded-xl bg-primary hover:bg-primary-dark text-white flex items-center justify-center flex-shrink-0 shadow-md active:scale-95 transition-all">
             <Phone className="w-4 h-4 fill-current text-white" />
           </a>
           <div ref={isQuotationAction ? dropdownRef : undefined} className="flex-1 min-w-0 relative">
@@ -223,28 +223,36 @@ export function StickyConversionBar() {
 
         {/* Desktop */}
         <div className="hidden md:flex items-center justify-between gap-3 w-full">
-          <div className="flex items-center gap-3 text-left">
+          <div className="flex items-center gap-3 text-left min-w-0 flex-1">
             <div className="w-10 h-10 rounded-xl bg-primary-light/20 border border-white/20 items-center justify-center flex-shrink-0 flex">
               <Icon className="w-5 h-5 text-primary-light" />
             </div>
-            <div>
-              <h4 className="text-sm font-heading font-bold text-white leading-tight">{ctaTitle}</h4>
+            <div className="min-w-0">
+              <h4 className="text-sm font-heading font-bold text-white leading-tight truncate">{ctaTitle}</h4>
               <p className="text-xs text-beige/80 mt-0.5 line-clamp-1">{ctaSubtitle}</p>
             </div>
           </div>
-          <div className="flex items-center justify-end gap-2.5">
+          <div className="flex items-center justify-end gap-2.5 flex-shrink-0">
             <div ref={isQuotationAction ? dropdownRef : undefined} className="relative">
               <button type="button" id="sticky-request-quotation-desktop" onClick={handleActionClick}
-                className="text-xs font-semibold px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all flex items-center gap-1.5">
+                className="text-xs font-semibold px-3.5 py-2 min-h-[2.5rem] rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all flex items-center gap-1.5 whitespace-nowrap">
                 <span>{actionButtonText}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
               </button>
               {isQuotationAction && isDropdownOpen && <DropdownMenu />}
             </div>
-            <a href={`https://wa.me/919323332850?text=${encodeURIComponent(whatsAppMessage)}`} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("whatsapp_click", { source: "sticky_bar_desktop" })}>
-              <Button size="sm" className="bg-[#25D366] hover:bg-[#1EBE5D] text-white border-0 text-xs px-3.5 py-2 flex items-center justify-center gap-1.5 shadow-sm">
-                <span>WhatsApp Us</span>
-              </Button>
+            <a
+              href={`https://wa.me/919323332850?text=${encodeURIComponent(whatsAppMessage)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent("whatsapp_click", { source: "sticky_bar_desktop" })}
+              className={buttonClasses({
+                variant: "whatsapp",
+                size: "sm",
+                className: "text-xs px-3.5 gap-1.5 whitespace-nowrap",
+              })}
+            >
+              <span>WhatsApp Us</span>
             </a>
             <a href="tel:+919323332850" onClick={() => trackEvent("phone_click", { source: "sticky_bar_desktop" })} className="hidden lg:flex items-center gap-1 text-xs text-beige hover:text-white px-2 py-1.5 font-medium">
               <Phone className="w-3.5 h-3.5 text-primary-light" />

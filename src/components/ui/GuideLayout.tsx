@@ -2,7 +2,7 @@ import React from "react";
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { CheckCircle2, ChevronRight } from "lucide-react";
 import Link from "next/link";
 
@@ -206,15 +206,17 @@ export const GuideLayout: React.FC<GuideLayoutProps> = ({
                 <Typography variant="small" className="text-text-dark/70 mb-8 leading-relaxed px-2">
                   {ctaDescription}
                 </Typography>
-                <a 
-                  href={`https://wa.me/919323332850?text=${encodeURIComponent(ctaWhatsAppMessage)}`} 
-                  target="_blank" 
+                <a
+                  href={`https://wa.me/919323332850?text=${encodeURIComponent(ctaWhatsAppMessage)}`}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full"
+                  className={buttonClasses({
+                    variant: "whatsapp",
+                    size: "lg",
+                    className: "w-full gap-2 font-bold shadow-lg shadow-[#25D366]/20",
+                  })}
                 >
-                  <Button size="lg" className="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white hover:bg-[#20b858] border-none shadow-xl shadow-[#25D366]/20 py-6 text-base font-bold">
-                    {ctaButtonText}
-                  </Button>
+                  {ctaButtonText}
                 </a>
                 
                 <div className="mt-6 pt-6 border-t border-primary/5 w-full">

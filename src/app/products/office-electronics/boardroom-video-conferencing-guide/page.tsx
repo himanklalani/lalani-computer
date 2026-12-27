@@ -5,7 +5,7 @@ import { ChevronRight, CheckCircle2, MonitorPlay } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -200,10 +200,10 @@ export default function BoardroomAvGuidePage() {
             Share room dimensions, seating count, and Teams/Zoom preference for a GST hardware BOM supplied pan-India.
           </Typography>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href="/contact"><Button>Request an AV Quote</Button></Link>
-            <Link href="/products/office-electronics"><Button variant="secondary">Office Electronics</Button></Link>
-            <Link href="/solutions/office-setup"><Button variant="secondary">Turnkey Office IT Setup</Button></Link>
-            <Link href="/solutions/office-setup/mumbai-office-it-readiness-guide"><Button variant="secondary">Mumbai Tower Guide</Button></Link>
+            <Link href="/contact" className={buttonClasses()}>Request an AV Quote</Link>
+            <Link href="/products/office-electronics" className={buttonClasses({ variant: "secondary" })}>Office Electronics</Link>
+            <Link href="/solutions/office-setup" className={buttonClasses({ variant: "secondary" })}>Turnkey Office IT Setup</Link>
+            <Link href="/solutions/office-setup/mumbai-office-it-readiness-guide" className={buttonClasses({ variant: "secondary" })}>Mumbai Tower Guide</Link>
           </div>
         </div>
       </Section>

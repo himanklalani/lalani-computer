@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import Link from "next/link";
 
 import { buildPageMetadata } from "@/lib/seo";
@@ -48,7 +48,7 @@ export default function GuidePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="bg-warm-bg1 border-b border-primary/10">
-        <div className="max-w-4xl mx-auto px-4 md:px-6 py-4 flex items-center gap-2 text-sm text-text-dark/60 font-medium">
+        <div className="max-w-4xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center gap-2 text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>
           <span>/</span>
           <Link href="/solutions" className="hover:text-primary transition-colors">Solutions</Link>
@@ -101,14 +101,13 @@ export default function GuidePage() {
               <p className="text-text-dark/80 mb-6 max-w-lg">
                 Our engineers are ready to help you implement these strategies. Get a customized quote today.
               </p>
-              <a 
-                href={`https://wa.me/919323332850?text=${encodeURIComponent(`Hi, I read your guide and I'm interested in discussing IT solutions.`)}`} 
-                target="_blank" 
+              <a
+                href={`https://wa.me/919323332850?text=${encodeURIComponent(`Hi, I read your guide and I'm interested in discussing IT solutions.`)}`}
+                target="_blank"
                 rel="noopener noreferrer"
+                className={buttonClasses({ variant: "whatsapp", size: "lg" })}
               >
-                <Button size="lg" className="bg-[#25D366] text-white hover:bg-[#20b858] border-none shadow-lg shadow-[#25D366]/20">
-                  Chat with an Expert
-                </Button>
+                Chat with an Expert
               </a>
             </div>
           </FadeIn>

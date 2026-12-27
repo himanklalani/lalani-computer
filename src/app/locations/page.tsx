@@ -5,7 +5,7 @@ import { ChevronRight, MapPin, Truck, Globe, Wrench } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -73,7 +73,7 @@ export default function LocationsIndexPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <div className="bg-warm-bg1 border-b border-primary/10">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex items-center gap-2 text-sm text-text-dark/60 font-medium">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center gap-2 text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>
           <ChevronRight className="w-4 h-4 flex-shrink-0" />
           <span className="text-primary">Service Areas</span>
@@ -156,9 +156,9 @@ export default function LocationsIndexPage() {
             Except for local laptop/hardware repairs (Mumbai MMR only), we supply corporate laptops, servers, storage, structured office networking, CCTV, printers, software licenses, and colocation coordination anywhere in India with GST invoicing.
           </Typography>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href="/contact"><Button size="lg">Request a Pan-India Quote</Button></Link>
-            <Link href="/solutions/office-network-setup-india#bom-estimator"><Button variant="secondary" size="lg">Open Network BOM Estimator</Button></Link>
-            <Link href="/repair"><Button variant="secondary" size="lg">Mumbai Repair Services</Button></Link>
+            <Link href="/contact" className={buttonClasses({ size: "lg" })}>Request a Pan-India Quote</Link>
+            <Link href="/solutions/office-network-setup-india#bom-estimator" className={buttonClasses({ variant: "secondary", size: "lg" })}>Open Network BOM Estimator</Link>
+            <Link href="/repair" className={buttonClasses({ variant: "secondary", size: "lg" })}>Mumbai Repair Services</Link>
           </div>
         </div>
       </Section>

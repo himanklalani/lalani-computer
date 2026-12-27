@@ -856,6 +856,33 @@ CHANGE 35: FINAL PHASE COMPLETENESS AUDIT & POLISH PASS
   events on Footer.tsx and contact/page.tsx, added BreadcrumbList JSON-LD on
   contact/page.tsx, and cleaned contact hours to "Mon to Sat: 10:00 AM to 7:00 PM".
 
+CHANGE 36: SITE-WIDE UI OVERFLOW, BUTTON SYSTEM & CONSISTENCY FIXES
+-------------------------------------------------------------------
+- src/components/ui/Button.tsx: Exported shared buttonClasses() helper, added
+  unified whatsapp and whatsappOutline variants, and removed forced
+  whitespace-nowrap so buttons wrap safely instead of clipping card edges.
+- src/app/layout.tsx: Switched body overflow-x-hidden to overflow-x-clip (safe
+  for sticky sidebars) and added scroll-mt-24 on #main-content.
+- src/components/conversion/StickyConversionBar.tsx: Removed residual corporate
+  lease wording, changed mobile Call button to brand primary blue, added
+  min-w-0/shrink-0 anti-crowding on desktop bar, softened category label, and
+  removed nested <Button> inside <a>.
+- All 4 interactive tools (NetworkBomEstimator, AmcEstimator,
+  RepairDecisionHelper, UpsLoadEstimator): Upgraded action bars to a clean
+  2-row grid (Copy + WhatsApp side-by-side, full-width primary CTA below) with
+  zero overflow at 320px-1920px; aligned toggle button heights; added sm:gap-4,
+  shrink-0 dt, and min-w-0 dd to output rows; switched cramped sm:grid-cols-3
+  input rows to sm:grid-cols-2; removed label truncation and nested buttons.
+- Conversion forms & GuideLayout (RepairServiceBooking, CorporateAssetInquiry,
+  BulkManifestDropzone, GuideLayout): Replaced cramped md:grid-cols-4/5 input
+  grids, unified border-primary/20 input borders, added flex-wrap on action
+  rows, and removed nested buttons.
+- Site-wide cleanup (51 files): Refactored 146 nested <Link>/<a> > <Button>
+  pairs to valid buttonClasses(), unified 15 WhatsApp button style variants,
+  added flex-wrap to 32 breadcrumb bars and 37 button rows, added missing
+  scroll-mt-24 anchors across 5 pages, and softened remaining uppercase
+  micro-labels on location, industry, repair, and buyback pages.
+
 ================================================================================
 OVERALL STATUS -- DEC 27, 2026
 ================================================================================

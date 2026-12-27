@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, Copy, ArrowRight, Battery } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { trackEvent } from "@/lib/analytics";
 
 type RuntimeOption = 15 | 30 | 60;
@@ -173,7 +173,7 @@ export function UpsLoadEstimator() {
                   key={mins}
                   type="button"
                   onClick={() => setRuntime(mins)}
-                  className={`py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                  className={`h-full min-h-[2.75rem] flex items-center justify-center text-center leading-snug py-2 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
                     runtime === mins
                       ? "bg-primary text-white border-primary"
                       : "bg-warm-bg1/40 text-text-dark border-primary/15 hover:border-primary/40"
@@ -188,13 +188,13 @@ export function UpsLoadEstimator() {
 
         <div className="lg:col-span-6 bg-warm-bg1/60 rounded-2xl border border-primary/10 p-5 md:p-6 flex flex-col justify-between">
           <dl className="space-y-3 text-sm">
-            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-primary/10 pb-2.5">
-              <dt className="font-semibold text-text-dark">Suggested Capacity</dt>
-              <dd className="font-bold text-primary sm:text-right">{plan.kvaClass}</dd>
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 border-b border-primary/10 pb-2.5">
+              <dt className="font-semibold text-text-dark shrink-0 sm:max-w-[48%]">Suggested Capacity</dt>
+              <dd className="font-bold text-primary sm:text-right min-w-0 break-words">{plan.kvaClass}</dd>
             </div>
-            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-primary/10 pb-2.5">
-              <dt className="font-semibold text-text-dark">Estimated Load (with 25% buffer)</dt>
-              <dd className="text-text-dark/85 sm:text-right">
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 border-b border-primary/10 pb-2.5">
+              <dt className="font-semibold text-text-dark shrink-0 sm:max-w-[48%]">Estimated Load (with 25% buffer)</dt>
+              <dd className="text-text-dark/85 sm:text-right min-w-0 break-words">
                 ~{plan.totalWatts} W (~{plan.designWatts} W sized)
               </dd>
             </div>
@@ -208,35 +208,35 @@ export function UpsLoadEstimator() {
             </div>
           </dl>
 
-          <div className="mt-6 flex flex-col sm:flex-row gap-2.5">
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={handleCopy}
-              className="flex-1 flex items-center justify-center gap-2 bg-white"
-            >
-              {copied ? <Check className="w-4 h-4 text-success" /> : <Copy className="w-4 h-4" />}
-              {copied ? "Copied" : "Copy Load Sheet"}
-            </Button>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackEvent("ups_estimator_used", {
-                  action: "whatsapp",
-                  kva_class: plan.kvaClass,
-                  runtime_min: runtime,
-                  has_servers: servers > 0,
-                })
-              }
-              className="flex-1"
-            >
-              <Button type="button" size="sm" className="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white border-0">
-                Send on WhatsApp
+          <div className="mt-6 space-y-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={handleCopy}
+                className="w-full gap-2 bg-white"
+              >
+                {copied ? <Check className="w-4 h-4 text-success shrink-0" /> : <Copy className="w-4 h-4 shrink-0" />}
+                {copied ? "Copied" : "Copy Load Sheet"}
               </Button>
-            </a>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("ups_estimator_used", {
+                    action: "whatsapp",
+                    kva_class: plan.kvaClass,
+                    runtime_min: runtime,
+                    has_servers: servers > 0,
+                  })
+                }
+                className={buttonClasses({ variant: "whatsapp", size: "sm", className: "w-full gap-2" })}
+              >
+                Send on WhatsApp
+              </a>
+            </div>
             <Link
               href="/contact"
               onClick={() =>
@@ -247,12 +247,10 @@ export function UpsLoadEstimator() {
                   has_servers: servers > 0,
                 })
               }
-              className="flex-1"
+              className={buttonClasses({ variant: "primary", size: "sm", className: "w-full gap-1.5" })}
             >
-              <Button type="button" size="sm" className="w-full flex items-center justify-center gap-1.5">
-                Request UPS Quote
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Button>
+              <span>Request UPS Quote</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </Link>
           </div>
         </div>

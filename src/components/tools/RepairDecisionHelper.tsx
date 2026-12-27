@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, Copy, ArrowRight, Wrench } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { trackEvent } from "@/lib/analytics";
 
 type AgeBand = "under2" | "2to3" | "3to4" | "4to5" | "over5";
@@ -198,10 +198,10 @@ export function RepairDecisionHelper() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="sm:col-span-2">
               <label htmlFor="rd-tpm" className="text-sm font-semibold text-text-dark block mb-1.5">
-                Win 11 / TPM 2.0
+                Windows 11 / TPM 2.0 Support
               </label>
               <select
                 id="rd-tpm"
@@ -268,7 +268,7 @@ export function RepairDecisionHelper() {
 
         <div className="lg:col-span-6 bg-warm-bg1/60 rounded-2xl border border-primary/10 p-5 md:p-6 flex flex-col justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
+            <p className="text-xs font-semibold text-primary mb-1">
               Recommended Path
             </p>
             <h4 className="font-heading font-bold text-xl text-text-dark mb-3">
@@ -288,35 +288,35 @@ export function RepairDecisionHelper() {
             </p>
           </div>
 
-          <div className="mt-6 flex flex-col sm:flex-row gap-2.5">
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={handleCopy}
-              className="flex-1 flex items-center justify-center gap-2 bg-white"
-            >
-              {copied ? <Check className="w-4 h-4 text-success" /> : <Copy className="w-4 h-4" />}
-              {copied ? "Copied" : "Copy Summary"}
-            </Button>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackEvent("repair_decision_used", {
-                  action: "whatsapp",
-                  verdict: result.verdict,
-                  age_band: age,
-                  symptom,
-                })
-              }
-              className="flex-1"
-            >
-              <Button type="button" size="sm" className="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white border-0">
-                Ask on WhatsApp
+          <div className="mt-6 space-y-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={handleCopy}
+                className="w-full gap-2 bg-white"
+              >
+                {copied ? <Check className="w-4 h-4 text-success shrink-0" /> : <Copy className="w-4 h-4 shrink-0" />}
+                {copied ? "Copied" : "Copy Summary"}
               </Button>
-            </a>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("repair_decision_used", {
+                    action: "whatsapp",
+                    verdict: result.verdict,
+                    age_band: age,
+                    symptom,
+                  })
+                }
+                className={buttonClasses({ variant: "whatsapp", size: "sm", className: "w-full gap-2" })}
+              >
+                Ask on WhatsApp
+              </a>
+            </div>
             <Link
               href={result.actionHref}
               onClick={() =>
@@ -327,12 +327,10 @@ export function RepairDecisionHelper() {
                   symptom,
                 })
               }
-              className="flex-1"
+              className={buttonClasses({ variant: "primary", size: "sm", className: "w-full gap-1.5" })}
             >
-              <Button type="button" size="sm" className="w-full flex items-center justify-center gap-1.5">
-                {result.actionLabel.split(" ").slice(0, 2).join(" ")}
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Button>
+              <span>{result.actionLabel}</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </Link>
           </div>
         </div>

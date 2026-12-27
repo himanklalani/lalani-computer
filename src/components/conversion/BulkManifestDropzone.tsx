@@ -13,7 +13,7 @@ import {
   ShieldCheck,
   Table as TableIcon
 } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 
 interface ManifestRow {
   [key: string]: string;
@@ -265,23 +265,23 @@ export function BulkManifestDropzone({ className = "" }: { className?: string })
           <p className="text-sm text-emerald-800 max-w-lg mx-auto leading-relaxed">
             Thank you, <strong>{name}</strong>. Our enterprise hardware valuation team is analyzing your inventory sheet. You will receive an itemized asset valuation within 4 business hours.
           </p>
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="pt-4 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3">
             <a
               href={`https://wa.me/919323332850?text=${encodeURIComponent(getWhatsAppManifestMessage())}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto"
+              className={buttonClasses({ variant: "whatsapp", size: "lg", className: "w-full sm:w-auto" })}
             >
-              <Button size="lg" className="w-full sm:w-auto bg-[#25D366] hover:bg-[#1EBE5D] text-white border-0">
-                Notify Procurement Head on WhatsApp
-              </Button>
+              Notify Procurement Head on WhatsApp
             </a>
             <Button
               variant="secondary"
+              size="lg"
               onClick={() => {
                 setIsSuccess(false);
                 clearFile();
               }}
+              className="w-full sm:w-auto"
             >
               Upload Another Manifest
             </Button>
@@ -447,12 +447,12 @@ export function BulkManifestDropzone({ className = "" }: { className?: string })
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
               <Button
                 type="submit"
                 size="md"
                 disabled={isSubmitting}
-                className="w-full sm:flex-1 py-3 text-sm font-semibold rounded-xl bg-primary hover:bg-primary-dark text-white"
+                className="w-full sm:flex-1 text-sm font-semibold"
               >
                 {isSubmitting ? "Submitting Inventory..." : "Submit Inventory for Valuation Offer"}
               </Button>
@@ -461,16 +461,14 @@ export function BulkManifestDropzone({ className = "" }: { className?: string })
                   href={`https://wa.me/919323332850?text=${encodeURIComponent(getWhatsAppManifestMessage())}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto"
+                  className={buttonClasses({
+                    variant: "whatsapp",
+                    size: "md",
+                    className: "w-full sm:w-auto gap-2 text-sm font-semibold",
+                  })}
                 >
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    className="w-full sm:w-auto py-3 bg-[#25D366] hover:bg-[#1EBE5D] text-white border-0 flex items-center justify-center gap-2 rounded-xl text-sm font-semibold"
-                  >
-                    <span>Send on WhatsApp</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Button>
+                  <span>Send on WhatsApp</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </a>
               )}
             </div>

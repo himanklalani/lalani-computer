@@ -21,7 +21,7 @@ import {
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { RepairServiceBooking } from "@/components/conversion/RepairServiceBooking";
 import { REPAIR_CATEGORIES, PRIMARY_REPAIR_CATEGORIES } from "@/lib/data/repairData";
@@ -196,7 +196,7 @@ export default function RepairHubPage() {
 
       {/* Breadcrumb Navigation */}
       <div className="bg-warm-bg1 border-b border-primary/10">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 py-3.5 flex items-center gap-2 text-xs sm:text-sm text-text-dark/60 font-medium">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 py-3.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-primary font-semibold">IT Hardware Repair & Maintenance</span>
@@ -239,22 +239,16 @@ export default function RepairHubPage() {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a href="#service-booking">
-                <Button size="lg" className="w-full sm:w-auto bg-primary text-white hover:bg-primary-light">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
+              <a href="#service-booking" className={buttonClasses({ size: "lg", className: "w-full sm:w-auto bg-primary text-white hover:bg-primary-light" })}>
                   Book Doorstep / On-Site Repair
-                </Button>
-              </a>
+                </a>
               <a
                 href="https://wa.me/919323332850?text=Hi,%20I%20need%20help%20with%20an%20IT%20hardware%20repair.%20Can%20we%20discuss%20a%20quote?"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto"
-              >
-                <Button variant="secondary" size="lg" className="w-full sm:w-auto bg-[#25D366] hover:bg-[#1EBE5D] text-white border-0">
+                rel="noopener noreferrer" className={buttonClasses({ variant: "whatsapp", size: "lg", className: "w-full sm:w-auto" })}>
                   Chat on WhatsApp
-                </Button>
-              </a>
+                </a>
             </div>
           </FadeIn>
         </div>
@@ -370,7 +364,7 @@ export default function RepairHubPage() {
                 className="bg-white/5 rounded-2xl p-6 border border-white/10 hover:border-primary-light/40 transition-all flex flex-col justify-between group"
               >
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-primary-light">
+                  <span className="text-xs font-semibold text-primary-light">
                     {cat.turnaroundTime}
                   </span>
                   <h3 className="text-lg font-heading font-bold text-white mt-1 mb-2 group-hover:text-primary-light transition-colors">
@@ -458,7 +452,7 @@ export default function RepairHubPage() {
       </Section>
 
       {/* Embedded Service Booking Component (Moved above secondary buyback note) */}
-      <section id="service-booking" className="py-16 md:py-20 bg-warm-bg1/40 border-t border-primary/10">
+      <section id="service-booking" className="scroll-mt-24 py-16 md:py-20 bg-warm-bg1/40 border-t border-primary/10">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl font-extrabold mb-3">

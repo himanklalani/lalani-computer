@@ -2,7 +2,7 @@ import React from "react";
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { CheckCircle2, Shield, Server, Monitor, Wifi, Lock, HardDrive } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -74,7 +74,7 @@ export default function BFSIPage() {
         }}
       />
       <div className="bg-warm-bg1 border-b border-primary/10">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex items-center gap-2 text-sm text-text-dark/60 font-medium">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center gap-2 text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>
           <span>/</span>
           <Link href="/clients" className="hover:text-primary transition-colors">Clients</Link>
@@ -91,9 +91,9 @@ export default function BFSIPage() {
             <Typography variant="lead">
               From branch rollouts to data center refreshes, we deliver compliance-grade IT hardware kits that your team can deploy in hours, not weeks.
             </Typography>
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/contact"><Button size="lg">Get a Branch IT Quote</Button></Link>
-              <Link href="/solutions"><Button variant="secondary" size="lg">View Our Process</Button></Link>
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
+              <Link href="/contact" className={buttonClasses({ size: "lg" })}>Get a Branch IT Quote</Link>
+              <Link href="/solutions" className={buttonClasses({ variant: "secondary", size: "lg" })}>View Our Process</Link>
             </div>
           </FadeIn>
         </div>
@@ -118,7 +118,7 @@ export default function BFSIPage() {
                   <Typography variant="h3">{kit.name}</Typography>
                 </div>
                 <div className="bg-white rounded-xl p-5 border border-primary/5 mb-5 flex-grow">
-                  <p className="text-xs font-bold uppercase tracking-widest text-primary/60 mb-3">What&apos;s in the Box</p>
+                  <p className="text-xs font-semibold text-primary/75 mb-2.5">What&apos;s in the Box</p>
                   <ul className="space-y-2">
                     {kit.contents.map((item, j) => (
                       <li key={j} className="flex items-start text-sm">
@@ -168,7 +168,7 @@ export default function BFSIPage() {
             <Typography variant="lead" className="mb-8">
               Tell us how many branches and we&apos;ll send you a detailed BOM with pricing within 24 hours.
             </Typography>
-            <Link href="/contact"><Button size="lg">Request a Branch IT Quote</Button></Link>
+            <Link href="/contact" className={buttonClasses({ size: "lg" })}>Request a Branch IT Quote</Link>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold">
               <Link href="/products/computing/business-laptop-warranty-comparison-india" className="text-primary hover:underline">
                 Compare Laptop Warranties &amp; HSN 8471 GST

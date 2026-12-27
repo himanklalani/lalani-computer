@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, Copy, ArrowRight, Network } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { trackEvent } from "@/lib/analytics";
 
 type PartitionType = "open" | "mixed" | "concrete";
@@ -242,7 +242,7 @@ export function NetworkBomEstimator() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="bom-floors" className="text-sm font-semibold text-text-dark block mb-1.5">
                 Floors
@@ -274,7 +274,7 @@ export function NetworkBomEstimator() {
               />
             </div>
 
-            <div>
+            <div className="sm:col-span-2">
               <label htmlFor="bom-partitions" className="text-sm font-semibold text-text-dark block mb-1.5">
                 Partition Layout
               </label>
@@ -323,14 +323,14 @@ export function NetworkBomEstimator() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <fieldset>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+            <fieldset className="flex flex-col">
               <legend className="text-sm font-semibold text-text-dark mb-1.5">Internet Redundancy</legend>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2 flex-1">
                 <button
                   type="button"
                   onClick={() => setIspSetup("single")}
-                  className={`py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                  className={`h-full min-h-[2.75rem] flex items-center justify-center text-center leading-snug py-2 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
                     ispSetup === "single"
                       ? "bg-primary text-white border-primary"
                       : "bg-warm-bg1/40 text-text-dark border-primary/15 hover:border-primary/40"
@@ -341,7 +341,7 @@ export function NetworkBomEstimator() {
                 <button
                   type="button"
                   onClick={() => setIspSetup("dual")}
-                  className={`py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                  className={`h-full min-h-[2.75rem] flex items-center justify-center text-center leading-snug py-2 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
                     ispSetup === "dual"
                       ? "bg-primary text-white border-primary"
                       : "bg-warm-bg1/40 text-text-dark border-primary/15 hover:border-primary/40"
@@ -352,13 +352,13 @@ export function NetworkBomEstimator() {
               </div>
             </fieldset>
 
-            <fieldset>
+            <fieldset className="flex flex-col">
               <legend className="text-sm font-semibold text-text-dark mb-1.5">Cabling Grade</legend>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2 flex-1">
                 <button
                   type="button"
                   onClick={() => setCablingGrade("cat6")}
-                  className={`py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                  className={`h-full min-h-[2.75rem] flex items-center justify-center text-center leading-snug py-2 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
                     cablingGrade === "cat6"
                       ? "bg-primary text-white border-primary"
                       : "bg-warm-bg1/40 text-text-dark border-primary/15 hover:border-primary/40"
@@ -369,7 +369,7 @@ export function NetworkBomEstimator() {
                 <button
                   type="button"
                   onClick={() => setCablingGrade("cat6a")}
-                  className={`py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                  className={`h-full min-h-[2.75rem] flex items-center justify-center text-center leading-snug py-2 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
                     cablingGrade === "cat6a"
                       ? "bg-primary text-white border-primary"
                       : "bg-warm-bg1/40 text-text-dark border-primary/15 hover:border-primary/40"
@@ -389,51 +389,51 @@ export function NetworkBomEstimator() {
               Draft Hardware Spec Sheet
             </h4>
             <dl className="space-y-3 text-sm">
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-primary/10 pb-2.5">
-                <dt className="font-semibold text-text-dark">Floors Covered</dt>
-                <dd className="text-text-dark/85 sm:text-right">
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 border-b border-primary/10 pb-2.5">
+                <dt className="font-semibold text-text-dark shrink-0 sm:max-w-[44%]">Floors Covered</dt>
+                <dd className="text-text-dark/85 sm:text-right min-w-0 break-words">
                   {bom.safeFloors} floor{bom.safeFloors > 1 ? "s" : ""}
                 </dd>
               </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-primary/10 pb-2.5">
-                <dt className="font-semibold text-text-dark">Cable Drops &amp; Boxes</dt>
-                <dd className="text-text-dark/85 sm:text-right">
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 border-b border-primary/10 pb-2.5">
+                <dt className="font-semibold text-text-dark shrink-0 sm:max-w-[44%]">Cable Drops &amp; Boxes</dt>
+                <dd className="text-text-dark/85 sm:text-right min-w-0 break-words">
                   {bom.totalDrops} drops (~{bom.cableBoxes}x 305m boxes, {cablingGrade.toUpperCase()})
                 </dd>
               </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-primary/10 pb-2.5">
-                <dt className="font-semibold text-text-dark">Wi-Fi 6 Access Points</dt>
-                <dd className="text-text-dark/85 sm:text-right">
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 border-b border-primary/10 pb-2.5">
+                <dt className="font-semibold text-text-dark shrink-0 sm:max-w-[44%]">Wi-Fi 6 Access Points</dt>
+                <dd className="text-text-dark/85 sm:text-right min-w-0 break-words">
                   {bom.apCount} ceiling-mounted PoE+ units
                 </dd>
               </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-primary/10 pb-2.5">
-                <dt className="font-semibold text-text-dark">Managed Switching</dt>
-                <dd className="text-text-dark/85 sm:text-right">{bom.switchSummary}</dd>
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 border-b border-primary/10 pb-2.5">
+                <dt className="font-semibold text-text-dark shrink-0 sm:max-w-[44%]">Managed Switching</dt>
+                <dd className="text-text-dark/85 sm:text-right min-w-0 break-words">{bom.switchSummary}</dd>
               </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-primary/10 pb-2.5">
-                <dt className="font-semibold text-text-dark">Patch Panels</dt>
-                <dd className="text-text-dark/85 sm:text-right">{bom.patchPanels}x 24-port panel(s)</dd>
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 border-b border-primary/10 pb-2.5">
+                <dt className="font-semibold text-text-dark shrink-0 sm:max-w-[44%]">Patch Panels</dt>
+                <dd className="text-text-dark/85 sm:text-right min-w-0 break-words">{bom.patchPanels}x 24-port panel(s)</dd>
               </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-primary/10 pb-2.5">
-                <dt className="font-semibold text-text-dark">Firewall / UTM</dt>
-                <dd className="text-text-dark/85 sm:text-right">{bom.firewallClass}</dd>
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 border-b border-primary/10 pb-2.5">
+                <dt className="font-semibold text-text-dark shrink-0 sm:max-w-[44%]">Firewall / UTM</dt>
+                <dd className="text-text-dark/85 sm:text-right min-w-0 break-words">{bom.firewallClass}</dd>
               </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-primary/10 pb-2.5">
-                <dt className="font-semibold text-text-dark">Rack Layout</dt>
-                <dd className="text-text-dark/85 sm:text-right">{bom.rackSize}</dd>
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 border-b border-primary/10 pb-2.5">
+                <dt className="font-semibold text-text-dark shrink-0 sm:max-w-[44%]">Rack Layout</dt>
+                <dd className="text-text-dark/85 sm:text-right min-w-0 break-words">{bom.rackSize}</dd>
               </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-primary/10 pb-2.5">
-                <dt className="font-semibold text-text-dark">Rack UPS Sizing</dt>
-                <dd className="text-text-dark/85 sm:text-right">{bom.upsSizing}</dd>
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 border-b border-primary/10 pb-2.5">
+                <dt className="font-semibold text-text-dark shrink-0 sm:max-w-[44%]">Rack UPS Sizing</dt>
+                <dd className="text-text-dark/85 sm:text-right min-w-0 break-words">{bom.upsSizing}</dd>
               </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-primary/10 pb-2.5">
-                <dt className="font-semibold text-text-dark">CCTV / NVR</dt>
-                <dd className="text-text-dark/85 sm:text-right">{bom.nvrNote}</dd>
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 border-b border-primary/10 pb-2.5">
+                <dt className="font-semibold text-text-dark shrink-0 sm:max-w-[44%]">CCTV / NVR</dt>
+                <dd className="text-text-dark/85 sm:text-right min-w-0 break-words">{bom.nvrNote}</dd>
               </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1">
-                <dt className="font-semibold text-text-dark">Typical Timeline</dt>
-                <dd className="font-semibold text-primary sm:text-right">{bom.timeline}</dd>
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
+                <dt className="font-semibold text-text-dark shrink-0 sm:max-w-[44%]">Typical Timeline</dt>
+                <dd className="font-semibold text-primary sm:text-right min-w-0 break-words">{bom.timeline}</dd>
               </div>
             </dl>
             <p className="text-xs text-text-dark/65 mt-4 leading-relaxed">
@@ -441,41 +441,37 @@ export function NetworkBomEstimator() {
             </p>
           </div>
 
-          <div className="mt-6 flex flex-col sm:flex-row gap-2.5">
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={handleCopy}
-              className="flex-1 flex items-center justify-center gap-2 bg-white"
-            >
-              {copied ? <Check className="w-4 h-4 text-success" /> : <Copy className="w-4 h-4" />}
-              {copied ? "Copied Spec Sheet" : "Copy Spec Sheet"}
-            </Button>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackEvent("bom_estimator_used", {
-                  action: "whatsapp",
-                  seats: bom.safeSeats,
-                  floors: bom.safeFloors,
-                  cabling_grade: cablingGrade,
-                  ap_count: bom.apCount,
-                  switch_count: bom.switchCount,
-                })
-              }
-              className="flex-1"
-            >
+          <div className="mt-6 space-y-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <Button
                 type="button"
+                variant="secondary"
                 size="sm"
-                className="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white border-0"
+                onClick={handleCopy}
+                className="w-full gap-2 bg-white"
+              >
+                {copied ? <Check className="w-4 h-4 text-success shrink-0" /> : <Copy className="w-4 h-4 shrink-0" />}
+                {copied ? "Copied Spec Sheet" : "Copy Spec Sheet"}
+              </Button>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("bom_estimator_used", {
+                    action: "whatsapp",
+                    seats: bom.safeSeats,
+                    floors: bom.safeFloors,
+                    cabling_grade: cablingGrade,
+                    ap_count: bom.apCount,
+                    switch_count: bom.switchCount,
+                  })
+                }
+                className={buttonClasses({ variant: "whatsapp", size: "sm", className: "w-full gap-2" })}
               >
                 Send on WhatsApp
-              </Button>
-            </a>
+              </a>
+            </div>
             <Link
               href="/contact"
               onClick={() =>
@@ -488,12 +484,10 @@ export function NetworkBomEstimator() {
                   switch_count: bom.switchCount,
                 })
               }
-              className="flex-1"
+              className={buttonClasses({ variant: "primary", size: "sm", className: "w-full gap-1.5" })}
             >
-              <Button type="button" size="sm" className="w-full flex items-center justify-center gap-1.5">
-                Request GST Quote
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Button>
+              <span>Request GST Quote</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </Link>
           </div>
         </div>

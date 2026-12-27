@@ -5,7 +5,7 @@ import { ChevronRight, ShieldCheck, Truck, Building, CheckCircle2 } from "lucide
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { RepairServiceBooking } from "@/components/conversion/RepairServiceBooking";
 import { buildPageMetadata } from "@/lib/seo";
@@ -151,11 +151,9 @@ export default function DellLaptopRepairMumbaiPage() {
                 <div className="text-beige/70 text-xs">Service work guaranteed</div>
               </div>
             </div>
-            <a href="#service-booking">
-              <Button size="lg" className="bg-primary text-white hover:bg-primary-light">
+            <a href="#service-booking" className={buttonClasses({ size: "lg", className: "bg-primary text-white hover:bg-primary-light" })}>
                 Book Dell Repair Pickup
-              </Button>
-            </a>
+              </a>
           </FadeIn>
         </div>
       </Section>

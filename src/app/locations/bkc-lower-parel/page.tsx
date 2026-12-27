@@ -5,7 +5,7 @@ import { ChevronRight, CheckCircle2, Building2, Wrench, ShieldCheck, Laptop, Net
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -101,9 +101,9 @@ export default function BkcLowerParelPage() {
             <Typography variant="lead">
               Dispatched from our only office at Fort, Mumbai, our team supports finance, consulting, legal, and media offices across BKC, Lower Parel, Worli, and Prabhadevi with same-business-day on-site targets and GST-compliant supply.
             </Typography>
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/contact"><Button size="lg">Request a Quote</Button></Link>
-              <Link href="/solutions/amc-support#amc-planner"><Button variant="secondary" size="lg">Plan BKC AMC Scope</Button></Link>
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
+              <Link href="/contact" className={buttonClasses({ size: "lg" })}>Request a Quote</Link>
+              <Link href="/solutions/amc-support#amc-planner" className={buttonClasses({ variant: "secondary", size: "lg" })}>Plan BKC AMC Scope</Link>
             </div>
           </FadeIn>
         </div>
@@ -133,7 +133,7 @@ export default function BkcLowerParelPage() {
               ))}
             </ul>
             <div className="pt-4 border-t border-primary/10">
-              <p className="text-xs font-bold uppercase tracking-wider text-primary mb-2">Covered Business Pockets</p>
+              <p className="text-xs font-semibold text-primary mb-2">Covered Business Pockets</p>
               <ul className="space-y-1.5 text-sm text-text-dark/80">
                 {corridorZones.map((z) => (
                   <li key={z}>{z}</li>

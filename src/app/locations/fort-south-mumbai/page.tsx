@@ -5,7 +5,7 @@ import { ChevronRight, MapPin, Phone, Clock, CheckCircle2, Wrench, ShieldCheck, 
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -139,9 +139,9 @@ export default function FortSouthMumbaiPage() {
             <Typography variant="lead">
               Lalani Computers operates our headquarters and only office at Kala Ghoda, Fort, Mumbai 400001. For over 30 years we have supplied corporate hardware, structured networking, doorstep repairs, and AMC across South Mumbai offices.
             </Typography>
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/contact"><Button size="lg">Request a Quote</Button></Link>
-              <a href="tel:+919323332850"><Button variant="secondary" size="lg">Call +91 93233 32850</Button></a>
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
+              <Link href="/contact" className={buttonClasses({ size: "lg" })}>Request a Quote</Link>
+              <a href="tel:+919323332850" className={buttonClasses({ variant: "secondary", size: "lg" })}>Call +91 93233 32850</a>
             </div>
           </FadeIn>
         </div>
@@ -175,7 +175,7 @@ export default function FortSouthMumbaiPage() {
               <p>Monday to Saturday, 10:00 AM to 7:00 PM IST (Sunday Closed)</p>
             </div>
             <div className="pt-4 border-t border-primary/10">
-              <p className="text-xs font-bold uppercase tracking-wider text-primary mb-3">Immediate South Mumbai Coverage</p>
+              <p className="text-xs font-semibold text-primary mb-3">Immediate South Mumbai Coverage</p>
               <ul className="space-y-2 text-sm text-text-dark/85">
                 {nearbyZones.map((zone) => (
                   <li key={zone} className="flex items-center gap-2">
@@ -220,11 +220,11 @@ export default function FortSouthMumbaiPage() {
             In addition to South Mumbai, we coordinate scheduled pickups, hardware deliveries, and engineering visits across BKC, Lower Parel, Andheri, Powai, Navi Mumbai, Thane, and enterprise branches nationwide.
           </Typography>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href="/locations"><Button variant="secondary">All Service Areas</Button></Link>
-            <Link href="/locations/bkc-lower-parel"><Button variant="secondary">BKC &amp; Lower Parel</Button></Link>
-            <Link href="/locations/andheri-powai"><Button variant="secondary">Andheri &amp; Powai</Button></Link>
-            <Link href="/locations/thane-navi-mumbai"><Button variant="secondary">Thane &amp; Navi Mumbai</Button></Link>
-            <Link href="/repair/dell-laptop-repair-mumbai"><Button variant="secondary">Dell Repair Mumbai</Button></Link>
+            <Link href="/locations" className={buttonClasses({ variant: "secondary" })}>All Service Areas</Link>
+            <Link href="/locations/bkc-lower-parel" className={buttonClasses({ variant: "secondary" })}>BKC &amp; Lower Parel</Link>
+            <Link href="/locations/andheri-powai" className={buttonClasses({ variant: "secondary" })}>Andheri &amp; Powai</Link>
+            <Link href="/locations/thane-navi-mumbai" className={buttonClasses({ variant: "secondary" })}>Thane &amp; Navi Mumbai</Link>
+            <Link href="/repair/dell-laptop-repair-mumbai" className={buttonClasses({ variant: "secondary" })}>Dell Repair Mumbai</Link>
           </div>
         </div>
       </Section>

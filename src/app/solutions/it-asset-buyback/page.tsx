@@ -2,7 +2,7 @@ import React from "react";
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { Recycle, Banknote, ShieldAlert } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -68,7 +68,7 @@ export default function ITAssetBuybackPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <div className="bg-warm-bg1 border-b border-primary/10">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex items-center gap-2 text-sm text-text-dark/60 font-medium">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center gap-2 text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>
           <span>/</span>
           <Link href="/solutions" className="hover:text-primary transition-colors">Solutions</Link>
@@ -84,13 +84,9 @@ export default function ITAssetBuybackPage() {
             <Typography variant="lead" className="text-beige/70 mb-8">
               We purchase retiring corporate laptop fleets, desktops, rack servers, and network switches directly from organizations upgrading their infrastructure, with NIST 800-88 compliant data wiping and GST documentation.
             </Typography>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/buyback#manifest-dropzone">
-                <Button size="lg" className="w-full sm:w-auto">Upload Asset Manifest</Button>
-              </Link>
-              <a href="https://wa.me/919323332850?text=Hi,%20we%20have%20corporate%20IT%20hardware%20(servers/laptops)%20for%20buyback.%20Can%20we%20discuss%20a%20quote?" target="_blank" rel="noopener noreferrer">
-                <Button variant="secondary" size="lg" className="w-full sm:w-auto bg-transparent border-white/20 text-white hover:bg-white/10">Corporate Inquiry</Button>
-              </a>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
+              <Link href="/buyback#manifest-dropzone" className={buttonClasses({ size: "lg", className: "w-full sm:w-auto" })}>Upload Asset Manifest</Link>
+              <a href="https://wa.me/919323332850?text=Hi,%20we%20have%20corporate%20IT%20hardware%20(servers/laptops)%20for%20buyback.%20Can%20we%20discuss%20a%20quote?" target="_blank" rel="noopener noreferrer" className={buttonClasses({ variant: "secondary", size: "lg", className: "w-full sm:w-auto bg-transparent border-white/20 text-white hover:bg-white/10" })}>Corporate Inquiry</a>
             </div>
           </FadeIn>
         </div>
@@ -141,9 +137,9 @@ export default function ITAssetBuybackPage() {
               Our primary business is new OEM hardware supply, installation, doorstep repairs, and corporate AMC. We do not operate as a used-parts wholesaler or broker.
             </Typography>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link href="/products/computing"><Button size="lg">Explore Corporate Laptops</Button></Link>
-              <Link href="/products/servers"><Button variant="secondary" size="lg">Explore New Servers &amp; Storage</Button></Link>
-              <Link href="/repair"><Button variant="secondary" size="lg">Book Hardware Repair</Button></Link>
+              <Link href="/products/computing" className={buttonClasses({ size: "lg" })}>Explore Corporate Laptops</Link>
+              <Link href="/products/servers" className={buttonClasses({ variant: "secondary", size: "lg" })}>Explore New Servers &amp; Storage</Link>
+              <Link href="/repair" className={buttonClasses({ variant: "secondary", size: "lg" })}>Book Hardware Repair</Link>
             </div>
           </FadeIn>
         </div>

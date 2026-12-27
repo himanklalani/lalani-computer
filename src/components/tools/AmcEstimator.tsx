@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, Copy, ArrowRight, ShieldCheck } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { trackEvent } from "@/lib/analytics";
 
 type ZoneKey = "fort" | "bkc" | "andheri" | "thane";
@@ -208,7 +208,7 @@ export function AmcEstimator() {
               <button
                 type="button"
                 onClick={() => setContractType("comprehensive")}
-                className={`py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                className={`h-full min-h-[2.75rem] flex items-center justify-center text-center leading-snug py-2 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
                   contractType === "comprehensive"
                     ? "bg-primary text-white border-primary"
                     : "bg-warm-bg1/40 text-text-dark border-primary/15 hover:border-primary/40"
@@ -219,7 +219,7 @@ export function AmcEstimator() {
               <button
                 type="button"
                 onClick={() => setContractType("non-comprehensive")}
-                className={`py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                className={`h-full min-h-[2.75rem] flex items-center justify-center text-center leading-snug py-2 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
                   contractType === "non-comprehensive"
                     ? "bg-primary text-white border-primary"
                     : "bg-warm-bg1/40 text-text-dark border-primary/15 hover:border-primary/40"
@@ -242,7 +242,7 @@ export function AmcEstimator() {
                   key={item.key}
                   type="button"
                   onClick={() => setPmCadence(item.key as PmCadence)}
-                  className={`py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                  className={`h-full min-h-[2.75rem] flex items-center justify-center text-center leading-snug py-2 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
                     pmCadence === item.key
                       ? "bg-primary text-white border-primary"
                       : "bg-warm-bg1/40 text-text-dark border-primary/15 hover:border-primary/40"
@@ -262,21 +262,21 @@ export function AmcEstimator() {
               Recommended AMC Coverage Sheet
             </h4>
             <dl className="space-y-3 text-sm">
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-primary/10 pb-2.5">
-                <dt className="font-semibold text-text-dark">Service Tier</dt>
-                <dd className="text-text-dark/85 sm:text-right">{scope.tierLabel}</dd>
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 border-b border-primary/10 pb-2.5">
+                <dt className="font-semibold text-text-dark shrink-0 sm:max-w-[44%]">Service Tier</dt>
+                <dd className="text-text-dark/85 sm:text-right min-w-0 break-words">{scope.tierLabel}</dd>
               </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-primary/10 pb-2.5">
-                <dt className="font-semibold text-text-dark">Total Assets Covered</dt>
-                <dd className="text-text-dark/85 sm:text-right">{scope.totalAssets} devices</dd>
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 border-b border-primary/10 pb-2.5">
+                <dt className="font-semibold text-text-dark shrink-0 sm:max-w-[44%]">Total Assets Covered</dt>
+                <dd className="text-text-dark/85 sm:text-right min-w-0 break-words">{scope.totalAssets} devices</dd>
               </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-primary/10 pb-2.5">
-                <dt className="font-semibold text-text-dark">On-Site Response Target</dt>
-                <dd className="font-semibold text-primary sm:text-right">{scope.slaInfo.sla}</dd>
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 border-b border-primary/10 pb-2.5">
+                <dt className="font-semibold text-text-dark shrink-0 sm:max-w-[44%]">On-Site Response Target</dt>
+                <dd className="font-semibold text-primary sm:text-right min-w-0 break-words">{scope.slaInfo.sla}</dd>
               </div>
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-primary/10 pb-2.5">
-                <dt className="font-semibold text-text-dark">PM Schedule</dt>
-                <dd className="text-text-dark/85 sm:text-right">{scope.pmVisits}</dd>
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 border-b border-primary/10 pb-2.5">
+                <dt className="font-semibold text-text-dark shrink-0 sm:max-w-[44%]">PM Schedule</dt>
+                <dd className="text-text-dark/85 sm:text-right min-w-0 break-words">{scope.pmVisits}</dd>
               </div>
               <div className="border-b border-primary/10 pb-2.5">
                 <dt className="font-semibold text-text-dark mb-1">Parts &amp; Warranty Policy</dt>
@@ -289,40 +289,36 @@ export function AmcEstimator() {
             </p>
           </div>
 
-          <div className="mt-6 flex flex-col sm:flex-row gap-2.5">
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={handleCopy}
-              className="flex-1 flex items-center justify-center gap-2 bg-white"
-            >
-              {copied ? <Check className="w-4 h-4 text-success" /> : <Copy className="w-4 h-4" />}
-              {copied ? "Copied Scope" : "Copy AMC Scope"}
-            </Button>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackEvent("amc_estimator_used", {
-                  action: "whatsapp",
-                  zone,
-                  contract_type: contractType,
-                  total_assets: scope.totalAssets,
-                  pm_cadence: pmCadence,
-                })
-              }
-              className="flex-1"
-            >
+          <div className="mt-6 space-y-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <Button
                 type="button"
+                variant="secondary"
                 size="sm"
-                className="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white border-0"
+                onClick={handleCopy}
+                className="w-full gap-2 bg-white"
+              >
+                {copied ? <Check className="w-4 h-4 text-success shrink-0" /> : <Copy className="w-4 h-4 shrink-0" />}
+                {copied ? "Copied Scope" : "Copy AMC Scope"}
+              </Button>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("amc_estimator_used", {
+                    action: "whatsapp",
+                    zone,
+                    contract_type: contractType,
+                    total_assets: scope.totalAssets,
+                    pm_cadence: pmCadence,
+                  })
+                }
+                className={buttonClasses({ variant: "whatsapp", size: "sm", className: "w-full gap-2" })}
               >
                 Send on WhatsApp
-              </Button>
-            </a>
+              </a>
+            </div>
             <Link
               href="/contact"
               onClick={() =>
@@ -334,12 +330,10 @@ export function AmcEstimator() {
                   pm_cadence: pmCadence,
                 })
               }
-              className="flex-1"
+              className={buttonClasses({ variant: "primary", size: "sm", className: "w-full gap-1.5" })}
             >
-              <Button type="button" size="sm" className="w-full flex items-center justify-center gap-1.5">
-                Request Proposal
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Button>
+              <span>Request AMC Proposal</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </Link>
           </div>
         </div>

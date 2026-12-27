@@ -14,7 +14,7 @@ import {
   Truck,
   FileSpreadsheet
 } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 
 const ASSET_CLASSES = [
   { id: "laptops", label: "Corporate Laptop & Desktop Fleets", icon: Laptop, example: "Dell Latitude, ThinkPad, EliteBook, Apple MacBooks" },
@@ -121,21 +121,20 @@ export function CorporateAssetInquiry({ className = "" }: { className?: string }
             <p className="text-sm text-emerald-800 max-w-lg mx-auto leading-relaxed">
               Thank you, <strong>{name}</strong> from <strong>{company}</strong>. Our enterprise hardware valuation desk is preparing your preliminary assessment. You will be contacted within 4 business hours.
             </p>
-            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div className="pt-4 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3">
               <a
                 href={`https://wa.me/919323332850?text=${encodeURIComponent(getWhatsAppMessage())}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto"
+                className={buttonClasses({ variant: "whatsapp", size: "lg", className: "w-full sm:w-auto" })}
               >
-                <Button size="lg" className="w-full sm:w-auto bg-[#25D366] hover:bg-[#1EBE5D] text-white border-0">
-                  Connect on WhatsApp Now
-                </Button>
+                Connect on WhatsApp Now
               </a>
               <Button
                 variant="secondary"
                 size="lg"
                 onClick={() => setIsSuccess(false)}
+                className="w-full sm:w-auto"
               >
                 Submit Another Inquiry
               </Button>
@@ -220,14 +219,14 @@ export function CorporateAssetInquiry({ className = "" }: { className?: string }
                 </div>
               )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 <input
                   type="text"
                   placeholder="Your Name *"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary/40 focus:outline-none"
+                  className="px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
                 <input
                   type="text"
@@ -235,7 +234,7 @@ export function CorporateAssetInquiry({ className = "" }: { className?: string }
                   required
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  className="px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary/40 focus:outline-none"
+                  className="px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
                 <input
                   type="tel"
@@ -243,21 +242,21 @@ export function CorporateAssetInquiry({ className = "" }: { className?: string }
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary/40 focus:outline-none"
+                  className="px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
                 <input
                   type="email"
                   placeholder="Work Email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary/40 focus:outline-none"
+                  className="px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
                 <input
                   type="text"
                   placeholder="Facility City (e.g. Mumbai)"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary/40 focus:outline-none"
+                  className="sm:col-span-2 lg:col-span-2 px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </div>
 
@@ -266,15 +265,15 @@ export function CorporateAssetInquiry({ className = "" }: { className?: string }
                 rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full px-3.5 py-2 text-xs sm:text-sm rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary/40 focus:outline-none"
+                className="w-full px-3.5 py-2 text-xs sm:text-sm rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
               />
 
-              <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
                 <Button
                   type="submit"
                   size="lg"
                   disabled={isSubmitting}
-                  className="w-full sm:flex-1 py-3 text-sm font-semibold"
+                  className="w-full sm:flex-1 text-sm font-semibold"
                 >
                   {isSubmitting ? "Submitting Inquiry..." : "Request Formal Enterprise Valuation"}
                 </Button>
@@ -283,17 +282,14 @@ export function CorporateAssetInquiry({ className = "" }: { className?: string }
                   href={`https://wa.me/919323332850?text=${encodeURIComponent(getWhatsAppMessage())}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto"
+                  className={buttonClasses({
+                    variant: "whatsapp",
+                    size: "lg",
+                    className: "w-full sm:w-auto text-sm font-semibold gap-2",
+                  })}
                 >
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="lg"
-                    className="w-full sm:w-auto py-3 bg-[#25D366] hover:bg-[#1EBE5D] text-white border-0 flex items-center justify-center gap-2"
-                  >
-                    <span>Inquire via WhatsApp</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Button>
+                  <span>Inquire via WhatsApp</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </a>
               </div>
             </div>

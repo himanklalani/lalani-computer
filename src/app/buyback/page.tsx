@@ -20,7 +20,7 @@ import {
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { BulkManifestDropzone } from "@/components/conversion/BulkManifestDropzone";
 import { CorporateAssetInquiry } from "@/components/conversion/CorporateAssetInquiry";
@@ -179,7 +179,7 @@ export default function BuybackPortalPage() {
 
       {/* Breadcrumb Navigation */}
       <div className="bg-warm-bg1 border-b border-primary/10">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 py-3.5 flex items-center gap-2 text-xs sm:text-sm text-text-dark/60 font-medium">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 py-3.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-primary font-semibold">Corporate IT Asset Buyback & ITAD</span>
@@ -222,22 +222,16 @@ export default function BuybackPortalPage() {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a href="#manifest-dropzone">
-                <Button size="lg" className="w-full sm:w-auto bg-primary text-white hover:bg-primary-dark">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
+              <a href="#manifest-dropzone" className={buttonClasses({ size: "lg", className: "w-full sm:w-auto bg-primary text-white hover:bg-primary-dark" })}>
                   Upload Inventory Sheet
-                </Button>
-              </a>
+                </a>
               <a
                 href="https://wa.me/919323332850?text=Hi,%20we%20have%20corporate%20IT%20hardware%20(servers/laptops/UPS)%20for%20buyback.%20Can%20we%20discuss%20a%20quote?"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto"
-              >
-                <Button variant="secondary" size="lg" className="w-full sm:w-auto bg-[#25D366] hover:bg-[#1EBE5D] text-white border-0">
+                rel="noopener noreferrer" className={buttonClasses({ variant: "whatsapp", size: "lg", className: "w-full sm:w-auto" })}>
                   Chat on WhatsApp
-                </Button>
-              </a>
+                </a>
             </div>
           </FadeIn>
         </div>
@@ -253,7 +247,7 @@ export default function BuybackPortalPage() {
       </section>
 
       {/* Dedicated Manifest Dropzone Section */}
-      <section id="manifest-dropzone" className="py-16 md:py-20 bg-warm-bg1/40 border-b border-primary/10">
+      <section id="manifest-dropzone" className="scroll-mt-24 py-16 md:py-20 bg-warm-bg1/40 border-b border-primary/10">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl font-extrabold mb-3">
@@ -363,7 +357,7 @@ export default function BuybackPortalPage() {
                 className="bg-white/5 rounded-2xl p-6 border border-white/10 hover:border-primary-light/40 transition-all flex flex-col justify-between group"
               >
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-primary-light">
+                  <span className="text-xs font-semibold text-primary-light">
                     {cat.payoutTimeline}
                   </span>
                   <h3 className="text-lg font-heading font-bold text-white mt-1 mb-2 group-hover:text-primary-light transition-colors">
@@ -401,7 +395,7 @@ export default function BuybackPortalPage() {
       </Section>
 
       {/* Corporate Asset Inquiry (Replacing Calculator) */}
-      <section id="asset-inquiry" className="py-16 md:py-20 bg-warm-bg1/40 border-t border-primary/10">
+      <section id="asset-inquiry" className="scroll-mt-24 py-16 md:py-20 bg-warm-bg1/40 border-t border-primary/10">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <Typography variant="h2" className="text-text-dark text-2xl sm:text-3xl font-extrabold mb-3">
@@ -447,29 +441,16 @@ export default function BuybackPortalPage() {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3.5 w-full lg:w-auto flex-shrink-0">
-              <Link href="/solutions/it-asset-buyback" className="w-full sm:w-auto">
-                <Button 
-                  size="md" 
-                  className="w-full sm:w-auto whitespace-nowrap bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 text-sm sm:text-base rounded-xl shadow-md transition-all"
-                >
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3.5 w-full lg:w-auto flex-shrink-0">
+              <Link href="/solutions/it-asset-buyback" className={buttonClasses({ size: "md", className: "w-full sm:w-auto bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 text-sm sm:text-base shadow-md transition-all" })}>
                   Explore Wholesale Catalog
-                </Button>
-              </Link>
+                </Link>
               <a
                 href="https://wa.me/919323332850?text=Hi,%20we%20have%20corporate%20hardware%20for%20buyback.%20Can%20we%20discuss%20a%20quote?"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto"
-              >
-                <Button 
-                  variant="darkCard" 
-                  size="md" 
-                  className="w-full sm:w-auto whitespace-nowrap bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold py-3 px-6 text-sm sm:text-base rounded-xl transition-all"
-                >
+                rel="noopener noreferrer" className={buttonClasses({ variant: "darkCard", size: "md", className: "w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold py-3 px-6 text-sm sm:text-base transition-all" })}>
                   Wholesale WhatsApp Desk
-                </Button>
-              </a>
+                </a>
             </div>
           </div>
         </div>
@@ -620,8 +601,8 @@ export default function BuybackPortalPage() {
           </div>
 
           {/* Action Row */}
-          <div className="p-6 md:p-8 rounded-3xl bg-white border border-primary/15 shadow-md flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div>
+          <div className="p-6 md:p-8 rounded-3xl bg-white border border-primary/15 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="min-w-0">
               <h4 className="font-heading font-bold text-base sm:text-lg text-text-dark mb-1">
                 Have individual units or fleet batches requiring diagnostics?
               </h4>
@@ -629,29 +610,16 @@ export default function BuybackPortalPage() {
                 Book scheduled doorstep pickup in Mumbai MMR or dispatch an engineer to your corporate office.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto flex-shrink-0">
-              <Link href="/repair" className="w-full sm:w-auto">
-                <Button 
-                  size="md" 
-                  className="w-full sm:w-auto whitespace-nowrap bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 text-sm rounded-xl shadow-md transition-all"
-                >
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 w-full lg:w-auto lg:flex-shrink-0">
+              <Link href="/repair" className={buttonClasses({ size: "md", className: "w-full sm:w-auto bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 text-sm shadow-md transition-all" })}>
                   Book Hardware Diagnosis & Repair →
-                </Button>
-              </Link>
+                </Link>
               <a
                 href="https://wa.me/919323332850?text=Hi,%20we%20have%20hardware%20needing%20repair%20or%20servicing.%20Can%20we%20discuss%20doorstep%20pickup%20or%20an%20on-site%20visit?"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto"
-              >
-                <Button 
-                  variant="secondary" 
-                  size="md" 
-                  className="w-full sm:w-auto whitespace-nowrap bg-white hover:bg-warm-bg1 text-text-dark border-primary/25 font-semibold py-3 px-6 text-sm rounded-xl transition-all"
-                >
+                rel="noopener noreferrer" className={buttonClasses({ variant: "secondary", size: "md", className: "w-full sm:w-auto bg-white hover:bg-warm-bg1 text-text-dark border-primary/25 font-semibold py-3 px-6 text-sm transition-all" })}>
                   WhatsApp Repair Desk
-                </Button>
-              </a>
+                </a>
             </div>
           </div>
         </div>

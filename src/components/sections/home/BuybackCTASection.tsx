@@ -1,7 +1,7 @@
 import React from "react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { Typography } from "@/components/ui/Typography";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import Link from "next/link";
 import { Wrench } from "lucide-react";
 
@@ -19,12 +19,8 @@ export function BuybackCTASection() {
             Keep existing laptops, desktops, servers, and office networks running with doorstep pickup across Mumbai MMR, on-site corporate engineers, and scheduled preventative maintenance contracts.
           </Typography>
           <div className="flex flex-wrap gap-3">
-            <Link href="/repair">
-              <Button size="lg" className="shadow-md">Book Hardware Repair</Button>
-            </Link>
-            <Link href="/solutions/amc-support">
-              <Button variant="secondary" size="lg" className="bg-white hover:bg-primary/5">Explore Corporate AMC</Button>
-            </Link>
+            <Link href="/repair" className={buttonClasses({ size: "lg", className: "shadow-md" })}>Book Hardware Repair</Link>
+            <Link href="/solutions/amc-support" className={buttonClasses({ variant: "secondary", size: "lg", className: "bg-white hover:bg-primary/5" })}>Explore Corporate AMC</Link>
           </div>
         </FadeIn>
         <FadeIn direction="right" className="flex-1 w-full relative z-10 flex justify-center md:justify-end">

@@ -2,7 +2,7 @@ import React from "react";
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { Server, ShieldCheck, Zap, ThermometerSnowflake, Activity, Lock } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -58,7 +58,7 @@ export default function ColocationPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <div className="bg-warm-bg1 border-b border-primary/10">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex items-center gap-2 text-sm text-text-dark/60 font-medium">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center gap-2 text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>
           <span>/</span>
           <Link href="/solutions" className="hover:text-primary transition-colors">Solutions</Link>
@@ -74,10 +74,8 @@ export default function ColocationPage() {
             <Typography variant="lead" className="text-beige/70 mb-8">
               House your hardware in Tier III colocation facilities in Mumbai with redundant power, cooling, and 24/7 physical security without building your own data center room.
             </Typography>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/contact">
-                <Button size="lg" className="w-full sm:w-auto">Request a Rack Quote</Button>
-              </Link>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
+              <Link href="/contact" className={buttonClasses({ size: "lg", className: "w-full sm:w-auto" })}>Request a Rack Quote</Link>
             </div>
           </FadeIn>
         </div>

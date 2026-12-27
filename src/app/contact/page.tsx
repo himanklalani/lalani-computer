@@ -220,7 +220,7 @@ export default function ContactPage() {
           {/* Form Column */}
           <div className="flex-1 w-full lg:max-w-[640px] order-2 lg:order-1">
             <FadeIn delay={0.2}>
-              <div className="bg-white rounded-3xl border border-primary/15 shadow-xl overflow-hidden" id="quote">
+              <div className="scroll-mt-24 bg-white rounded-3xl border border-primary/15 shadow-xl overflow-hidden" id="quote">
                 {/* Crisp Header */}
                 <div className="bg-primary text-white px-6 py-6 md:px-8">
                   <h2 className="font-heading text-2xl font-bold text-white leading-tight">

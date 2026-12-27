@@ -2,7 +2,7 @@ import React from "react";
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { CheckCircle2, Laptop, Monitor, Cpu, Briefcase, User, Building, Package, ShieldCheck, Truck, RefreshCw, CreditCard, Wrench } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -241,7 +241,7 @@ export default function ComputingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <div className="bg-warm-bg1 border-b border-primary/10">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex items-center gap-2 text-sm text-text-dark/60 font-medium">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center gap-2 text-sm text-text-dark/60 font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>
           <span>/</span>
           <Link href="/products" className="hover:text-primary transition-colors">Products</Link>
@@ -257,9 +257,9 @@ export default function ComputingPage() {
             <Typography variant="lead">
               Source business laptops, desktops, and workstations built for daily office reliability. Whether you need a single system or a staged corporate rollout, Lalani Computers supplies Dell, HP, Lenovo, and Apple hardware from Fort, Mumbai with GST invoicing across India.
             </Typography>
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/contact"><Button size="lg">Request Bulk Pricing</Button></Link>
-              <Link href="/contact"><Button variant="secondary" size="lg" className="bg-white hover:bg-primary/5">Buy for Individual</Button></Link>
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
+              <Link href="/contact" className={buttonClasses({ size: "lg" })}>Request Bulk Pricing</Link>
+              <Link href="/contact" className={buttonClasses({ variant: "secondary", size: "lg", className: "bg-white hover:bg-primary/5" })}>Buy for Individual</Link>
             </div>
           </FadeIn>
         </div>
@@ -273,9 +273,7 @@ export default function ComputingPage() {
             <Typography variant="body" className="text-text-dark/80 mb-6">
               Looking for individual purchases? Browse our curated list of budget-friendly, high-performance laptops perfect for students and home offices.
             </Typography>
-            <Link href="/products/computing/best-laptops-under-50000">
-              <Button size="lg">View Top Laptops Under 50k</Button>
-            </Link>
+            <Link href="/products/computing/best-laptops-under-50000" className={buttonClasses({ size: "lg" })}>View Top Laptops Under 50k</Link>
           </FadeIn>
           <FadeIn direction="right" className="flex-1 w-full grid grid-cols-2 gap-4">
             <div className="bg-white p-6 rounded-2xl border border-primary/10 text-center shadow-sm">
@@ -324,13 +322,10 @@ export default function ComputingPage() {
                   <a 
                     href={`https://wa.me/919323332850?text=${encodeURIComponent(`hey i was looking for ${type.name.toLowerCase()}`)}`} 
                     target="_blank" 
-                    rel="noopener noreferrer"
-                  >
-                    <Button variant="secondary" size="sm" className="w-full flex items-center justify-center gap-2 border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white transition-colors">
+                    rel="noopener noreferrer" className={buttonClasses({ variant: "whatsapp", size: "sm", className: "w-full flex items-center justify-center gap-2 transition-colors" })}>
                       <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
                       Enquire Now
-                    </Button>
-                  </a>
+                    </a>
                 </div>
               </div>
             </FadeIn>
@@ -505,11 +500,9 @@ export default function ComputingPage() {
                 </p>
               </div>
               <div>
-                <Link href="/repair/laptop-desktop-repairs">
-                  <Button variant="secondary" className="w-full sm:w-auto hover:bg-primary hover:text-white transition-colors">
+                <Link href="/repair/laptop-desktop-repairs" className={buttonClasses({ variant: "secondary", className: "w-full sm:w-auto hover:bg-primary hover:text-white transition-colors" })}>
                     Book Doorstep Repair
-                  </Button>
-                </Link>
+                  </Link>
               </div>
             </div>
 
@@ -527,11 +520,9 @@ export default function ComputingPage() {
                 </p>
               </div>
               <div>
-                <Link href="/solutions/amc-support">
-                  <Button className="w-full sm:w-auto bg-primary text-white hover:bg-primary-dark">
+                <Link href="/solutions/amc-support" className={buttonClasses({ className: "w-full sm:w-auto bg-primary text-white hover:bg-primary-dark" })}>
                     Explore Corporate AMC
-                  </Button>
-                </Link>
+                  </Link>
               </div>
             </div>
           </div>
@@ -590,7 +581,7 @@ export default function ComputingPage() {
             <Typography variant="lead" className="mb-8">
               We specialize in bulk deployments. Get dedicated account management and aggressive corporate pricing.
             </Typography>
-            <Link href="/contact"><Button size="lg">Contact Sales</Button></Link>
+            <Link href="/contact" className={buttonClasses({ size: "lg" })}>Contact Sales</Link>
           </div>
         </FadeIn>
       </Section>

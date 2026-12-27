@@ -5,7 +5,7 @@ import { ChevronRight, CheckCircle2, Server, ShieldCheck, Network, Wrench } from
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -101,9 +101,9 @@ export default function ThaneNaviMumbaiPage() {
             <Typography variant="lead">
               Supporting corporate campuses, logistics sites, manufacturing units, and colocation racks across Thane, Vashi, Mahape, Airoli, and Belapur from our only office at Fort, Mumbai 400001.
             </Typography>
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/contact"><Button size="lg">Request a Quote</Button></Link>
-              <Link href="/solutions/server-colocation-mumbai"><Button variant="secondary" size="lg">Server Colocation Mumbai</Button></Link>
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
+              <Link href="/contact" className={buttonClasses({ size: "lg" })}>Request a Quote</Link>
+              <Link href="/solutions/server-colocation-mumbai" className={buttonClasses({ variant: "secondary", size: "lg" })}>Server Colocation Mumbai</Link>
             </div>
           </FadeIn>
         </div>
@@ -130,7 +130,7 @@ export default function ThaneNaviMumbaiPage() {
               ))}
             </ul>
             <div className="pt-4 border-t border-primary/10">
-              <p className="text-xs font-bold uppercase tracking-wider text-primary mb-2">Covered Industrial &amp; IT Belts</p>
+              <p className="text-xs font-semibold text-primary mb-2">Covered Industrial &amp; IT Belts</p>
               <ul className="space-y-1.5 text-sm text-text-dark/80">
                 {corridorZones.map((z) => (
                   <li key={z}>{z}</li>

@@ -5,7 +5,7 @@ import { ChevronRight, CheckCircle2, ShieldAlert, Building2 } from "lucide-react
 import { Section } from "@/components/ui/Section";
 import { Typography } from "@/components/ui/Typography";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -254,11 +254,11 @@ export default function MumbaiOfficeReadinessGuidePage() {
             Draft your switch, AP, and cabling quantities first or share your floor plan with our Fort, Mumbai engineering desk for a complete BOM quote.
           </Typography>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href="/solutions/office-network-setup-india"><Button>Open Network BOM Estimator</Button></Link>
-            <Link href="/products/office-electronics/boardroom-video-conferencing-guide"><Button variant="secondary">Boardroom AV Guide</Button></Link>
-            <Link href="/solutions/office-setup"><Button variant="secondary">Turnkey Office IT Setup</Button></Link>
-            <Link href="/solutions/data-center"><Button variant="secondary">Server Room Refresh</Button></Link>
-            <Link href="/solutions/office-setup/startup-checklist-2026"><Button variant="secondary">2027 Startup IT Checklist</Button></Link>
+            <Link href="/solutions/office-network-setup-india" className={buttonClasses()}>Open Network BOM Estimator</Link>
+            <Link href="/products/office-electronics/boardroom-video-conferencing-guide" className={buttonClasses({ variant: "secondary" })}>Boardroom AV Guide</Link>
+            <Link href="/solutions/office-setup" className={buttonClasses({ variant: "secondary" })}>Turnkey Office IT Setup</Link>
+            <Link href="/solutions/data-center" className={buttonClasses({ variant: "secondary" })}>Server Room Refresh</Link>
+            <Link href="/solutions/office-setup/startup-checklist-2026" className={buttonClasses({ variant: "secondary" })}>2027 Startup IT Checklist</Link>
           </div>
         </div>
       </Section>
