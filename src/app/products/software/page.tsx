@@ -69,9 +69,10 @@ export default function SoftwarePage() {
     "itemListElement": softwareTypes.map((s) => ({
       "@type": "Offer",
       "itemOffered": {
-        "@type": "Product",
+        "@type": "Service",
         "name": s.name,
-        "brand": { "@type": "Brand", "name": s.brands }
+        "description": `Corporate supply in Mumbai and India. Brands supplied: ${s.brands}.`,
+        "provider": { "@id": "https://www.lalanicomputers.com/#localbusiness" }
       }
     }))
   };

@@ -57,9 +57,10 @@ export default function PeripheralsPowerPage() {
     "itemListElement": peripheralTypes.map((p) => ({
       "@type": "Offer",
       "itemOffered": {
-        "@type": "Product",
+        "@type": "Service",
         "name": p.name,
-        "brand": { "@type": "Brand", "name": p.brands }
+        "description": `Corporate supply in Mumbai and India. Brands supplied: ${p.brands}.`,
+        "provider": { "@id": "https://www.lalanicomputers.com/#localbusiness" }
       }
     }))
   };

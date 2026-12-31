@@ -84,9 +84,10 @@ export default function OfficeElectronicsPage() {
         "itemListElement": electronicTypes.map((e) => ({
           "@type": "Offer",
           "itemOffered": {
-            "@type": "Product",
+            "@type": "Service",
             "name": e.name,
-            "brand": { "@type": "Brand", "name": e.brands },
+            "description": `Corporate supply in Mumbai and India. Brands supplied: ${e.brands}.`,
+            "provider": { "@id": "https://www.lalanicomputers.com/#localbusiness" },
           },
         })),
       },

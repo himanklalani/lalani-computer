@@ -96,33 +96,37 @@ export default function ServersPage() {
       {
         "@type": "Offer",
         "itemOffered": {
-          "@type": "Product",
+          "@type": "Service",
           "name": "Dell PowerEdge & HPE ProLiant Rack Servers",
-          "category": "Enterprise Rack Servers"
+          "serviceType": "Enterprise Rack Servers",
+          "provider": { "@id": "https://www.lalanicomputers.com/#localbusiness" }
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
-          "@type": "Product",
+          "@type": "Service",
           "name": "Lenovo ThinkSystem & HPE ProLiant ML Tower Servers",
-          "category": "Enterprise Tower Servers"
+          "serviceType": "Enterprise Tower Servers",
+          "provider": { "@id": "https://www.lalanicomputers.com/#localbusiness" }
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
-          "@type": "Product",
+          "@type": "Service",
           "name": "Synology, QNAP & Dell PowerVault NAS/SAN Storage",
-          "category": "Enterprise Storage"
+          "serviceType": "Enterprise Storage",
+          "provider": { "@id": "https://www.lalanicomputers.com/#localbusiness" }
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
-          "@type": "Product",
+          "@type": "Service",
           "name": "HPE StoreEver & IBM LTO Tape Drives",
-          "category": "Archival Backup Storage"
+          "serviceType": "Archival Backup Storage",
+          "provider": { "@id": "https://www.lalanicomputers.com/#localbusiness" }
         }
       }
     ]

@@ -84,9 +84,10 @@ export default function NetworkingSecurityPage() {
         "itemListElement": networkTypes.map((n) => ({
           "@type": "Offer",
           "itemOffered": {
-            "@type": "Product",
+            "@type": "Service",
             "name": n.name,
-            "brand": { "@type": "Brand", "name": n.brands },
+            "description": `Corporate supply in Mumbai and India. Brands supplied: ${n.brands}.`,
+            "provider": { "@id": "https://www.lalanicomputers.com/#localbusiness" },
           },
         })),
       },

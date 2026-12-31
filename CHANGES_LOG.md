@@ -944,14 +944,29 @@ CHANGE 38: REFERRER-POLICY HEADER & FIRST-TOUCH LEAD ATTRIBUTION
 - Verified live Vercel redirect: https://lalanicomputers.com/ -> 308 Permanent
   Redirect -> https://www.lalanicomputers.com/.
 
+--------------------------------------------------------------------------------
+CHANGE 39: FIX GSC PRODUCT SNIPPETS SCHEMA ERRORS ACROSS 7 PAGES (DEC 31, 2026)
+--------------------------------------------------------------------------------
+- Replaced invalid "@type": "Product" JSON-LD on quote-only B2B categories and
+  services with "@type": "Service" (linking provider to #localbusiness, zero
+  fabricated prices/ratings/AggregateOffer ranges):
+  - src/app/products/peripherals-power/page.tsx (fixes all 4 critical GSC
+    errors: missing offers/review/aggregateRating)
+  - src/app/solutions/server-colocation-mumbai/page.tsx (removes Product +
+    AggregateOffer INR 5000-100000 warning)
+  - src/app/products/computing/page.tsx
+  - src/app/products/networking-security/page.tsx
+  - src/app/products/office-electronics/page.tsx
+  - src/app/products/servers/page.tsx
+  - src/app/products/software/page.tsx
+- Confirmed zero remaining "@type": "Product" schemas across src/.
+
 ================================================================================
-OVERALL STATUS -- DEC 27, 2026
+OVERALL STATUS -- DEC 31, 2026
 ================================================================================
 
-STATUS:  Pushed to origin main & client main (Dec 27, 2026) -- includes
-         44e5b6e (UI overflow fixes), 85ac3dd (CHANGE 37: 88/88 static pages),
-         0ce0105 (SEO_AUTHORITY_EXPANSION_PLAN.md), and CHANGE 38
-         (Referrer-Policy header + first-touch lead attribution).
+STATUS:  Pushed to origin main & client main (Dec 31, 2026) -- includes
+         CHANGE 38 (7f6bd54) and CHANGE 39 (GSC Product schema fixes).
 DEFER:   30-day backlog in SEO_AUTHORITY_EXPANSION_PLAN.md (review late Jan
          2027 after GSC indexing & click movement).
 POST:    Append |workstation_builder_used to GTM CE - Lalani Key Events regex,

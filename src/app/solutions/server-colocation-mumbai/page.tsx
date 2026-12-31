@@ -33,19 +33,13 @@ export default function ColocationPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
+        "@type": "Service",
         "name": "Server Colocation Services Mumbai",
+        "serviceType": "Tier III Data Center Rack Space & Server Colocation",
         "description": "Secure Tier III data center rack space and server colocation services in Mumbai with redundant power and cooling.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Lalani Computers"
-        },
-        "offers": {
-          "@type": "AggregateOffer",
-          "priceCurrency": "INR",
-          "lowPrice": "5000",
-          "highPrice": "100000",
-          "offerCount": "1"
+        "areaServed": "Mumbai, India",
+        "provider": {
+          "@id": "https://www.lalanicomputers.com/#localbusiness"
         }
       }
     ]

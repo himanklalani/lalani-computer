@@ -90,33 +90,37 @@ export default function ComputingPage() {
       {
         "@type": "Offer",
         "itemOffered": {
-          "@type": "Product",
+          "@type": "Service",
           "name": "Corporate Laptops (Dell Latitude, Lenovo ThinkPad, HP EliteBook, Apple MacBook)",
-          "category": "Business Laptops"
+          "serviceType": "Business Laptops",
+          "provider": { "@id": "https://www.lalanicomputers.com/#localbusiness" }
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
-          "@type": "Product",
+          "@type": "Service",
           "name": "Business Desktops (Dell OptiPlex, HP ProDesk, Lenovo ThinkCentre)",
-          "category": "Business Desktops"
+          "serviceType": "Business Desktops",
+          "provider": { "@id": "https://www.lalanicomputers.com/#localbusiness" }
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
-          "@type": "Product",
+          "@type": "Service",
           "name": "ISV-Certified Workstations (HP Z-Series, Dell Precision, Lenovo ThinkStation)",
-          "category": "Workstations"
+          "serviceType": "Workstations",
+          "provider": { "@id": "https://www.lalanicomputers.com/#localbusiness" }
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
-          "@type": "Product",
+          "@type": "Service",
           "name": "Thin Clients (HP t-series, Dell Wyse)",
-          "category": "Thin Clients"
+          "serviceType": "Thin Clients",
+          "provider": { "@id": "https://www.lalanicomputers.com/#localbusiness" }
         }
       }
     ]
